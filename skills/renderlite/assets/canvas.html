@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" />
+  <title>Wave field</title>
+  <style>
+    body {
+      margin: 0;
+      background: #0c1832;
+    }
+    canvas {
+      display: block;
+    }
+  </style>
+  <canvas></canvas>
+  <script>
+    const canvas = document.querySelector("canvas"),
+      ctx = canvas.getContext("2d");
+    canvas.width = innerWidth;
+    canvas.height = innerHeight;
+    window.renderFrame = (time, { width, height, duration }) => {
+      const phase = (2 * Math.PI * time) / duration;
+      ctx.clearRect(0, 0, width, height);
+      for (let i = 0; i < 30; i++) {
+        const u = i / 29,
+          x = width * (0.08 + 0.84 * u);
+        const y = height * (0.47 + 0.18 * Math.sin(2 * Math.PI * u + phase));
+        ctx.beginPath();
+        ctx.arc(x, y, Math.min(width, height) * 0.013, 0, Math.PI * 2);
+        ctx.fillStyle = "hsl(" + (168 + 74 * u) + " 84% 70%)";
+        ctx.fill();
+      }
+    };
+    window.renderFrame.seekable = true;
+  </script>
+</html>

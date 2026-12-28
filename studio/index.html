@@ -1,0 +1,246 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self'; font-src 'self'; media-src blob:; base-uri 'none'; form-action 'none';"
+    />
+    <title>RenderLite Studio</title>
+    <link rel="icon" href="mark.svg" />
+    <link rel="stylesheet" href="style.css" />
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <header class="top">
+      <div class="navwrap">
+        <div class="brand"><img src="mark.svg" alt="" />RenderLite <small>v0.2</small></div>
+        <nav>
+          <button class="tab selected" id="editorTab"><i data-i="layout"></i>Studio</button
+          ><button class="tab" id="queueTab">
+            <i data-i="queue"></i>Queue <b id="badge">0</b>
+          </button>
+        </nav>
+        <div class="meta">
+          <span id="engine">Connecting</span><span class="divider"></span
+          ><button id="help" class="plain" title="Quick guide" aria-label="Quick guide">
+            <i data-i="help"></i>
+          </button>
+        </div>
+      </div>
+    </header>
+    <main id="editor">
+      <section class="workspace">
+        <div class="source">
+          <div class="sourceID">
+            <i data-i="code"></i>
+            <div>
+              <span class="overline">SOURCE FILE</span>
+              <h1 id="sourceName">orbit / index.html</h1>
+            </div>
+          </div>
+          <div class="actions">
+            <button id="reload" class="icon" title="Reload scene" aria-label="Reload source">
+              <i data-i="refresh"></i>
+            </button>
+            <label class="button examples"
+              >Examples<i data-i="down"></i
+              ><select id="examples" aria-label="Choose a sample">
+                <option value="">Choose a sample</option>
+                <option value="orbit">Orbit · Canvas</option>
+                <option value="kinetic">Kinetic · CSS</option>
+                <option value="rebound">Bounce Back · Square</option>
+                <option value="gears">Gear Lab · Canvas</option>
+                <option value="helix">Helix · Three.js</option>
+              </select></label
+            >
+            <button id="open"><i data-i="folder"></i>Open HTML</button>
+          </div>
+        </div>
+        <div id="player">
+          <div id="screen">
+            <img id="preview" alt="Current animation frame" hidden />
+            <div id="loading">Preparing preview…</div>
+          </div>
+          <div class="transport">
+            <button class="plain step" id="prev" title="Previous frame" aria-label="Previous frame">
+              <i data-i="back"></i>
+            </button>
+            <button class="play" id="play" aria-label="Play preview"><i data-i="play"></i></button>
+            <button class="plain step" id="next" title="Next frame" aria-label="Next frame">
+              <i data-i="next"></i>
+            </button>
+            <span class="counter" id="elapsed">00:00.00</span>
+            <input id="scrub" type="range" min="0" max="239" value="0" aria-label="Seek preview" />
+            <span class="counter" id="end">00:08.00</span>
+            <button class="plain" id="expand" title="Fullscreen" aria-label="Toggle fullscreen">
+              <i data-i="expand"></i>
+            </button>
+          </div>
+        </div>
+        <section class="tracks">
+          <div class="sectionTitle">
+            <h2>Audio &amp; captions</h2>
+            <span>Optional</span>
+          </div>
+          <div id="media"></div>
+        </section>
+      </section>
+      <aside>
+        <h2>
+          <i data-i="tune"></i>Export settings<button
+            id="quickDraft"
+            title="Use 360p, 15 fps and Draft. Keep orientation and duration."
+          >
+            Quick draft
+          </button>
+        </h2>
+        <div class="controls">
+          <div>
+            <label>Aspect ratio</label>
+            <div class="ratios" role="group" aria-label="Aspect ratio">
+              <button data-aspect="wide" aria-pressed="true"><b></b>16:9</button>
+              <button data-aspect="tall" aria-pressed="false"><b></b>9:16</button>
+              <button data-aspect="square" aria-pressed="false"><b></b>1:1</button>
+            </div>
+          </div>
+          <div class="pair">
+            <div>
+              <label for="size">Resolution</label>
+              <div class="choose">
+                <select id="size">
+                  <option value="360">360p Draft</option>
+                  <option selected value="720">720p HD</option>
+                  <option value="1080">1080p FHD</option>
+                  <option value="2160">4K UHD</option></select
+                ><i data-i="down"></i>
+              </div>
+            </div>
+            <div>
+              <label for="fps">Frame rate</label>
+              <div class="choose">
+                <select id="fps">
+                  <option>15 fps</option>
+                  <option>24 fps</option>
+                  <option>25 fps</option>
+                  <option selected>30 fps</option>
+                  <option>50 fps</option>
+                  <option>60 fps</option></select
+                ><i data-i="down"></i>
+              </div>
+            </div>
+          </div>
+          <div>
+            <div class="sideLabel">
+              <label for="duration">Duration</label
+              ><label id="matchLabel" title="Add a voiceover first"
+                ><input type="checkbox" id="auto" disabled />Match voice</label
+              >
+            </div>
+            <div class="field">
+              <input
+                id="duration"
+                type="number"
+                min=".01"
+                max="3600"
+                step="any"
+                value="8"
+                required
+              /><span>seconds</span>
+            </div>
+          </div>
+          <div>
+            <label for="preset">Encoding preset</label>
+            <div class="choose">
+              <i data-i="speed"></i
+              ><select id="preset">
+                <option value="draft">Draft · Low CPU</option>
+                <option value="balanced" selected>Balanced</option>
+                <option value="master">Master · High quality</option></select
+              ><i data-i="down"></i>
+            </div>
+            <p class="hint" id="presetInfo">Sharp frames with faster encoding.</p>
+          </div>
+        </div>
+        <div class="output">
+          <label for="name">File name</label>
+          <div class="field">
+            <input id="name" value="saturn" maxlength="100" required /><span>.mp4</span>
+          </div>
+          <button class="plain folder" title="Open output folder">
+            <i data-i="folder"></i>renders/<i data-i="external"></i>
+          </button>
+        </div>
+        <div class="buttons">
+          <div class="specs">
+            <span id="dimensions">1280 × 720</span><span>H.264</span
+            ><span id="frameCount">240 frames</span>
+          </div>
+          <button id="export" class="primary"><i data-i="render"></i>Export MP4</button>
+          <button id="add"><i data-i="plus"></i>Add to queue</button>
+        </div>
+      </aside>
+    </main>
+    <main id="queue" hidden>
+      <header class="queueHeading">
+        <div>
+          <h1>Render queue</h1>
+          <p id="status" role="status">Jobs run one at a time.</p>
+        </div>
+        <div class="actions">
+          <button class="folder"><i data-i="folder"></i>Open renders</button
+          ><button id="clear">Clear finished</button
+          ><button id="run" class="primary">Start queue</button>
+        </div>
+      </header>
+      <div id="jobs"></div>
+      <button id="backToStudio"><i data-i="plus"></i>Add another video</button>
+    </main>
+    <dialog id="guide">
+      <h2>RenderLite quick guide</h2>
+      <p>
+        Try <strong>Export MP4</strong> with the sample, or open a trusted HTML file. Keep fonts,
+        scripts and images together in its folder. External requests are blocked.
+      </p>
+      <p>
+        <strong>Preview</strong> shows the current frame. Space toggles play and the arrow keys step
+        through frames. Playback can skip frames on slow PCs. Each exported frame is rendered in
+        order.
+      </p>
+      <p>
+        <strong>Audio</strong> comes from your selected files. Click a loaded track to set its level
+        and start time. Music loops. SRT timestamps use video time.
+      </p>
+      <p>
+        <strong>Add to queue</strong> saves the settings for this session. Export MP4 starts all
+        waiting jobs. Keep this window and the terminal open until the queue finishes.
+      </p>
+      <p>
+        Files go into <strong>renders/</strong> in the project folder. Existing names get a number.
+        Use Quick draft at 360p for a lighter render.
+      </p>
+      <form method="dialog"><button class="primary">Got it</button></form>
+    </dialog>
+    <dialog id="mixer">
+      <h2 id="mixLabel"></h2>
+      <p id="mixName"></p>
+      <form id="mixForm">
+        <div id="levelBox">
+          <label for="gain">Volume (%)</label
+          ><input type="number" id="gain" min="0" max="200" required />
+        </div>
+        <div id="offsetBox">
+          <label for="offset">Start at (seconds)</label
+          ><input type="number" id="offset" min="0" max="3600" step="any" required />
+        </div>
+        <div class="actions">
+          <button id="remove" type="button">Remove</button
+          ><button id="replace" type="button">Replace</button><button class="primary">Done</button>
+        </div>
+      </form>
+    </dialog>
+    <div id="pickers" hidden></div>
+    <div id="toast" role="status" hidden></div>
+  </body>
+</html>

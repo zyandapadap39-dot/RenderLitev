@@ -1,0 +1,46 @@
+{
+  "name": "renderlite",
+  "version": "0.2.0",
+  "description": "Create and render HTML, Canvas and Three.js animations with RenderLite Studio, an agent skill and a local MP4 CLI.",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "engines": {
+    "node": ">=22"
+  },
+  "bin": {
+    "renderlite": "./src/cli.js"
+  },
+  "scripts": {
+    "start": "node src/cli.js studio",
+    "doctor": "node src/cli.js doctor",
+    "render": "node src/cli.js render",
+    "batch": "node src/cli.js batch",
+    "demo": "node scripts/demo.js",
+    "test": "node --test tests/core.test.js tests/skill.test.js",
+    "test:integration": "node --test --test-concurrency=1 tests/renderer.integration.js tests/studio.integration.js tests/skill.integration.js",
+    "skill:install": "node scripts/install-skill.js",
+    "scene": "node scripts/new-scene.js",
+    "verify": "node scripts/verify-video.js",
+    "draft:vertical": "node src/cli.js render --aspect tall --size 360 --fps 15 --preset draft",
+    "draft:landscape": "node src/cli.js render --aspect wide --size 360 --fps 15 --preset draft",
+    "draft:square": "node src/cli.js render --aspect square --size 360 --fps 15 --preset draft",
+    "demo:gears": "node scripts/gears-demo.js"
+  },
+  "keywords": [
+    "animation",
+    "mp4",
+    "ffmpeg",
+    "playwright",
+    "threejs",
+    "html-to-video",
+    "agent-skills",
+    "codex",
+    "claude-code"
+  ],
+  "dependencies": {
+    "@fontsource-variable/manrope": "5.2.8",
+    "playwright": "1.62.1",
+    "three": "0.184.0"
+  }
+}

@@ -1,0 +1,66 @@
+name: RenderLite checks
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: renderlite-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  unit:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+        node: [22, 24]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: ${{ matrix.node }}
+          cache: npm
+      - run: npm ci --ignore-scripts
+      - run: npm test
+      - run: npm run skill:install -- both --dry-run
+      - run: npm run skill:install -- both
+      - run: npm run skill:install -- both --check
+      - run: npm run scene -- canvas ci-scene
+
+  integration:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci --ignore-scripts
+      - run: npm audit --audit-level=high
+      - run: sudo apt-get update && sudo apt-get install -y ffmpeg
+      - name: Choose a sandbox-capable Chromium browser
+        run: |
+          if command -v google-chrome >/dev/null; then
+            echo "RENDERLITE_BROWSER=$(command -v google-chrome)" >> "$GITHUB_ENV"
+          else
+            npx playwright install --with-deps chromium
+          fi
+      - run: npm run doctor
+      - run: npm run test:integration
+      - name: Exercise the public starter, draft and verification commands
+        run: |
+          npm run scene -- canvas ci-scene
+          npm run draft:vertical -- work/ci-scene/index.html --duration 1 --out renders/ci.mp4
+          npm run verify -- renders/ci.mp4 --size 360x640 --fps 15 --frames 15

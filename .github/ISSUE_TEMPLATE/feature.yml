@@ -1,0 +1,17 @@
+name: Feature request
+description: Propose an improvement to Studio, the CLI or the scene API
+body:
+  - type: textarea
+    id: usecase
+    attributes:
+      label: What do you need to render?
+      description: Tell us about your workflow and where it gets difficult.
+    validations:
+      required: true
+  - type: textarea
+    id: success
+    attributes:
+      label: What should change?
+      description: A small example of the desired result is helpful.
+    validations:
+      required: true

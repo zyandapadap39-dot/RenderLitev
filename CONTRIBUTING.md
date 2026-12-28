@@ -1,0 +1,28 @@
+# Contributing
+
+A reproducible example is the most useful place to start. Use the issue templates for bugs and feature proposals. Only share code and assets that you have permission to publish.
+
+## Local checks
+
+1. Install Node 22 or later, FFmpeg and ffprobe. Run `npm ci --ignore-scripts` and `npx playwright install chromium`.
+2. Run `npm run doctor` to verify the local media tools and browser.
+3. Run `npm test` for file, timing, subtitle and encoder argument tests.
+4. Run `npm run test:integration` to exercise the render pipeline and Studio.
+5. Try `npm start`. Check a portrait and landscape scene, then inspect the result in a media player.
+6. For skill changes, edit `skills/renderlite/`. Test both installation targets in a clean checkout. If you change the file set, update the installer manifest and tests. Try a prompt from [the guide](docs/AI-SKILL.md).
+7. Run `npm audit --audit-level=high` and `npm run demo:gears`. Review the MP4 as well as its verification output. Move the previous output before rerunning.
+
+## Code map
+
+| Area | Files |
+| --- | --- |
+| Entry points | `src/cli.js`, `src/studio.js` |
+| Configuration, SRT and time | `src/config.js`, `src/captions.js`, `src/clock.js` |
+| Scene routing and capture | `src/browser.js` |
+| Encoding and file publication | `src/media.js`, `src/engine.js` |
+| Studio interface | `studio/` |
+| Installation and scene creation | `skills/renderlite/`, `scripts/install-skill.js`, `scripts/new-scene.js`, `scripts/project-files.js` |
+| Media checks | `scripts/verify-video.js` |
+| Original scenes and music | `examples/`, `scripts/score.js` |
+
+Keep changes focused. Include a test for behavior that can regress. For rendering changes, report the environment, resolution, frame count and test scene. Review the diff for credentials, media files, generated output and local paths before submitting. Contributions are offered under the MIT license.

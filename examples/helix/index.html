@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Helix — Three.js</title>
+    <style>
+      body {
+        margin: 0;
+        overflow: hidden;
+        background: radial-gradient(ellipse at 40% 40%, #283259, #0d1024 85%);
+      }
+      canvas {
+        display: block;
+      }
+    </style>
+  </head>
+  <body>
+    <script type="module">
+      import * as THREE from '/@renderlite/three.module.js';
+      const scene = new THREE.Scene();
+      const camera = new THREE.PerspectiveCamera(38, innerWidth / innerHeight, 0.1, 100);
+      camera.position.z = 6.6 * Math.max(1, innerHeight / innerWidth);
+      const renderer = new THREE.WebGLRenderer({
+        alpha: true,
+        antialias: true,
+        preserveDrawingBuffer: true,
+      });
+      renderer.setSize(innerWidth, innerHeight);
+      document.body.append(renderer.domElement);
+      const geometry = new THREE.TorusKnotGeometry(1.04, 0.32, 220, 28, 2, 3);
+      const object = new THREE.Mesh(
+        geometry,
+        new THREE.MeshStandardMaterial({
+          color: 0xc1c7ff,
+          roughness: 0.28,
+          metalness: 0.43,
+        })
+      );
+      scene.add(object, new THREE.HemisphereLight(0xebeaff, 0x335086, 0.7));
+      for (const [color, x, y, z] of [
+        [0x84eeff, -3, 2, 2],
+        [0xff6ca1, 3, 1, -2],
+        [0x766aff, 1, -2, 1],
+      ]) {
+        const light = new THREE.DirectionalLight(color, 3.5);
+        light.position.set(x, y, z);
+        scene.add(light);
+      }
+      window.renderFrame = (t, { duration }) => {
+        const angle = (t / duration) * 2 * Math.PI;
+        object.rotation.set(0.4 + 0.32 * Math.sin(angle), angle, angle);
+        renderer.render(scene, camera);
+      };
+      window.renderFrame.seekable = true;
+    </script>
+  </body>
+</html>

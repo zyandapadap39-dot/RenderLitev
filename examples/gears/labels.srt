@@ -1,0 +1,13 @@
+1
+00:00:00,180 --> 00:00:02,230
+Follow the white dots.
+
+2
+00:00:02,330 --> 00:00:04,880
+The gears turn in
+opposite directions.
+
+3
+00:00:05,030 --> 00:00:07,860
+The smaller gear spins
+three times as fast.
