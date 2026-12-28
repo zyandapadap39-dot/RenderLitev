@@ -1,0 +1,612 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#090a0c" />
+    <meta
+      name="description"
+      content="Turn HTML, CSS, Canvas and Three.js animations into MP4 videos. Download RenderLite Studio, explore sample projects and set up the RenderLite AI Skill."
+    />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; style-src 'self'; img-src 'self' data:; media-src 'self'; connect-src 'self' https://api.github.com; object-src 'none'; base-uri 'none'; form-action 'none'"
+    />
+    <meta property="og:title" content="RenderLite — From code to motion" />
+    <meta
+      property="og:description"
+      content="An open-source animation toolkit for creators and AI coding agents. Design your scenes and export MP4 videos locally."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://zyandapadap39-dot.github.io/RenderLitev/" />
+    <meta
+      property="og:image"
+      content="https://zyandapadap39-dot.github.io/RenderLitev/assets/social.jpg"
+    />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta
+      property="og:image:alt"
+      content="RenderLite — From code to motion. An orange ringed planet and its moons."
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="canonical" href="https://zyandapadap39-dot.github.io/RenderLitev/" />
+    <link rel="icon" href="assets/mark.svg" type="image/svg+xml" />
+    <link rel="preload" as="font" type="font/woff2" href="assets/manrope.woff2" crossorigin />
+    <link rel="preload" as="image" href="assets/orbit.webp" />
+    <link rel="stylesheet" href="style.css" />
+    <title>RenderLite — From code to motion</title>
+    <script src="main.js" defer></script>
+    <script src="orbit.js" defer></script>
+  </head>
+  <body>
+    <a class="skip" href="#content">Skip to content</a>
+    <header class="mast">
+      <div class="wrap bar">
+        <a href="#top" class="brand" aria-label="RenderLite home"
+          ><img src="assets/mark.svg" width="36" height="36" alt="" />RenderLite</a
+        >
+        <nav id="navigation" aria-label="Site">
+          <a href="#showcase">Showcase</a>
+          <a href="#features">Features</a>
+          <a href="#ai-skill">AI Skill</a>
+          <a href="#quick-start">Quick start</a>
+          <a href="#docs">Docs</a>
+        </nav>
+        <div class="head-actions">
+          <a
+            class="repo"
+            href="https://github.com/zyandapadap39-dot/RenderLitev"
+            target="_blank"
+            rel="noopener"
+            aria-label="RenderLite on GitHub, 0 stars"
+          >
+            <svg class="icon" aria-hidden="true"><use href="icons.svg#github"></use></svg
+            ><span>GitHub</span
+            ><span class="star"
+              ><svg class="icon" aria-hidden="true"><use href="icons.svg#star"></use></svg
+              ><span id="stars">0</span></span
+            >
+          </a>
+          <button
+            class="bare menu"
+            aria-expanded="false"
+            aria-controls="navigation"
+            aria-label="Open menu"
+          >
+            <svg class="icon" aria-hidden="true"><use href="icons.svg#menu"></use></svg>
+          </button>
+        </div>
+      </div>
+    </header>
+    <main id="content">
+      <section id="top" class="hero">
+        <canvas id="starscape" aria-hidden="true"></canvas>
+        <div class="wrap intro">
+          <div class="pitch">
+            <a
+              class="announcement"
+              href="https://github.com/zyandapadap39-dot/RenderLitev/releases/tag/v0.3.0"
+              ><span class="dot"></span>v0.3.0 is live <span class="divider"></span> Release notes
+              <svg class="icon" aria-hidden="true"><use href="icons.svg#arrow"></use></svg
+            ></a>
+            <h1>From code<br />to <span>motion.</span></h1>
+            <p>
+              Turn HTML, CSS, Canvas and Three.js animations into MP4 videos. Render locally with Studio,
+              the CLI or your AI coding agent.
+            </p>
+            <div class="buttons">
+              <a
+                class="btn primary"
+                href="https://github.com/zyandapadap39-dot/RenderLitev/releases/download/v0.3.0/RenderLite-v0.3.0.zip"
+                ><svg class="icon" aria-hidden="true"><use href="icons.svg#download"></use></svg>
+                Download ZIP</a
+              >
+              <button class="btn secondary" id="watch">
+                <svg class="icon" aria-hidden="true"><use href="icons.svg#play"></use></svg> Watch demo
+              </button>
+            </div>
+            <div class="fine">
+              <svg class="icon" aria-hidden="true"><use href="icons.svg#license"></use></svg> Open source
+              <span></span> MIT license <span></span> No watermark
+            </div>
+          </div>
+          <div
+            class="preview"
+            id="preview"
+            role="group"
+            aria-label="Interactive animation of a ringed planet"
+          >
+            <div class="stage">
+              <div class="skyGlow"></div>
+              <div class="frame" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+              <div class="live"><span class="dot"></span><span id="live">Live preview</span></div>
+              <span class="format">CANVAS 2D</span>
+              <canvas id="orbit" aria-hidden="true"></canvas>
+              <img
+                id="poster"
+                src="assets/orbit.webp"
+                fetchpriority="high"
+                width="1952"
+                height="1120"
+                alt=""
+              />
+              <div class="transport">
+                <button id="toggle" class="bare" aria-label="Pause animation" title="Pause animation">
+                  <svg class="icon" aria-hidden="true"><use href="icons.svg#pause"></use></svg>
+                </button>
+                <span class="clock" id="clock">00:02</span>
+                <input
+                  id="seek"
+                  type="range"
+                  min="0"
+                  max="8000"
+                  step="40"
+                  value="2000"
+                  aria-label="Animation position, 8 seconds"
+                />
+                <span class="clock end">00:08</span>
+                <button class="bare" id="expand" title="Expand preview" aria-label="Expand preview">
+                  <svg class="icon" aria-hidden="true"><use href="icons.svg#fullscreen"></use></svg>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section id="showcase" class="wrap section gallery">
+        <div class="headrow">
+          <h2>Made with RenderLite</h2>
+          <div class="arrows">
+            <button class="bare showall" id="view-all" aria-expanded="false" aria-controls="clips">
+              <svg class="icon" aria-hidden="true"><use href="icons.svg#grid"></use></svg
+              ><span>View all</span>
+            </button>
+            <button class="round go-back" id="prev" aria-label="Previous examples">
+              <svg class="icon" aria-hidden="true"><use href="icons.svg#arrow"></use></svg>
+            </button>
+            <button class="round" id="next" aria-label="Next examples">
+              <svg class="icon" aria-hidden="true"><use href="icons.svg#arrow"></use></svg>
+            </button>
+          </div>
+        </div>
+        <div id="clips" class="clips" role="group" aria-label="Video gallery">
+          <a
+            class="clip"
+            href="media/helix.mp4"
+            data-scene="helix"
+            data-fps="24"
+            data-size="960×540"
+            aria-label="Play Helix, 6 seconds"
+          >
+            <div class="thumb">
+              <img src="assets/helix-cover.webp" width="640" height="360" alt="" /><span
+                class="round play"
+                ><svg class="icon" aria-hidden="true"><use href="icons.svg#play"></use></svg></span
+              ><time datetime="PT6S">0:06</time>
+            </div>
+            <div class="caption">
+              <h3>Helix</h3>
+              <span>Three.js</span>
+            </div></a
+          >
+          <a
+            class="clip"
+            href="media/rebound.mp4"
+            data-scene="rebound"
+            data-fps="30"
+            data-size="720×720"
+            aria-label="Play Bounce Back, 3 seconds"
+          >
+            <div class="thumb">
+              <img src="assets/rebound-cover.webp" width="640" height="360" alt="" /><span
+                class="round play"
+                ><svg class="icon" aria-hidden="true"><use href="icons.svg#play"></use></svg></span
+              ><time datetime="PT3S">0:03</time>
+            </div>
+            <div class="caption">
+              <h3>Bounce Back</h3>
+              <span>Canvas</span>
+            </div></a
+          >
+          <a
+            class="clip"
+            href="media/turbine.mp4"
+            data-scene="turbine"
+            data-fps="24"
+            data-size="960×540"
+            aria-label="Play Turbine, 4 seconds"
+          >
+            <div class="thumb">
+              <img src="assets/turbine-cover.webp" width="640" height="360" alt="" /><span
+                class="round play"
+                ><svg class="icon" aria-hidden="true"><use href="icons.svg#play"></use></svg></span
+              ><time datetime="PT4S">0:04</time>
+            </div>
+            <div class="caption">
+              <h3>Turbine</h3>
+              <span>Three.js</span>
+            </div></a
+          >
+          <a
+            class="clip"
+            href="media/gears.mp4"
+            data-scene="gears"
+            data-fps="24"
+            data-size="960×540"
+            aria-label="Play Gear Lab, 3 seconds"
+          >
+            <div class="thumb">
+              <img src="assets/gears-cover.webp" width="640" height="360" alt="" /><span
+                class="round play"
+                ><svg class="icon" aria-hidden="true"><use href="icons.svg#play"></use></svg></span
+              ><time datetime="PT3S">0:03</time>
+            </div>
+            <div class="caption">
+              <h3>Gear Lab</h3>
+              <span>Canvas</span>
+            </div></a
+          >
+          <a
+            class="clip"
+            href="media/orbit.mp4"
+            data-scene="orbit"
+            data-fps="24"
+            data-size="960×540"
+            aria-label="Play Orbit, 3 seconds"
+          >
+            <div class="thumb">
+              <img src="assets/orbit-cover.webp" width="640" height="360" alt="" /><span
+                class="round play"
+                ><svg class="icon" aria-hidden="true"><use href="icons.svg#play"></use></svg></span
+              ><time datetime="PT3S">0:03</time>
+            </div>
+            <div class="caption">
+              <h3>Orbit</h3>
+              <span>Canvas</span>
+            </div></a
+          >
+          <a
+            class="clip"
+            href="media/kinetic.mp4"
+            data-scene="kinetic"
+            data-fps="24"
+            data-size="960×540"
+            aria-label="Play Kinetic Type, 5 seconds"
+          >
+            <div class="thumb">
+              <img src="assets/kinetic-cover.webp" width="640" height="360" alt="" /><span
+                class="round play"
+                ><svg class="icon" aria-hidden="true"><use href="icons.svg#play"></use></svg></span
+              ><time datetime="PT5S">0:05</time>
+            </div>
+            <div class="caption">
+              <h3>Kinetic Type</h3>
+              <span>HTML + CSS</span>
+            </div></a
+          >
+        </div>
+        <p class="sr" role="status" id="clip-status"></p>
+        <noscript
+          ><a
+            href="https://github.com/zyandapadap39-dot/RenderLitev/releases/download/v0.3.0/RenderLite-v0.3.0-Demo.mp4"
+            >Download the 10-second demo</a
+          ></noscript
+        >
+      </section>
+      <section id="features" class="band">
+        <div class="wrap section split studio">
+          <div class="story">
+            <span class="tag"
+              ><svg class="icon" aria-hidden="true"><use href="icons.svg#frame"></use></svg> RenderLite
+              Studio</span
+            >
+            <h2>Edit your scenes. <br />Export one video.</h2>
+            <p>
+              Open a local HTML file, preview it frame by frame and export an H.264 MP4 right on your
+              computer.
+            </p>
+            <div class="tour">
+              <details name="tour" open>
+                <summary>
+                  <svg class="icon" aria-hidden="true"><use href="icons.svg#timeline"></use></svg> Scene
+                  timeline
+                  <svg class="icon" aria-hidden="true"><use href="icons.svg#chevron"></use></svg>
+                </summary>
+                <p>
+                  Arrange up to 100 scenes. Duplicate a clip, adjust its length or match the whole
+                  sequence to your narration.
+                </p>
+              </details>
+              <details name="tour">
+                <summary>
+                  <svg class="icon" aria-hidden="true"><use href="icons.svg#wave"></use></svg> Audio and
+                  captions
+                  <svg class="icon" aria-hidden="true"><use href="icons.svg#chevron"></use></svg>
+                </summary>
+                <p>
+                  Mix narration, looping music and up to 16 effects. Use timed SRT captions or estimate
+                  phrase timing from pauses in your voiceover and supplied text.
+                </p>
+              </details>
+              <details name="tour">
+                <summary>
+                  <svg class="icon" aria-hidden="true"><use href="icons.svg#box"></use></svg> Export
+                  settings
+                  <svg class="icon" aria-hidden="true"><use href="icons.svg#chevron"></use></svg>
+                </summary>
+                <p>
+                  Choose landscape, square or vertical video. On an older PC, start with Quick draft for
+                  360p, 15 fps and low-memory mode. Three.js scenes require WebGL 2.
+                </p>
+              </details>
+            </div>
+          </div>
+          <button class="screen" id="zoom" aria-label="View the full RenderLite Studio screenshot">
+            <img
+              src="assets/studio.png"
+              width="1366"
+              height="768"
+              loading="lazy"
+              alt="Studio with a preview of the animated fan and three scenes in the timeline"
+            /><span class="zoom-icon"
+              ><svg class="icon" aria-hidden="true"><use href="icons.svg#fullscreen"></use></svg
+            ></span>
+          </button>
+        </div>
+      </section>
+      <section id="ai-skill" class="wrap section split skill">
+        <div class="story">
+          <span class="tag"
+            ><svg class="icon" aria-hidden="true"><use href="icons.svg#code"></use></svg> RenderLite AI
+            Skill</span
+          >
+          <h2>Start with a prompt.</h2>
+          <p>
+            Ask Codex or Claude Code to build an editable animation, render a draft and check the video.
+            You can open the same scene in Studio.
+          </p>
+          <ol class="steps">
+            <li>
+              <span
+                ><a href="#quick-start">Set up RenderLite</a> and install your coding agent
+                separately.</span
+              >
+            </li>
+            <li>
+              <span>Run the install command in the folder containing <code>package.json</code>.</span>
+            </li>
+            <li><span>Open that folder in your agent, start a new session and paste a prompt.</span></li>
+          </ol>
+          <a
+            class="textlink"
+            href="https://github.com/zyandapadap39-dot/RenderLitev/blob/v0.3.0/docs/AI-SKILL.md"
+            >Read the AI Skill guide
+            <svg class="icon" aria-hidden="true"><use href="icons.svg#external"></use></svg
+          ></a>
+        </div>
+        <div class="tool">
+          <div class="switches" role="group" aria-label="Coding agent">
+            <button data-agent="codex" aria-pressed="true">Codex</button
+            ><button data-agent="claude" aria-pressed="false">Claude Code</button>
+          </div>
+          <div class="tool-content">
+            <span class="sub">Install in terminal</span>
+            <div class="command">
+              <code id="install">npm run skill:install -- codex</code
+              ><button class="copy bare" data-copy="install" aria-label="Copy install command">
+                <svg class="icon" aria-hidden="true"><use href="icons.svg#copy"></use></svg>
+              </button>
+            </div>
+            <div class="prompt-head">
+              <label for="prompt-type" class="sub">Example prompt</label>
+              <div class="select">
+                <select id="prompt-type">
+                  <option value="canvas">Canvas</option>
+                  <option value="three">Three.js</option>
+                  <option value="css">HTML &amp; CSS</option>
+                  <option value="multi">Multi-scene</option>
+                  <option value="ph">Filipino</option></select
+                ><svg class="icon" aria-hidden="true"><use href="icons.svg#chevron"></use></svg>
+              </div>
+            </div>
+            <p id="prompt" aria-live="polite">
+              <strong>$renderlite</strong> Create a three-second square animation of a basketball
+              bouncing on a sunset court. Use Canvas, add a moving shadow and export a 360×360 draft at
+              15 fps. Verify all 45 frames and keep the editable HTML.
+            </p>
+            <button class="compact copy" data-copy="prompt">
+              <svg class="icon" aria-hidden="true"><use href="icons.svg#copy"></use></svg> Copy prompt
+            </button>
+          </div>
+        </div>
+      </section>
+      <section id="quick-start" class="band">
+        <div class="wrap section split setup">
+          <div class="story">
+            <span class="tag"
+              ><svg class="icon" aria-hidden="true"><use href="icons.svg#terminal"></use></svg> Quick
+              start</span
+            >
+            <h2>Run it locally.</h2>
+            <p>
+              Download and extract the source ZIP. You'll need Node.js 22 or 24, FFmpeg with ffprobe, and
+              a compatible Chromium browser. The first setup needs internet access.
+            </p>
+            <div class="buttons">
+              <a
+                class="btn primary"
+                href="https://github.com/zyandapadap39-dot/RenderLitev/releases/download/v0.3.0/RenderLite-v0.3.0.zip"
+                ><svg class="icon" aria-hidden="true"><use href="icons.svg#download"></use></svg>
+                Download v0.3.0</a
+              ><a
+                class="textlink"
+                href="https://github.com/zyandapadap39-dot/RenderLitev/releases/tag/v0.3.0"
+                >Release notes
+                <svg class="icon" aria-hidden="true"><use href="icons.svg#external"></use></svg
+              ></a>
+            </div>
+            <small
+              >Only open HTML and media you trust. Studio runs scene JavaScript on your computer.</small
+            >
+          </div>
+          <div class="tool">
+            <div class="switches" role="group" aria-label="Installation method">
+              <button data-install="windows" aria-pressed="true">
+                <svg class="icon" aria-hidden="true"><use href="icons.svg#windows"></use></svg> Windows
+              </button>
+              <button data-install="terminal" aria-pressed="false">
+                <svg class="icon" aria-hidden="true"><use href="icons.svg#terminal"></use></svg> Terminal
+              </button>
+            </div>
+            <div class="tool-content" id="windows">
+              <ol class="steps">
+                <li>
+                  <span
+                    >Open the extracted folder and run <code>Setup-Windows.cmd</code>. It can install
+                    missing tools with WinGet.</span
+                  >
+                </li>
+                <li>
+                  <span
+                    >Run <code>Start-RenderLite.cmd</code> and leave the terminal open. Studio opens the
+                    Orbit example.</span
+                  >
+                </li>
+                <li>
+                  <span
+                    >Choose <b>Quick draft</b>, then <b>Export MP4</b>. Your video will appear in the
+                    <code>renders</code> folder.</span
+                  >
+                </li>
+              </ol>
+              <a
+                class="textlink"
+                href="https://github.com/zyandapadap39-dot/RenderLitev/blob/v0.3.0/docs/WINDOWS.md"
+                lang="fil"
+                >Gabay sa Windows sa Filipino
+                <svg class="icon" aria-hidden="true"><use href="icons.svg#external"></use></svg
+              ></a>
+            </div>
+            <div id="terminal" class="tool-content" hidden>
+              <p>With Node.js and FFmpeg installed, run these commands in the extracted folder.</p>
+              <div class="command stack">
+                <pre id="setup">
+npm ci --ignore-scripts
+npx playwright install chromium
+npm run doctor
+npm start</pre>
+                <button class="copy bare" data-copy="setup" aria-label="Copy setup commands">
+                  <svg class="icon" aria-hidden="true"><use href="icons.svg#copy"></use></svg>
+                </button>
+              </div>
+              <p>
+                To render a sample without opening Studio, replace <code>npm start</code> with
+                <code>npm run demo:timeline</code>.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section id="docs" class="wrap section docs">
+        <div class="headrow">
+          <h2>Documentation</h2>
+          <a class="textlink" href="https://github.com/zyandapadap39-dot/RenderLitev/tree/v0.3.0/docs"
+            >All docs <svg class="icon" aria-hidden="true"><use href="icons.svg#external"></use></svg
+          ></a>
+        </div>
+        <div class="manuals">
+          <a href="https://github.com/zyandapadap39-dot/RenderLitev/blob/v0.3.0/docs/SCENES.md"
+            ><svg class="icon" aria-hidden="true"><use href="icons.svg#code"></use></svg>
+            <h3>
+              Scene API <svg class="icon" aria-hidden="true"><use href="icons.svg#external"></use></svg>
+            </h3>
+            <p>Control animation time and camera keyframes.</p></a
+          >
+          <a href="https://github.com/zyandapadap39-dot/RenderLitev/blob/v0.3.0/docs/TIMELINE.md"
+            ><svg class="icon" aria-hidden="true"><use href="icons.svg#timeline"></use></svg>
+            <h3>
+              Timeline guide
+              <svg class="icon" aria-hidden="true"><use href="icons.svg#external"></use></svg>
+            </h3>
+            <p>Combine scenes, narration and timed effects.</p></a
+          >
+          <a href="https://github.com/zyandapadap39-dot/RenderLitev/blob/v0.3.0/docs/CLI.md"
+            ><svg class="icon" aria-hidden="true"><use href="icons.svg#terminal"></use></svg>
+            <h3>
+              CLI reference
+              <svg class="icon" aria-hidden="true"><use href="icons.svg#external"></use></svg>
+            </h3>
+            <p>Look up presets, flags and batch commands.</p></a
+          >
+          <a href="https://github.com/zyandapadap39-dot/RenderLitev/blob/v0.3.0/docs/AI-SKILL.md"
+            ><svg class="icon" aria-hidden="true"><use href="icons.svg#book"></use></svg>
+            <h3>
+              AI Skill guide
+              <svg class="icon" aria-hidden="true"><use href="icons.svg#external"></use></svg>
+            </h3>
+            <p>Install, update and troubleshoot the skill.</p></a
+          >
+        </div>
+      </section>
+    </main>
+    <footer>
+      <div class="wrap foot">
+        <a href="#top" class="brand"
+          ><img src="assets/mark.svg" width="32" height="32" alt="" />RenderLite</a
+        >
+        <span
+          >Open source under the
+          <a href="https://github.com/zyandapadap39-dot/RenderLitev/blob/v0.3.0/LICENSE"
+            >MIT license</a
+          ></span
+        >
+        <div>
+          <a href="https://github.com/zyandapadap39-dot/RenderLitev/issues">Report a bug</a
+          ><a href="https://github.com/zyandapadap39-dot/RenderLitev/blob/v0.3.0/CONTRIBUTING.md"
+            >Contribute</a
+          ><a href="https://github.com/zyandapadap39-dot/RenderLitev"
+            ><svg class="icon" aria-hidden="true"><use href="icons.svg#github"></use></svg> GitHub</a
+          >
+        </div>
+      </div>
+    </footer>
+    <dialog id="viewer" aria-labelledby="movie-name">
+      <div class="dialog-header">
+        <h2 id="movie-name">RenderLite demo</h2>
+        <button class="bare close" aria-label="Close viewer">
+          <svg class="icon" aria-hidden="true"><use href="icons.svg#close"></use></svg>
+        </button>
+      </div>
+      <div class="media-holder">
+        <video id="player" controls playsinline preload="none" aria-label="Video example"></video>
+        <img
+          src="assets/studio.png"
+          loading="lazy"
+          id="screenshot"
+          alt="RenderLite Studio editing a timeline with gears, turbine and orbit"
+          hidden
+        />
+      </div>
+      <div class="dialog-tail">
+        <span id="info"></span
+        ><a
+          id="source"
+          href="https://github.com/zyandapadap39-dot/RenderLitev/tree/v0.3.0/examples"
+          class="textlink"
+          target="_blank"
+          rel="noopener"
+          >Source <svg class="icon" aria-hidden="true"><use href="icons.svg#external"></use></svg></a
+        ><a
+          href="https://github.com/zyandapadap39-dot/RenderLitev/releases/download/v0.3.0/RenderLite-v0.3.0-Demo.mp4"
+          id="save"
+          class="compact"
+          download
+          ><svg class="icon" aria-hidden="true"><use href="icons.svg#download"></use></svg> Download
+          MP4</a
+        >
+      </div>
+    </dialog>
+    <div id="notice" role="status"></div>
+  </body>
+</html>

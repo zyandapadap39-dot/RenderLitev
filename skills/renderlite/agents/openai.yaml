@@ -1,4 +1,0 @@
-interface:
-  display_name: "RenderLite AI Skill"
-  short_description: "Create animated scenes and export local MP4 videos"
-  default_prompt: "Use $renderlite to create an original 8-second vertical Canvas explainer and render a draft MP4."
