@@ -9,6 +9,8 @@ Run commands from the project directory. Arguments after `npm run render --` are
 | `npm run demo` | Generate an original soundtrack and render the Orbit scene |
 | `node src/cli.js --help` | Show command options |
 | `npm run render -- scene.html` | Render one scene to `renders/scene.mp4` |
+| `npm run project -- examples/timeline.json` | Render one [timeline](TIMELINE.md) from a JSON object |
+| `npm run demo:timeline` | Render and verify a 720p three-scene MP4 with a generated score and effects |
 | `npm run batch -- examples/jobs.json` | Run a job list sequentially |
 
 | Additional command | Action |
@@ -48,7 +50,7 @@ For verification, `--size` is the exact output width and height. All four expect
 
 | CLI flag | JSON key | Default and accepted values |
 | --- | --- | --- |
-| Positional HTML path | `input` | Required local HTML or HTM file |
+| Positional HTML path | `input` | Local HTML or HTM file, required for a single scene |
 | `--out` | `out` | MP4 path, defaults to `renders/<source-name>.mp4` |
 | `--size` | `size` | `720` by default, also `360`, `1080`, `2160` or `WIDTHxHEIGHT` |
 | `--aspect` | `aspect` | `wide` preserves dimensions, `tall` swaps them, `square` takes the shorter side |
@@ -63,13 +65,17 @@ For verification, `--size` is the exact output width and height. All four expect
 | `--sfx` | `sfx` | Optional effects file |
 | `--sfx-gain` | `sfxGain` | 65 percent |
 | `--sfx-at` | `sfxAt` | 0 seconds |
-| `--subs` | `subs` | Optional local UTF-8 SRT file |
+| `--subs` | `subs` | UTF-8 SRT or a .txt transcript in auto mode |
+| `--caption-sync` | `captionSync` | `video` (default), `voice` or `auto`. The last two require narration and captions. |
+| `--eco` | `eco` | Boolean, default false. Limit buffering and use one encoder thread. |
+| Project or batch JSON | `scenes` | Array of 1–100 objects with `input` and `duration`. Replaces top-level `input`. |
+| Project or batch JSON | `effects` | Array of `file`, `at` and `gain` objects. Up to 16 effects including `sfx`. |
 
 Both dimensions must be even and between 64 and 4096 inclusive. The pixel budget is 3840 × 2160. The source HTML receives a viewport of the requested dimensions. The page controls the layout.
 
 Track gains range from 0 to 200 percent. Offsets are nonnegative, up to 3600 seconds. Audio at or after the end of a fixed video is trimmed. Studio playback caps preview volume at 100 percent per track. The final mix uses the specified gain and a limiter.
 
-The optional SRT uses video time. With `--duration auto --voice-at 0.25`, the video runs through the end of the voice plus its 0.25-second lead-in, rounded up to a frame boundary. Shift voice-relative cue times by the lead-in. For an example with all audio flags, see [synchronization](AI-SKILL.md#5-synchronize-a-finished-scene).
+The optional SRT uses video time. With `--duration auto --voice-at 0.25`, the video runs through the end of the voice plus its 0.25-second lead-in, rounded up to a frame boundary. Set `--caption-sync voice` to shift voice-relative cues. Set `--caption-sync auto` to estimate phrase timing from narration pauses. See [project limits and examples](TIMELINE.md). For an example with all audio flags, see [synchronization](AI-SKILL.md#5-synchronize-a-finished-scene).
 
 ## Encoding presets
 
@@ -79,7 +85,7 @@ The optional SRT uses video time. With `--duration auto --voice-at 0.25`, the vi
 | Balanced | PNG | veryfast | 18 | 4 |
 | Master | PNG | medium | 15 | 6 |
 
-All presets output H.264, 8-bit YUV 4:2:0 and a fast-start MP4 container. If a track is present, the output includes stereo AAC at 48 kHz. The thread setting applies to x264. Draft also uses one JPEG decoding thread and one thread per FFmpeg filter pool. Selecting `--preset draft` by itself preserves the configured dimensions and fps. Chromium and audio processing also consume resources.
+The thread counts above apply with Low memory off. With `--eco`, x264 uses one thread and a single reference frame. All presets output H.264, 8-bit YUV 4:2:0 and a fast-start MP4 container. If a track is present, the output includes stereo AAC at 48 kHz. The thread setting applies to x264. Draft also uses one JPEG decoding thread and one thread per FFmpeg filter pool. Selecting `--preset draft` by itself preserves the configured dimensions and fps. Chromium and audio processing also consume resources.
 
 ## Batch files and output
 

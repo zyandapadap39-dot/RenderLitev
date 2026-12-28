@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Cutaway · Axial fan</title>
+    <style>
+      @font-face {
+        font-family: Manrope;
+        src: url('/@renderlite/manrope.woff2');
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        height: 100vh;
+        margin: 0;
+        overflow: hidden;
+        background: radial-gradient(ellipse at 67% 46%, #204656, #0c1827 56%, #060e17);
+        color: #edf8ff;
+        font:
+          700 2.35vmin Manrope,
+          sans-serif;
+      }
+      canvas {
+        position: fixed;
+        inset: 0;
+      }
+      header,
+      footer {
+        position: absolute;
+        left: 5.8vw;
+        right: 5.8vw;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        font: 600 1.9vmin Manrope;
+        letter-spacing: 0.21em;
+        color: #a9c6d6;
+      }
+      header {
+        top: 6vh;
+      }
+      footer {
+        bottom: 5.5vh;
+      }
+      header b {
+        color: white;
+      }
+      header b:before {
+        content: '';
+        display: inline-block;
+        width: 1.9vmin;
+        height: 1.9vmin;
+        background: #ff7944;
+        margin-right: 1.4vmin;
+        transform: skew(-20deg);
+      }
+      main {
+        position: absolute;
+        left: 5.8vw;
+        top: 35%;
+      }
+      h1 {
+        font-size: 10.4vmin;
+        font-weight: 800;
+        letter-spacing: -0.06em;
+        line-height: 1;
+        margin: 0 0 2.3vmin;
+      }
+      h1 span {
+        display: block;
+        color: #ff8851;
+      }
+      em {
+        font-style: normal;
+        color: #9bbccf;
+        font-weight: 500;
+      }
+      .rule {
+        position: absolute;
+        bottom: 3.6vh;
+        left: 5.8vw;
+        right: 5.8vw;
+        background: #ffffff2b;
+        height: 0.26vmin;
+      }
+      #progress {
+        background: #ff8652;
+        height: 100%;
+        transform-origin: left;
+      }
+      @media (max-aspect-ratio: 4/3) {
+        body {
+          background: radial-gradient(ellipse at 50% 60%, #204656, #0c1827 56%, #060e17);
+        }
+        main {
+          top: 13%;
+        }
+        h1 {
+          font-size: 9vmin;
+          margin: 0 0 1.6vmin;
+        }
+        h1 span {
+          display: inline;
+        }
+        em {
+          font-size: 2.8vmin;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <script type="module" src="fan.js"></script>
+    <header><b>CUTAWAY</b><span>AXIAL FAN &nbsp; / &nbsp; 01</span></header>
+    <main>
+      <h1>Inside <span>the fan.</span></h1>
+      <em>18 blades · One rotating shaft</em>
+    </main>
+    <footer>
+      <span id="phase">01 &nbsp; ASSEMBLY</span><span>RENDERLITE &nbsp; / &nbsp; 3D</span>
+    </footer>
+    <div class="rule"><div id="progress"></div></div>
+  </body>
+</html>

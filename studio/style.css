@@ -1056,3 +1056,209 @@ dialog input {
   background: #482e25;
   border-color: var(--accent);
 }
+
+/* The playhead and sound markers share the same time scale as the clip strip. */
+.timeline {
+  margin-top: 16px;
+}
+.timeline .sectionTitle {
+  justify-content: start;
+  gap: 6px;
+  margin-bottom: 6px;
+}
+#cutCount {
+  margin-right: auto;
+  margin-left: 8px;
+}
+.timeline .sectionTitle button,
+#addEffect {
+  height: 28px;
+  font-size: 12px;
+  padding: 0 9px;
+  gap: 4px;
+  border-radius: 6px;
+}
+.timeline .sectionTitle #earlier,
+.timeline .sectionTitle #later {
+  font-size: 16px;
+  min-width: 30px;
+  padding: 0;
+}
+#addClip {
+  background: #37231e;
+  border-color: #724237;
+  color: #ffad92;
+}
+#addClip i {
+  width: 14px;
+  height: 14px;
+}
+.scroll {
+  overflow-x: auto;
+  scrollbar-width: thin;
+}
+#rail {
+  position: relative;
+}
+#clips {
+  display: flex;
+  background: #15171e;
+}
+.clip {
+  min-width: 0;
+  overflow: hidden;
+  justify-content: start;
+  gap: 7px;
+  padding: 0 7px;
+  background: #222734;
+  border-color: #3b4254;
+  color: #dce5fa;
+  border-radius: 5px;
+}
+.clip[aria-pressed='true'] {
+  background: #442a23;
+  border-color: var(--accent);
+  color: #ffe0d2;
+}
+.clip:hover {
+  filter: brightness(1.25);
+}
+.clip b,
+.clip small {
+  font-size: 11px;
+  opacity: 0.8;
+}
+.clip span,
+.cue span {
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  overflow: hidden;
+  flex: 1;
+  text-align: left;
+}
+.clip span {
+  text-transform: capitalize;
+}
+#playhead {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  background: white;
+  pointer-events: none;
+  width: 2px;
+}
+#playhead:after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -4px;
+  border: 5px solid transparent;
+  border-top-color: white;
+}
+#effectLane {
+  height: 24px;
+  background: #18191f;
+  position: relative;
+}
+.cueMark {
+  position: absolute;
+  top: 3px;
+  background: #ffbf77;
+  color: #3b2514;
+  width: 18px;
+  height: 18px;
+  border: none;
+  padding: 0;
+  font-size: 10px;
+  border-radius: 4px;
+}
+.cueMark:hover {
+  background: #ffdaaa;
+}
+#effects {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+  gap: 7px;
+  margin-top: 8px;
+}
+.cue {
+  font-size: 12px;
+  min-width: 0;
+  padding: 0 12px;
+}
+.cue b {
+  color: #ffc071;
+}
+.cue small {
+  color: #c5c6d1;
+  font-size: 11px;
+}
+.eco {
+  margin-top: 10px;
+  color: var(--muted);
+  font-size: 12px;
+}
+.eco label:not(.button) {
+  margin: 0;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+.eco input {
+  margin: 0;
+  accent-color: var(--accent);
+}
+#newClip .actions {
+  justify-content: end;
+  margin-top: 20px;
+}
+#clipSource,
+#captionSync {
+  padding-left: 12px;
+}
+#newClip,
+#mixer {
+  max-width: calc(100vw - 24px);
+}
+@media (min-width: 901px) and (max-height: 900px) {
+  #player:not(:fullscreen) #screen {
+    max-height: max(245px, calc(100vh - 400px));
+    width: 100%;
+  }
+  .timeline,
+  .tracks {
+    margin-top: 12px;
+  }
+  .tracks .sectionTitle {
+    margin-bottom: 6px;
+  }
+  .track {
+    height: 56px;
+  }
+  #presetInfo {
+    display: none;
+  }
+}
+@media (max-width: 580px) {
+  #cutCount {
+    display: none;
+  }
+  .timeline h2 {
+    margin-right: auto;
+  }
+  .timeline .sectionTitle {
+    gap: 4px;
+  }
+  .timeline .sectionTitle button {
+    font-size: 11px;
+    padding: 0 6px;
+  }
+  .clip {
+    gap: 4px;
+    padding: 0 4px;
+    font-size: 11px;
+  }
+  .clip small {
+    display: none;
+  }
+}

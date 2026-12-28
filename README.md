@@ -2,15 +2,15 @@
 
 Turn local HTML, CSS, Canvas and Three.js animations into H.264 MP4s. RenderLite Studio and the RenderLite AI Skill share the same renderer. Start a scene with a coding agent, open its HTML in Studio for a manual review and use the CLI for repeatable exports.
 
-[Install the AI Skill](docs/AI-SKILL.md) · [Windows guide in Filipino](docs/WINDOWS.md) · [Scene API](docs/SCENES.md) · [CLI reference](docs/CLI.md) · [Contributing](CONTRIBUTING.md)
+[Timeline guide](docs/TIMELINE.md) · [Install the AI Skill](docs/AI-SKILL.md) · [Windows guide in Filipino](docs/WINDOWS.md) · [Scene API](docs/SCENES.md) · [CLI reference](docs/CLI.md) · [Contributing](CONTRIBUTING.md)
 
-![RenderLite Studio previewing Orbit, with Quick draft and four audio and caption inputs](docs/studio.png)
+![RenderLite Studio editing a 3D fan between Gear Lab and Orbit in a ten-second timeline](docs/studio.png)
 
 | Start here | What to do after [setup](#quick-start) |
 | --- | --- |
-| **Studio** | Run `npm start` to preview a scene, adjust narration and export a queue. |
+| **Studio** | Run `npm start` to arrange scenes and effects, preview captions and export a queue. |
 | **AI Skill** | Run `npm run skill:install -- both` to make the project instructions available to Codex and Claude Code. [Choose one client or try a prompt](docs/AI-SKILL.md). |
-| **CLI** | Run `npm run demo:gears` to build and verify an eight-second vertical explainer with captions and music. |
+| **CLI** | Run `npm run demo:timeline` for a ten-second 720p video with music and two effects. |
 
 ## What you can render
 
@@ -18,11 +18,12 @@ Turn local HTML, CSS, Canvas and Three.js animations into H.264 MP4s. RenderLite
 | --- | --- |
 | HTML and CSS | Samples CSS animations, including their delays and keyframes |
 | JavaScript and Canvas | Advances animation callbacks and timers on a frame clock |
-| Three.js | Supplies a local ES module and renders WebGL 2 in Chromium |
+| Three.js | Renders WebGL 2 locally with [camera, object and light keyframes](docs/SCENES.md#scene-time-and-3d-keyframes) |
+| Timeline | Combines up to 100 local scenes into one MP4 with frame-aligned cuts |
 | Narration | Sets the duration from a voice track, including its start offset |
-| Music and effects | Loops a music bed and places an effect track at a chosen time |
-| Captions | Burns plain UTF-8 SRT text into the video |
-| Batch work | Processes the Studio queue or a JSON job list one scene at a time |
+| Music and effects | Loops a music bed and mixes up to 16 individually timed sound effects |
+| Captions | Burns in SRT or estimates phrase timing from supplied text and narration pauses |
+| Batch work | Processes queued projects in order, with one MP4 per job |
 
 Video export supports landscape, portrait and square formats. Choose 360p, 720p, 1080p or UHD 4K, or set even custom dimensions in the CLI. Draft mode uses JPEG input frames and two video encoder threads. The encoder streams frames through a pipe, so there is no folder of frame images to clean up.
 
@@ -45,12 +46,23 @@ On Linux, `npx playwright install --with-deps chromium` can also install the sys
 
 1. Launch Studio. The Orbit example opens automatically.
 2. Pick **Examples** to try CSS or Three.js, or choose **Open HTML** to load a trusted scene.
-3. Choose an aspect ratio, resolution, frame rate, duration and preset. Use **Quick draft** on slower hardware. It selects 360p, 15 fps and Draft while keeping your aspect and timing.
-4. Add local audio or SRT files if needed. Select a loaded track to adjust its volume or offset. **Match voice** follows the end of the voiceover.
+3. For multiple clips, use **+ Scene**. Select a block to adjust its duration, move it with the arrows or replace it. Choose an aspect ratio, resolution, frame rate, duration and preset. Use **Quick draft** on slower hardware. It selects 360p, 15 fps, Draft and Low memory while keeping your aspect and timing.
+4. Add voice, music and sound effects. **Match voice** scales the timeline to the narration. For captions, load a timed SRT or use **Auto** with clean narration and a UTF-8 transcript. [Check phrase timing](docs/TIMELINE.md#set-subtitle-timing) before export.
 5. Use **Export MP4** to render all waiting jobs. **Add to queue** saves the current settings for later in this session.
 6. Open **renders/** to see the results. Leave the app and terminal open until rendering finishes.
 
 Studio adds a numeric suffix to avoid overwriting previous exports. The CLI reports an error if the target already exists.
+
+## Try three scenes in one MP4
+
+This [sample project](examples/timeline.json) moves from a pair of gears to an exploded 3D fan and then to Saturn. It requires WebGL 2. Try the silent draft first or render the scored version. The two commands use different filenames.
+
+```sh
+npm run project -- examples/timeline.json
+npm run demo:timeline
+```
+
+See [Edit a timeline](docs/TIMELINE.md) for a narrated project with multiple sound effects. Automatic captions require supplied text. The renderer estimates timing from pauses and does not transcribe speech.
 
 ## RenderLite AI Skill
 
@@ -66,6 +78,8 @@ Open this folder in your agent. Try this request in Codex, or replace `$renderli
 > $renderlite Create a vertical six-second animation showing a paper plane completing a loop over a city. Draw it in Canvas, render a 360p draft, check the first and last frames, then export a silent 720p MP4. Keep the editable HTML.
 
 The installer copies [the skill](skills/renderlite/SKILL.md) into this checkout only. Your agent supplies the AI and needs permission to write files and run local commands. Studio and the CLI work independently. See the [step-by-step guide](docs/AI-SKILL.md) for discovery checks, privacy, supported workflows, sample prompts and updates.
+
+> $renderlite Create a three-scene explainer about a bicycle drivetrain. Start with a Canvas diagram, use a Three.js camera move to reveal the chain, then animate the gear ratio in CSS. Keep a project JSON and render a 360p low-memory draft. Check both cuts.
 
 ## Command line
 
@@ -85,7 +99,7 @@ npm run render -- examples/kinetic/index.html --voice narration.wav --duration a
 
 ## Drafts for slower computers
 
-The following shortcuts use 15 fps, a 360-pixel short side and Draft encoding. The first example uses the supplied SRT. Run `npm run batch -- examples/drafts.json` to queue all three with their own output names.
+Append `--eco` to a render or draft command to limit buffering and use one encoder thread. Studio’s Quick draft enables this automatically. The following shortcuts use 15 fps, a 360-pixel short side and Draft encoding. The first example uses the supplied SRT. Run `npm run batch -- examples/drafts.json` to queue all three with their own output names.
 
 ```sh
 npm run draft:vertical -- examples/gears/index.html --duration 8 --subs examples/gears/labels.srt --out renders/gears.mp4
@@ -106,6 +120,7 @@ Compared with 720p at 30 fps, these drafts process one eighth as many output pix
 | --- | --- |
 | [Orbit](examples/orbit/orbit.js) | Procedural lighting, rings and orbital motion |
 | [Kinetic](examples/kinetic/index.html) | Animated typography in HTML and CSS |
+| [Turbine](examples/turbine/fan.js) | Twisted blades, an exploded assembly and camera keyframes |
 | [Helix](examples/helix/index.html) | WebGL 2 using the local Three.js module |
 | [Bounce Back](examples/rebound/index.html) | A three-second square basketball animation created through the skill workflow |
 | [Gear Lab](examples/gears/gears.js) | A 36-tooth gear turns a 12-tooth gear. The [timed labels](examples/gears/labels.srt) follow the demonstration. |

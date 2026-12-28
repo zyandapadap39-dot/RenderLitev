@@ -3,9 +3,10 @@ import { pathToFileURL } from 'node:url';
 import path from 'node:path';
 import { mkdir } from 'node:fs/promises';
 import { spawn } from 'node:child_process';
-import { root, files, exists, timeline, tracks } from './config.js';
-import { checkMedia, probe } from './media.js';
-import { openBrowser, scene } from './browser.js';
+import { root, files, exists, planCuts, tracks } from './config.js';
+import { checkMedia, probe, completeTiming, detectSpeech } from './media.js';
+import { composition } from './composition.js';
+import { openBrowser } from './browser.js';
 import { render } from './engine.js';
 
 const ui = pathToFileURL(path.join(root, 'studio', 'index.html')).href;
@@ -57,7 +58,7 @@ export async function studio({
     closing = false,
     stopRequested = false;
   const allow = new Map();
-  for (const name of ['orbit', 'kinetic', 'helix', 'gears', 'rebound'])
+  for (const name of ['orbit', 'kinetic', 'helix', 'gears', 'rebound', 'turbine'])
     allow.set(name, { kind: 'input', file: path.join(root, 'examples', name, 'index.html') });
   const ff = await checkMedia().then(
     () => null,
@@ -100,8 +101,8 @@ export async function studio({
         const { path: file } = await cdp.send('DOM.getFileInfo', { objectId: result.objectId });
         if (kind === 'input' && !/\.html?$/i.test(file))
           throw new Error('Choose an HTML document.');
-        if (kind === 'subs' && !/\.srt$/i.test(file))
-          throw new Error('Choose an SRT subtitle file.');
+        if (kind === 'subs' && !/\.(srt|txt)$/i.test(file))
+          throw new Error('Choose UTF-8 SRT or TXT.');
         const seconds = tracks.includes(kind) ? await probe(file) : 0;
         const id = randomUUID();
         allow.set(id, { kind, file, seconds });
@@ -112,23 +113,36 @@ export async function studio({
     }
     function resolveJob(raw) {
       const job = { ...raw };
-      for (const key of sources) {
-        if (!job[key]) continue;
-        const selected = allow.get(job[key]);
-        if (selected?.kind !== key) throw new Error('Choose a valid ' + key + ' file.');
-        job[key] = selected.file;
+      function resolve(id, kind) {
+        const picked = allow.get(id);
+        if (picked?.kind !== kind) throw new Error('Choose a valid ' + kind + ' file.');
+        return picked.file;
       }
+      // Nested inputs also require Studio file picker IDs.
+      for (const key of sources) if (job[key]) job[key] = resolve(job[key], key);
+      if (job.scenes)
+        job.scenes = job.scenes.map((c) => ({ ...c, input: resolve(c.input, 'input') }));
+      if (job.effects)
+        job.effects = job.effects.map((e) => ({ ...e, file: resolve(e.file, 'sfx') }));
       job.out = path.join(outputDir, outputName(raw.out));
       return job;
     }
     async function draw({ job, frame, refresh }) {
       if (closing || active) return null;
       const key = JSON.stringify(job);
-      if (refresh || previewId !== key || !stage || frame < stage.frame) {
+      if (refresh || previewId !== key || !stage) {
         await dropPreview();
-        const ready = timeline(await files(resolveJob(job)), allow.get(job.voice)?.seconds);
+        const request = await files(resolveJob(job));
+        const voice = allow.get(job.voice);
+        if (request.captionSync === 'auto' && (refresh || !voice.regions))
+          voice.regions = await detectSpeech(voice.file, voice.seconds, signal);
+        const ready = await completeTiming(request, signal, {
+          preview: true,
+          voiceSeconds: voice?.seconds,
+          regions: voice?.regions,
+        });
         worker ??= await openBrowser();
-        stage = await scene(worker, ready, { preview: true });
+        stage = composition(worker, ready, { preview: true, signal });
         previewId = key;
       }
       try {
@@ -187,6 +201,7 @@ export async function studio({
           throw new Error('Unknown Studio command.');
       }
     });
+    await page.addInitScript({ content: 'window.planCuts = ' + planCuts.toString() });
     await page.goto(ui);
     console.log('RenderLite Studio is open. Close its tab to quit.');
     if (signal?.aborted) stop();

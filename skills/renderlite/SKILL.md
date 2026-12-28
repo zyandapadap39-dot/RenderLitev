@@ -1,6 +1,6 @@
 ---
 name: renderlite
-description: Create original HTML, CSS, Canvas 2D or Three.js animations and render them as local MP4 videos with RenderLite Studio's CLI. Use for short explainers, motion graphics, Reels, Shorts, voiceover timing, SRT burn-in, music, sound effects or batch exports in a RenderLite checkout. Skip unrelated video editing, uploads and publishing.
+description: Create original HTML, CSS, Canvas 2D or Three.js animations and render them as local MP4 videos with RenderLite Studio's CLI. Use for short explainers, motion graphics, Reels, Shorts, voiceover timing, multi-scene timelines, SRT and transcript alignment, music, sound effects or batch exports in a RenderLite checkout. Skip unrelated video editing, uploads and publishing.
 ---
 
 # RenderLite
@@ -18,7 +18,7 @@ Work from the trusted toolkit root containing `src/cli.js`, `package.json` and `
 - Start a new project with `npm run scene -- canvas sunrise`. Choose `css`, `canvas` or `three` and a unique lowercase slug. Open `work/sunrise/index.html` and replace the starter content with the requested original animation. For supplied scenes, inspect local dependencies before rendering. Preserve the original unless asked to edit it.
 - Plan a clear opening, visible change and readable ending. Scale the composition to the requested aspect. Keep important content above the lower caption band. Use local assets the user can publish.
 - For Canvas and Three.js, implement `window.renderFrame = (seconds, {frame, fps, frames, duration, width, height}) => { /* draw */ }`. Use elapsed time and stable initial state. Set `window.renderFrame.seekable = true` only for a complete redraw from any timestamp. Use `window.renderReady` for decoding local assets. Avoid waiting for timers in that promise.
-- Import Three.js from `/@renderlite/three.module.js`. Check WebGL 2 availability. If it is missing, explain the limit and offer a Canvas version when suitable.
+- Import Three.js from `/@renderlite/three.module.js`. Use `animateObject` from `/@renderlite/motion.js` for sampled camera, light and object tracks. Check WebGL 2 availability. If it is missing, explain the limit and offer a Canvas version when suitable.
 
 ## Render
 
@@ -29,8 +29,10 @@ npm run render -- examples/orbit/index.html --size 360 --aspect tall --fps 15 --
 npm run verify -- renders/orbit-check.mp4 --size 360x640 --fps 15 --frames 30
 ```
 
-- Change the input to the new scene. Draft at 360p and 15 fps on constrained machines. For a final file, honor the requested settings, or use 720p, 24 fps and balanced. Choose `--aspect tall`, `--aspect wide` or `--aspect square`.
+- Change the input to the new scene. Draft at 360p and 15 fps with `--eco` on constrained machines. For a final file, honor the requested settings, or use 720p, 24 fps and balanced. Choose `--aspect tall`, `--aspect wide` or `--aspect square`.
 - Use `--voice FILE --duration auto` with narration. Optional `--voice-at` adds leading seconds. Apply `--subs FILE.srt` on the video clock. Music loops with `--music FILE --music-gain 18`. Place one effects file using `--sfx FILE --sfx-at 1.2 --sfx-gain 65`. Do not invent media paths or claim speech was generated. Use an explicit duration for silent scenes. Omit unavailable tracks.
+- For several scenes in one MP4 or multiple effects, use `npm run project -- work/story.json`. Read `docs/TIMELINE.md`. Follow `examples/timeline.json` with paths relative to the JSON. Keep the editable project. Check both sides of each cut.
+- Use `--caption-sync voice` for SRT timed relative to the narration. Use `--caption-sync auto` with clean narration and a supplied transcript or SRT when the user wants estimated timing. Review the captions. Never claim automatic transcription.
 - For multiple jobs, create a separate JSON list following `examples/jobs.json`, with paths relative to the list. Use `npm run batch -- path/to/jobs.json`. Run one queue at a time.
 
 ## Verify and deliver

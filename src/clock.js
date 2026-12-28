@@ -1,5 +1,25 @@
 // Serialized by Playwright. Keep this function self-contained.
-export function installClock({ fps, frames, duration, cues }) {
+export function installClock({
+  fps,
+  frames,
+  duration,
+  cues,
+  eco = false,
+  draft = false,
+  preview = false,
+  sceneIndex = 0,
+  startFrame = 0,
+}) {
+  window.renderSettings = Object.freeze({
+    eco,
+    draft,
+    preview,
+    sceneIndex,
+    startFrame,
+    fps,
+    frames,
+    duration,
+  });
   document.addEventListener('securitypolicyviolation', (e) => {
     if (e.blockedURI !== 'inline') window.__rlBlocked = e.blockedURI;
   });
@@ -114,6 +134,11 @@ export function installClock({ fps, frames, duration, cues }) {
       if (typeof window.renderFrame === 'function') {
         await window.renderFrame(time, {
           frame: i,
+          timelineTime: (startFrame + i) / fps,
+          sceneIndex,
+          eco,
+          draft,
+          preview,
           fps,
           frames,
           duration,
@@ -124,7 +149,7 @@ export function installClock({ fps, frames, duration, cues }) {
       seekCss();
       last = i;
     }
-    subtitle(index / fps);
+    subtitle((index + startFrame) / fps);
     await document.fonts.ready;
   };
 }

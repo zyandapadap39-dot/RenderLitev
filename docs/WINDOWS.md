@@ -37,12 +37,20 @@ Para sa vertical na demo na may captions at music, gamitin ang `npm run demo:gea
 
 Puwede mong buksan sa Studio ang HTML mula sa `work` gamit ang **Open HTML**. I-backup ang sarili mong gawa. Hindi kasama sa Git ang `work`, `media` at `renders`. May iba pang halimbawa at paliwanag sa [AI Skill guide](AI-SKILL.md).
 
+## Pagsamahin ang mga scene sa isang MP4
+
+1. Sa **Examples**, piliin ang Gear Lab. Itakda sa 3 segundo ang duration.
+2. Pindutin ang **+ Scene**, piliin ang Turbine at pindutin ang **Add scene**. Panatilihin ang 4 na segundo. Idagdag ang Orbit at gawing 3 segundo.
+3. I-click ang isang bloke para baguhin ang haba o ilipat gamit ang mga arrow. Ang **Open HTML** ay papalit sa napiling scene. Para magdagdag ng sariling file, gamitin ang **+ Scene → Open local HTML**.
+4. Sa PC na may 8 GB RAM, unahin ang **Quick draft**. Awtomatiko nitong pipiliin ang 360p, 15 fps at **Low memory**. Kailangan pa rin ng WebGL 2 para sa Turbine. Kung wala, gamitin ang Kinetic.
+5. Pindutin ang **Export MP4**. Sa terminal, puwede rin ang `npm run project -- examples/timeline.json` para sa tahimik na draft o `npm run demo:timeline` para sa 720p demo na may tunog.
+
 ## Sariling animation
 
 - Piliin ang **Open HTML**. Siguraduhing mapagkakatiwalaan ang file. Ilagay ang CSS, JavaScript, font at mga larawan sa folder ng HTML o sa loob ng mga subfolder nito.
 - Piliin ang **Voiceover** at ang audio file. I-set ang volume at kung kailan ito magsisimula. I-check ang **Match voice** para sumunod ang haba ng video sa dulo ng narration.
-- Gamitin ang **Music** para sa background. Uulit ito hanggang matapos ang video. Isang audio file ang puwede sa **Sound FX**. Kung maraming sound effects, puwede silang pagsamahin muna sa iisang track.
-- Sa **Subtitles**, pumili ng UTF-8 na SRT. Permanenteng kasama sa larawan ng video ang text. Ayusin ang timestamps sa SRT kung inusog ang voiceover.
+- Gamitin ang **Music** para sa background. Uulit ito hanggang matapos ang video. Puwede ang hanggang 16 na **Sound FX**. Ilipat ang playhead sa gustong oras, idagdag ang tunog at ayusin ang volume. I-click ang file sa ibaba para baguhin ang oras o alisin ito.
+- Sa **Subtitles**, gamitin ang **Video time** kung tama na ang SRT. Piliin ang **Follow voice start** kung nakabatay sa simula ng boses ang oras. Para sa **Auto**, magbigay ng malinaw na voiceover at SRT o UTF-8 TXT na may isang parirala bawat linya. Tinatantiya nito ang timing mula sa mga paghinto ng boses. Ikaw ang magbibigay ng mismong mga salita. I-preview muna ang captions.
 - Ang **Add to queue** ay nagtatabi ng settings habang bukas ang app. Pindutin ang **Start queue** para simulan. Isang job ang tumatakbo sa bawat pagkakataon.
 
 ## Kapag may problema

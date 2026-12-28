@@ -54,7 +54,7 @@ Start a new session at the project root. Trust only code you have reviewed. In C
 
 > /renderlite Gumawa ng vertical na Canvas animation tungkol sa pag-ikot ng dalawang gear. Gamitin ang media/boses.wav para sa haba ng video at media/linya.srt para sa captions. Itapat ang media/click.wav sa unang pagdikit ng gears sa 1.2 segundo. I-check ang audio at captions bago mag-export ng 720×1280 MP4.
 
-The last prompt assumes those files exist. Use your own licensed files. Omit any absent input. RenderLite accepts a voice track, a looping music bed, one effects track and a UTF-8 SRT file. It does not synthesize speech or transcribe audio.
+The last prompt assumes those files exist. Use your own licensed files. Omit any absent input. RenderLite accepts a voice track, a looping music bed, up to 16 sound effects and UTF-8 SRT or TXT captions. It does not synthesize speech or transcribe audio.
 
 ## 4. Try the same workflow by hand
 
@@ -86,9 +86,15 @@ npm run verify -- renders/sunrise-final.mp4 --size 720x1280 --fps 24 --audio
 ```
 
 - Automatic duration includes the voice offset and any silence in the file. The end rounds up to a whole frame. Use the same timing in the draft to check synchronization.
-- Captions follow the video clock. For a cue starting 0.5 seconds into that voice, use `00:00:00,750` in the SRT. Shift a copy only if the original timings are voice-relative. See [sample cues](../examples/gears/labels.srt).
-- Premix multiple effects into a single file. Keep gains moderate. Check that the voice stays clear when the music and effects overlap.
+- Captions follow the video clock. For a cue starting 0.5 seconds into that voice, use `00:00:00,750` in the SRT. For a voice-relative SRT use `--caption-sync voice` and keep the original timestamps. See [sample cues](../examples/gears/labels.srt).
+- For multiple effects or scenes, use a [project](TIMELINE.md) with an `effects` array. Keep gains moderate. Check that the voice stays clear when the music and effects overlap.
 - Watch the start, middle and ending. Check motion, text placement and cue timing. The verifier decodes the streams but cannot judge the animation or mix. Choose a new filename for each revision.
+
+## Try a narrated timeline
+
+> $renderlite Gumawa ng dalawang scene tungkol sa pag-ikot ng electric fan. Gamitin ang media/voice.wav at media/lines.txt para sa auto captions. Itapat ang media/click.wav sa 0.5 segundo at media/wind.wav sa 2 segundo. I-save ang project sa work/fan.json. Mag-render ng 360p draft gamit ang low memory at i-check ang mga caption bago at pagkatapos ng cut.
+
+Supply the four named inputs first. The agent can follow [the project example](TIMELINE.md#keep-a-repeatable-project). Review the text against the narration, especially where pauses are short.
 
 ## Troubleshooting and updates
 
@@ -101,4 +107,4 @@ npm run verify -- renders/sunrise-final.mp4 --size 720x1280 --fps 24 --audio
 
 The project ignores `work/`, `media/`, `renders/` and installed copies in Git. Back up your own work separately. Review assets and permissions before publishing a new example.
 
-Local discovery was checked with Codex CLI 0.172.0-alpha.2 and Claude Code 2.1.358 on Linux. Hosted model sessions, other client versions and other platforms were not validated. See the client guides for [Codex](https://developers.openai.com/codex/skills/) and [Claude Code](https://code.claude.com/docs/en/skills), and the [Agent Skills format](https://agentskills.io/specification).
+For v0.2.0, local discovery was checked with Codex CLI 0.172.0-alpha.2 and Claude Code 2.1.358 on Linux. Hosted model sessions, other client versions and other platforms were not validated. See the client guides for [Codex](https://developers.openai.com/codex/skills/) and [Claude Code](https://code.claude.com/docs/en/skills), and the [Agent Skills format](https://agentskills.io/specification).

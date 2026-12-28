@@ -15,7 +15,7 @@
   <body>
     <header class="top">
       <div class="navwrap">
-        <div class="brand"><img src="mark.svg" alt="" />RenderLite <small>v0.2</small></div>
+        <div class="brand"><img src="mark.svg" alt="" />RenderLite <small>v0.3</small></div>
         <nav>
           <button class="tab selected" id="editorTab"><i data-i="layout"></i>Studio</button
           ><button class="tab" id="queueTab">
@@ -36,7 +36,7 @@
           <div class="sourceID">
             <i data-i="code"></i>
             <div>
-              <span class="overline">SOURCE FILE</span>
+              <span class="overline" id="sourceLabel">SOURCE FILE</span>
               <h1 id="sourceName">orbit / index.html</h1>
             </div>
           </div>
@@ -51,6 +51,7 @@
                 <option value="orbit">Orbit · Canvas</option>
                 <option value="kinetic">Kinetic · CSS</option>
                 <option value="rebound">Bounce Back · Square</option>
+                <option value="turbine">Turbine · 3D</option>
                 <option value="gears">Gear Lab · Canvas</option>
                 <option value="helix">Helix · Three.js</option>
               </select></label
@@ -79,12 +80,30 @@
             </button>
           </div>
         </div>
+        <section class="timeline" aria-label="Timeline">
+          <div class="sectionTitle">
+            <h2>Timeline</h2>
+            <span id="cutCount"></span>
+            <button id="earlier" title="Move earlier" aria-label="Move scene earlier">←</button>
+            <button id="later" title="Move later" aria-label="Move scene later">→</button>
+            <button id="deleteClip" aria-label="Remove scene">Remove</button>
+            <button id="addClip" aria-label="Add scene"><i data-i="plus"></i>Scene</button>
+          </div>
+          <div class="scroll">
+            <div id="rail">
+              <div id="clips"></div>
+              <div id="effectLane" hidden></div>
+              <div id="playhead"></div>
+            </div>
+          </div>
+        </section>
         <section class="tracks">
           <div class="sectionTitle">
             <h2>Audio &amp; captions</h2>
-            <span>Optional</span>
+            <span id="optional">Optional</span><button id="addEffect" hidden>+ Sound FX</button>
           </div>
           <div id="media"></div>
+          <div id="effects"></div>
         </section>
       </section>
       <aside>
@@ -133,7 +152,7 @@
           </div>
           <div>
             <div class="sideLabel">
-              <label for="duration">Duration</label
+              <label for="duration" id="durationLabel">Duration</label
               ><label id="matchLabel" title="Add a voiceover first"
                 ><input type="checkbox" id="auto" disabled />Match voice</label
               >
@@ -159,6 +178,11 @@
                 <option value="balanced" selected>Balanced</option>
                 <option value="master">Master · High quality</option></select
               ><i data-i="down"></i>
+            </div>
+            <div class="sideLabel eco">
+              <label title="Use a smaller preview and one encoder thread"
+                ><input type="checkbox" id="eco" /> Low memory</label
+              ><span>8 GB PCs</span>
             </div>
             <p class="hint" id="presetInfo">Sharp frames with faster encoding.</p>
           </div>
@@ -210,7 +234,13 @@
       </p>
       <p>
         <strong>Audio</strong> comes from your selected files. Click a loaded track to set its level
-        and start time. Music loops. SRT timestamps use video time.
+        and start time. Music loops. Add Sound FX for up to 16 cues. Subtitles use video time unless
+        you select voice or auto timing.
+      </p>
+      <p>
+        <strong>Timeline</strong> combines scenes into one MP4. Select a block to seek, reorder it
+        with the arrows or replace it with Open HTML. Match voice fits the whole sequence
+        proportionally.
       </p>
       <p>
         <strong>Add to queue</strong> saves the settings for this session. Export MP4 starts all
@@ -222,10 +252,36 @@
       </p>
       <form method="dialog"><button class="primary">Got it</button></form>
     </dialog>
+    <dialog id="newClip">
+      <h2>Add a scene</h2>
+      <p>The new scene goes after the selected one. Edit its length in Export settings.</p>
+      <div class="choose">
+        <select id="clipSource" aria-label="New scene source"></select
+        ><i data-i="down"></i>
+      </div>
+      <div class="actions">
+        <button id="cancelClip">Cancel</button
+        ><button id="insertClip" class="primary">Add scene</button>
+      </div>
+    </dialog>
     <dialog id="mixer">
       <h2 id="mixLabel"></h2>
       <p id="mixName"></p>
       <form id="mixForm">
+        <div id="syncBox" hidden>
+          <label for="captionSync">Caption timing</label>
+          <div class="choose">
+            <select id="captionSync">
+              <option value="video">SRT · Video time</option>
+              <option value="voice">SRT · Follow voice start</option>
+              <option value="auto">Auto · Match narration pauses</option></select
+            ><i data-i="down"></i>
+          </div>
+          <p>
+            Auto estimates timing from a clean voice track and SRT or one line of text per phrase.
+            Check the result before sharing.
+          </p>
+        </div>
         <div id="levelBox">
           <label for="gain">Volume (%)</label
           ><input type="number" id="gain" min="0" max="200" required />
