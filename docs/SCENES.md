@@ -6,14 +6,15 @@ From the toolkit root, run `npm run scene -- canvas sunrise`, then edit `work/su
 
 ## Source layout
 
-Open one trusted HTML file. The directory containing that file becomes the scene root. A reference like `./assets/cloud.png` resolves inside that directory. Use `/assets/cloud.png` for a root-relative path. Parent directories, hidden paths, remote origins, nested frames and worker scripts are unavailable. Local files load through Playwright request routing. A separate browser context handles each export and has no Studio control bindings.
+Open one trusted HTML file. The directory containing that file becomes the scene root. A reference like `./assets/cloud.png` resolves inside that directory. Use `/assets/cloud.png` for a root-relative path. Parent directories, hidden paths, remote origins, nested frames and worker scripts are unavailable. Local files load through Playwright request routing. A separate browser context handles each scene and has no Studio control bindings.
 
-RenderLite provides three special imports.
+RenderLite provides these local assets.
 
 | Path | Purpose |
 | --- | --- |
 | `/@renderlite/three.module.js` | Local Three.js ES module |
 | `/@renderlite/three.module.min.js` | Minified version of the module |
+| `/@renderlite/motion.js` | Keyframes for objects, lights and cameras |
 | `/@renderlite/manrope.woff2` | Manrope variable font, Latin subset |
 
 These paths are available inside the renderer. Use RenderLite to open the examples. If you bundle additional libraries, keep their licenses and local assets together.
@@ -67,4 +68,27 @@ The clock is paused while waiting. A promise that needs a future timer, animatio
 
 The MP4 uses separate media inputs. Voice and effects start at their selected offsets. Music loops. RenderLite trims or pads the mix to the video length. Automatic duration uses the voice file's measured length including leading and trailing silence, plus its start offset.
 
-Captions use video time. SRT may use commas or periods for milliseconds. Put a blank line between cues. Italic, bold and underline tags are removed. Other markup is displayed as plain text. The position and font size are set by the renderer. For different styling, draw text in the scene and omit the SRT track.
+By default, captions use video time. See [voice and automatic timing](TIMELINE.md#set-subtitle-timing) for narration. SRT may use commas or periods for milliseconds. Put a blank line between cues. Italic, bold and underline tags are removed. Other markup is displayed as plain text. The position and font size are set by the renderer. For different styling, draw text in the scene and omit the SRT track.
+
+## Scene time and 3D keyframes
+
+In a [project](TIMELINE.md), `seconds`, `frame`, `frames` and `duration` refer to the current scene. The hook also receives `timelineTime` in seconds, zero-based `sceneIndex` and the boolean flags `eco`, `draft` and `preview`. Before the first frame, `window.renderSettings` supplies the flags, `fps`, `frames`, `duration`, `sceneIndex` and the global `startFrame`. Use them when choosing a mesh resolution.
+
+The [Turbine example](../examples/turbine/fan.js) uses an instanced blade mesh, a traveling perspective camera and animated lighting. In a module with a Three.js scene, renderer and perspective camera, try this camera move.
+
+```js
+import { animateObject } from '/@renderlite/motion.js';
+const travel = animateObject(camera, [
+  { time: 0, position: [0, 1, 8], target: [0, 0, 0], fov: 38, roll: 0, ease: 'smoother' },
+  { time: 1, position: [4, 2, 5], target: [0, 0, 0], fov: 44, roll: -0.1 }
+]);
+window.renderFrame = (seconds, { duration }) => {
+  travel(seconds / duration);
+  renderer.render(scene, camera);
+};
+window.renderFrame.seekable = true;
+```
+
+Use at least two keys with increasing, nonnegative times. Use the same channels in every key. The example uses normalized time. You can also write keys in seconds and call `travel(seconds)`. Values clamp at both ends. The departing key sets the curve with `smooth` (default), `smoother`, `linear` or `hold`.
+
+Vector channels are `position`, Euler `rotation`, `scale` and look-at `target`. Choose rotation or target. Roll requires a target. Rotation and roll use radians, perspective `fov` uses degrees and lights take `intensity`. Import `keyframes` from the same module to sample plain values without changing an object.

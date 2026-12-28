@@ -1,0 +1,13 @@
+{
+  "scenes": [
+    { "input": "gears/index.html", "duration": 3 },
+    { "input": "turbine/index.html", "duration": 4 },
+    { "input": "orbit/index.html", "duration": 3 }
+  ],
+  "size": 360,
+  "aspect": "wide",
+  "preset": "draft",
+  "eco": true,
+  "fps": 15,
+  "out": "../renders/timeline.mp4"
+}

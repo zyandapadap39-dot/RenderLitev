@@ -18,7 +18,7 @@ A reproducible example is the most useful place to start. Use the issue template
 | --- | --- |
 | Entry points | `src/cli.js`, `src/studio.js` |
 | Configuration, SRT and time | `src/config.js`, `src/captions.js`, `src/clock.js` |
-| Scene routing and capture | `src/browser.js` |
+| Scene routing, cuts and motion | `src/browser.js`, `src/composition.js`, `src/motion.js` |
 | Encoding and file publication | `src/media.js`, `src/engine.js` |
 | Studio interface | `studio/` |
 | Installation and scene creation | `skills/renderlite/`, `scripts/install-skill.js`, `scripts/new-scene.js`, `scripts/project-files.js` |

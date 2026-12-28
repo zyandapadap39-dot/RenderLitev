@@ -12,6 +12,7 @@ const help = `RenderLite · local HTML animation renderer
   npm run doctor
   npm run render -- scene/index.html --out renders/demo.mp4
   npm run batch -- jobs.json
+  npm run project -- movie.json       Combine scenes and effects in one MP4
 
 Render options
   --out PATH                       MP4 destination (will not overwrite)
@@ -23,7 +24,9 @@ Render options
   --voice FILE --voice-gain 100 --voice-at 0
   --music FILE --music-gain 20     Loops to the end of the video
   --sfx FILE --sfx-gain 65 --sfx-at 0
-  --subs FILE                      Burn in a UTF-8 SRT file
+  --subs FILE                      UTF-8 SRT or a .txt transcript in auto mode
+  --caption-sync video|voice|auto   Video clock, voice offset or narration pauses
+  --eco                            Low-memory encoding and scene hints
 
 Gains are percentages (0..200). Offsets are seconds. Use trusted HTML only.`;
 
@@ -102,15 +105,20 @@ async function main() {
       await b.close();
     }
     console.log('Ready to render.');
-  } else if (command === 'batch') {
-    if (args.length !== 1) throw new Error('Provide one JSON job list.');
+  } else if (command === 'batch' || command === 'project') {
+    if (args.length !== 1) throw new Error('Provide one JSON file.');
     const file = path.resolve(args[0]);
     const text = (await readFile(file, 'utf8')).replace(/^\uFEFF/, '');
     let jobs;
     try {
       jobs = JSON.parse(text);
     } catch (e) {
-      throw new Error('Invalid batch JSON in ' + path.basename(file) + '. ' + e.message);
+      throw new Error('Invalid ' + command + ' JSON in ' + path.basename(file) + '. ' + e.message);
+    }
+    if (command === 'project') {
+      if (!jobs || Array.isArray(jobs) || typeof jobs !== 'object')
+        throw new Error('A project must be a single JSON object.');
+      return runJobs([jobs], path.dirname(file));
     }
     if (!Array.isArray(jobs) || !jobs.length)
       throw new Error('Batch file must be a non-empty array.');
@@ -132,11 +140,15 @@ async function main() {
       'sfx-gain',
       'sfx-at',
       'subs',
+      'caption-sync',
     ];
     const { values, positionals } = parseArgs({
       args,
       allowPositionals: true,
-      options: Object.fromEntries(keys.map((k) => [k, { type: 'string' }])),
+      options: {
+        ...Object.fromEntries(keys.map((k) => [k, { type: 'string' }])),
+        eco: { type: 'boolean' },
+      },
     });
     if (positionals.length !== 1)
       throw new Error('Provide one HTML file. Run with --help for options.');

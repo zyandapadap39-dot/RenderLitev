@@ -21,7 +21,7 @@ npm run render -- work/transit/index.html --aspect tall --size 720 --fps 24 --pr
 npm run verify -- renders/transit.mp4 --size 720x1280 --fps 24 --audio
 ```
 
-Use seconds for offsets and percentages from 0 to 200 for gains. Voice matching includes leading silence and the start offset. Shift narration-relative captions by the same offset in a separate SRT copy. Leave video-relative captions untouched. Never pass both fixed duration and auto. For multiple effects, use one premixed file. HTML audio is excluded from the final mix.
+Use seconds for offsets and percentages from 0 to 200 for gains. Voice matching includes leading silence and the start offset. Use `--caption-sync voice` for narration-relative captions. Leave video-relative captions untouched. Never pass both fixed duration and auto. For several effects, use a project with an `effects` array. HTML audio is excluded from the final mix.
 
 ## Review
 
@@ -32,3 +32,14 @@ ffmpeg -v error -n -i renders/orbit-check.mp4 -vf "select='eq(n,0)+eq(n,15)+eq(n
 ```
 
 The verification script checks the stream and decodes it. A valid stream can still show an empty scene. Inspect the image, subtitle lines and motion. If the frame is blank, check local script paths and console errors. For a static frame, remove click dependencies and check the render hook. For a slow job, reduce draft resolution, sample count, geometry and dynamic shadows. Preserve the user's final quality target.
+
+## Multi-scene timing
+
+Start from `examples/timeline.json`. Use a single JSON object. Place one `input` and a positive `duration` in each scene. Omit the top-level duration for fixed cuts or set it to `"auto"` with a voice track to scale all clips proportionally. Scene time restarts at zero. Use `info.timelineTime` for video time. Set sound cues against the full timeline, for example `"effects": [{"file":"../media/hit.wav","at":1.2,"gain":55}]`. The combined effect limit is 16.
+
+```sh
+npm run project -- examples/timeline.json
+npm run verify -- renders/timeline.mp4 --size 640x360 --fps 15 --frames 150
+```
+
+For auto captions supply `voice`, `subs` and `"captionSync":"auto"`. Use a clean voice recording and one phrase per nonempty TXT line. Check the output against the spoken phrases. Preserve supplied exact SRT timing by default.

@@ -2,6 +2,7 @@ import { execFile, spawn } from 'node:child_process';
 import { promisify } from 'node:util';
 import { existsSync } from 'node:fs';
 import path from 'node:path';
+import { readCaptions, speechRegions, alignCaptions } from './captions.js';
 import { root, tracks, presets, timeline } from './config.js';
 
 const exec = promisify(execFile);
@@ -11,11 +12,11 @@ export function binary(name) {
   return override || (existsSync(portable) ? portable : name);
 }
 
-async function run(name, args, signal) {
+async function run(name, args, signal, timeout = 20000) {
   try {
     const { stdout } = await exec(binary(name), args, {
       windowsHide: true,
-      timeout: 20000,
+      timeout,
       maxBuffer: 4 * 1024 * 1024,
       signal,
     });
@@ -68,10 +69,61 @@ export async function probe(file, signal) {
   return duration;
 }
 
-export async function completeTiming(job, signal) {
-  const lengths = {};
-  for (const k of tracks) if (job[k]) lengths[k] = await probe(job[k], signal);
-  return timeline(job, lengths.voice);
+export async function detectSpeech(file, seconds, signal) {
+  const data = await run(
+    'ffmpeg',
+    [
+      '-v',
+      'error',
+      '-nostdin',
+      '-protocol_whitelist',
+      'file,pipe',
+      '-threads',
+      '1',
+      '-i',
+      file,
+      '-map',
+      '0:a:0',
+      '-vn',
+      '-filter_threads',
+      '1',
+      '-af',
+      'asetpts=PTS-STARTPTS,silencedetect=noise=-35dB:d=0.18,ametadata=mode=print:file=-',
+      '-f',
+      'null',
+      '-',
+    ],
+    signal,
+    120000
+  );
+  return speechRegions(data, seconds);
+}
+
+export async function completeTiming(job, signal, { preview = false, voiceSeconds, regions } = {}) {
+  const lengths = new Map();
+  if (job.voice && voiceSeconds) lengths.set(job.voice, voiceSeconds);
+  const sources = preview
+    ? [job.voice]
+    : [...tracks.map((k) => job[k]), ...job.effects.map((e) => e.file)];
+  for (const source of sources)
+    if (source && !lengths.has(source)) lengths.set(source, await probe(source, signal));
+  const seconds = lengths.get(job.voice);
+  const ready = timeline(job, seconds);
+  const cues = await readCaptions(job.subs);
+  if (job.captionSync === 'auto')
+    ready.cues = alignCaptions(
+      cues,
+      regions ?? (await detectSpeech(job.voice, seconds, signal)),
+      job.voiceAt
+    );
+  else if (job.captionSync === 'voice')
+    ready.cues = cues.map((c) => ({
+      ...c,
+      start: c.start + job.voiceAt,
+      end: c.end + job.voiceAt,
+    }));
+  else ready.cues = cues;
+  return ready;
 }
 
 // All offsets refer to video time. Only the music bed loops.
@@ -83,13 +135,15 @@ export function mediaArgs(job, target) {
     'error',
     '-nostdin',
     '-n',
-    ...(job.preset === 'draft' ? ['-filter_threads', '1', '-filter_complex_threads', '1'] : []),
+    ...(job.eco || job.preset === 'draft'
+      ? ['-filter_threads', '1', '-filter_complex_threads', '1']
+      : []),
     '-f',
     'image2pipe',
     '-framerate',
     String(job.fps),
     '-threads',
-    job.preset === 'draft' ? '1' : '2',
+    job.eco || job.preset === 'draft' ? '1' : '2',
     '-c:v',
     preset.format === 'png' ? 'png' : 'mjpeg',
     '-i',
@@ -98,20 +152,28 @@ export function mediaArgs(job, target) {
   const filters = [],
     labels = [];
   let index = 0;
-  for (const key of tracks)
-    if (job[key]) {
-      if (key === 'music') args.push('-stream_loop', '-1');
-      args.push('-protocol_whitelist', 'file,pipe', '-i', job[key]);
-      const delay = Math.round(1000 * (job[key + 'At'] || 0));
-      // amix consumes samples. With short inputs adelay can advance timestamps
-      // without filling the entire gap. Convert that gap to real silence first.
-      const sync = delay ? ',aresample=48000:async=1:first_pts=0:min_hard_comp=0.00002' : '';
-      const label = '[a' + ++index + ']';
-      filters.push(
-        `[${index}:a:0]aresample=48000,aformat=channel_layouts=stereo,asetpts=PTS-STARTPTS,volume=${job[key + 'Gain'] / 100},adelay=${delay}:all=1${sync},apad,atrim=duration=${job.duration}${label}`
-      );
-      labels.push(label);
-    }
+  const inputs = tracks
+    .filter((k) => job[k])
+    .map((k) => ({
+      file: job[k],
+      at: job[k + 'At'] || 0,
+      gain: job[k + 'Gain'],
+      loop: k === 'music',
+    }));
+  for (const { file, at, gain, loop } of [...inputs, ...job.effects]) {
+    if (job.eco) args.push('-threads', '1');
+    if (loop) args.push('-stream_loop', '-1');
+    args.push('-protocol_whitelist', 'file,pipe', '-i', file);
+    const delay = Math.round(1000 * at);
+    // amix consumes samples. With short inputs adelay can advance timestamps
+    // without filling the entire gap. Convert that gap to real silence first.
+    const sync = delay ? ',aresample=48000:async=1:first_pts=0:min_hard_comp=0.00002' : '';
+    const label = '[a' + ++index + ']';
+    filters.push(
+      `[${index}:a:0]aresample=48000,aformat=channel_layouts=stereo,asetpts=PTS-STARTPTS,volume=${gain / 100},adelay=${delay}:all=1${sync},apad,atrim=duration=${job.duration}${label}`
+    );
+    labels.push(label);
+  }
   if (labels.length) {
     filters.push(
       labels.join('') +
@@ -143,7 +205,8 @@ export function mediaArgs(job, target) {
     '-crf',
     String(preset.crf),
     '-threads',
-    String(preset.threads),
+    String(job.eco ? 1 : preset.threads),
+    ...(job.eco ? ['-tune', 'zerolatency', '-refs', '1'] : []),
     '-pix_fmt',
     'yuv420p',
     '-t',

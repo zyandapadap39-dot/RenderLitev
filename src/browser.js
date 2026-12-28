@@ -83,6 +83,7 @@ export async function localAsset(base, url) {
   if (address.origin !== origin)
     throw new Error('External resource blocked. Bundle assets locally: ' + address.origin);
   const key = decodeURIComponent(address.pathname).slice(1);
+  if (key === '@renderlite/motion.js') return path.join(root, 'src', 'motion.js');
   if (key === '@renderlite/manrope.woff2') return font;
   if (/^@renderlite\/three\.(core|module)(\.min)?\.js$/.test(key))
     return path.join(engineDir, path.basename(key));
@@ -130,11 +131,15 @@ async function withTimeout(task, ms, label) {
 
 export async function scene(browser, job, { preview = false, signal } = {}) {
   const base = await realpath(path.dirname(job.input));
-  const cues = await readCaptions(job.subs);
+  const cues = job.cues ?? (await readCaptions(job.subs));
   const { width, height, fps, frames, duration } = job;
   const draft = job.preset === 'draft';
   const scale = preview
-    ? Math.min(1, (draft ? 640 : 1000) / width, (draft ? 480 : 720) / height)
+    ? Math.min(
+        1,
+        (job.eco ? 480 : draft ? 640 : 1000) / width,
+        (job.eco ? 320 : draft ? 480 : 720) / height
+      )
     : 1;
   const context = await browser.newContext({
     viewport: { width, height },
@@ -185,7 +190,17 @@ export async function scene(browser, job, { preview = false, signal } = {}) {
         await route.abort().catch(() => {});
       }
     });
-    await page.addInitScript(installClock, { fps, frames, duration, cues });
+    await page.addInitScript(installClock, {
+      fps,
+      frames,
+      duration,
+      cues,
+      eco: job.eco,
+      draft,
+      preview,
+      startFrame: job.startFrame,
+      sceneIndex: job.sceneIndex,
+    });
     await page
       .goto(origin + '/' + encodeURIComponent(path.basename(job.input)), {
         waitUntil: 'load',
@@ -216,7 +231,9 @@ export async function scene(browser, job, { preview = false, signal } = {}) {
     );
     if (problem) throw problem;
     const cdp = await context.newCDPSession(page);
-    const { format, quality } = preview ? { format: 'jpeg', quality: 87 } : presets[job.preset];
+    const { format, quality } = preview
+      ? { format: 'jpeg', quality: job.eco ? 74 : 87 }
+      : presets[job.preset];
     let current = -1;
     async function capture(index) {
       if (index > current) {

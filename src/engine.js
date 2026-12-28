@@ -4,7 +4,8 @@ import { randomUUID } from 'node:crypto';
 import path from 'node:path';
 import { files, exists } from './config.js';
 import { completeTiming, encoder } from './media.js';
-import { openBrowser, scene } from './browser.js';
+import { composition } from './composition.js';
+import { openBrowser } from './browser.js';
 
 async function publish(tmp, out) {
   // Linking is atomic and never replaces a pre-existing render.
@@ -29,7 +30,7 @@ export async function render(raw, { base, signal, progress = () => {}, browser }
   let stage, writer;
   try {
     progress({ frame: 0, total: job.frames });
-    stage = await scene(browser, job, { signal });
+    stage = composition(browser, job, { signal });
     writer = encoder(job, tmp, signal);
     for (let i = 0; i < job.frames; i++) {
       signal?.throwIfAborted();

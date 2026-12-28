@@ -1,5 +1,15 @@
 # Change log
 
+## 0.3.0 — Timelines and narration · 2026-12-29
+
+- Added a Studio timeline to arrange, duplicate, replace and time up to 100 local scenes. The new `project` command renders a single JSON project to one MP4.
+- Added up to 16 overlapping sound effects with independent gain and start controls. Kept the original single-scene and single-effect flags.
+- Added voice-relative SRT and pause-based timing for supplied SRT or TXT. Timed SRT on the video clock remains the default.
+- Added offline Three.js camera, object and light keyframes, an instanced axial fan example and a scored three-scene demo.
+- Added Low memory mode and `--eco` to limit encoding threads and buffering. Preview and export use one active scene at a time.
+- Prevented stale preview responses during clip changes. Preserved the browser sandbox and checked nested Studio file selections. Added tests for frame rounding, backwards seeking, audio overlap and cleanup after scene errors.
+- Updated the AI Skill, starter, CLI reference and Filipino guide. No runtime dependency changes.
+
 ## 0.2.0 — Studio and AI Skill · 2026-12-29
 
 - Added the project-local RenderLite AI Skill, a checked installer for Codex and Claude Code, editable CSS, Canvas and Three.js starters, and a prompt and setup guide.

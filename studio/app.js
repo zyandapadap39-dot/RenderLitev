@@ -53,8 +53,13 @@ const tracks = {
   sfx: { title: 'Sound FX', color: '#ffc071', gain: 65, at: 0 },
   subs: { title: 'Subtitles', color: '#86b7ff' },
 };
-let source = 'orbit',
-  aspect = 'wide',
+const clips = [{ input: 'orbit', title: 'orbit / index.html', duration: 8 }];
+const effects = [];
+let selected = 0,
+  appendSource = false,
+  replaceEffect = null;
+const allAudio = () => [tracks.voice, tracks.music, ...effects];
+let aspect = 'wide',
   pos = 0,
   playing = false,
   playingSince = 0,
@@ -88,14 +93,16 @@ function fps() {
   return parseInt($('fps').value, 10);
 }
 function seconds() {
-  return $('auto').checked ? tracks.voice.seconds + tracks.voice.at : Number($('duration').value);
+  return $('auto').checked
+    ? tracks.voice.seconds + tracks.voice.at
+    : clips.reduce((sum, c) => sum + c.duration, 0);
 }
 function total() {
   return Math.max(1, Math.ceil(seconds() * fps() - 1e-8));
 }
 function job() {
   const raw = {
-    input: source,
+    eco: $('eco').checked,
     out: $('name').value.trim() || 'video',
     size: $('size').value,
     aspect,
@@ -103,6 +110,13 @@ function job() {
     fps: fps(),
     preset: $('preset').value,
   };
+  if (clips.length === 1) raw.input = clips[0].input;
+  else {
+    raw.scenes = clips.map(({ input, duration }) => ({ input, duration }));
+    if (raw.duration !== 'auto') delete raw.duration;
+  }
+  raw.effects = effects.map((t) => ({ file: t.id, at: t.at, gain: t.gain }));
+  if (tracks.subs.id) raw.captionSync = tracks.subs.sync || 'video';
   for (const [key, info] of Object.entries(tracks))
     if (info.id) {
       raw[key] = info.id;
@@ -113,6 +127,7 @@ function job() {
 }
 
 function displayPosition() {
+  $('playhead').style.left = (100 * pos) / total() + '%';
   $('elapsed').textContent = time(pos / fps());
   $('scrub').value = pos;
   $('scrub').style.setProperty('--progress', (100 * pos) / Math.max(1, total() - 1) + '%');
@@ -124,7 +139,8 @@ function refresh(start = pos, hard = false) {
   $('matchLabel').title = voice.id ? 'Include the voice start offset' : 'Add a voiceover first';
   if (!voice.id) $('auto').checked = false;
   $('duration').disabled = $('auto').checked;
-  if ($('auto').checked) $('duration').value = Number(seconds().toFixed(4));
+  $('duration').value = $('auto').checked ? Number(seconds().toFixed(4)) : clips[selected].duration;
+  drawTimeline();
   const h = Number($('size').value),
     w = (h * 16) / 9;
   $('dimensions').textContent = { wide: [w, h], tall: [h, w], square: [h, h] }[aspect].join(' × ');
@@ -132,16 +148,30 @@ function refresh(start = pos, hard = false) {
   $('frameCount').textContent = total() + ' frames';
   $('end').textContent = time(total() / fps());
   $('scrub').max = total() - 1;
-  $('presetInfo').textContent = {
-    draft: 'JPEG frames and two video encoder threads.',
-    balanced: 'Sharp frames with faster encoding.',
-    master: 'Lossless source frames and higher quality video.',
-  }[$('preset').value];
+  $('presetInfo').textContent = $('eco').checked
+    ? 'One encoder thread and a smaller preview.'
+    : {
+        draft: 'JPEG frames and two video encoder threads.',
+        balanced: 'Sharp frames with faster encoding.',
+        master: 'Lossless source frames and higher quality video.',
+      }[$('preset').value];
   pos = Math.min(start, total() - 1);
   displayPosition();
   requestFrame(hard);
 }
 function valid() {
+  if (total() < clips.length) {
+    note('Allow at least one frame per scene.');
+    return false;
+  }
+  if (tracks.subs.id && tracks.subs.sync !== 'video' && !tracks.voice.id) {
+    note('Add a voiceover or choose SRT video time.');
+    return false;
+  }
+  if (effects.some((t) => t.at >= total() / fps())) {
+    note('A sound effect starts after the video. Move or remove it.');
+    return false;
+  }
   if (!$('duration').checkValidity() || !(seconds() > 0 && seconds() <= 3600)) {
     $('duration').reportValidity();
     note('Choose a duration of up to one hour.');
@@ -157,9 +187,9 @@ function valid() {
 
 async function requestFrame(hard = false) {
   pending = true;
+  if (!playing || hard) dirty++;
   reload ||= hard;
   if (hard) {
-    dirty++;
     $('loading').textContent = 'Preparing preview…';
     $('loading').hidden = false;
     $('preview').hidden = true;
@@ -182,12 +212,14 @@ async function requestFrame(hard = false) {
       }
     }
   } catch (e) {
+    if (pending) return;
     pause();
     $('loading').hidden = false;
     $('loading').textContent = message(e);
     $('preview').hidden = true;
   } finally {
     drawing = false;
+    if (pending && !rendering && !$('editor').hidden) requestFrame();
   }
 }
 function seek(index) {
@@ -199,10 +231,10 @@ function pause() {
   playing = false;
   $('play').firstElementChild.replaceChildren(icon('play'));
   $('play').setAttribute('aria-label', 'Play preview');
-  for (const track of Object.values(tracks)) track.audio?.pause();
+  for (const track of allAudio()) track.audio?.pause();
 }
 function syncAudio() {
-  for (const t of Object.values(tracks))
+  for (const t of allAudio())
     if (t.audio) {
       const start = pos / fps() - (t.at || 0);
       if (start < 0 || (!t.audio.loop && start >= t.seconds)) continue;
@@ -232,7 +264,7 @@ function toggle() {
   if (playing) return pause();
   if (!valid()) return;
   if (pos >= total() - 1) seek(0);
-  for (const track of Object.values(tracks)) track.playStarted = false;
+  for (const track of allAudio()) track.playStarted = false;
   playing = true;
   playingSince = performance.now() - (pos * 1000) / fps();
   $('play').firstElementChild.replaceChildren(icon('pause'));
@@ -273,12 +305,116 @@ document.addEventListener('keydown', (e) => {
   if (e.code === 'ArrowRight') $('next').click();
 });
 
-function choose(id, title, name) {
-  source = id;
-  $('sourceName').textContent = title;
-  $('name').value = name;
-  refresh(0, true);
+function cuts() {
+  return window.planCuts(clips, Math.max(clips.length, total()), fps(), $('auto').checked);
 }
+function selectClip(index, hard = false) {
+  selected = index;
+  $('loading').textContent = 'Preparing preview…';
+  $('loading').hidden = false;
+  $('preview').hidden = true;
+  $('sourceName').textContent = clips[index].title;
+  refresh(cuts()[index].start, hard);
+}
+function choose(id, title, name) {
+  clips[selected] = { input: id, title, duration: clips[selected].duration };
+  if (clips.length === 1) $('name').value = name;
+  selectClip(selected, true);
+}
+function insertClip(clip) {
+  if (clips.length >= 100) return note('A timeline holds up to 100 scenes.');
+  clips.splice(selected + 1, 0, clip);
+  selectClip(selected + 1);
+}
+function moveClip(by) {
+  const target = selected + by;
+  if (target < 0 || target >= clips.length) return;
+  const [clip] = clips.splice(selected, 1);
+  clips.splice(target, 0, clip);
+  selectClip(target);
+}
+function drawTimeline() {
+  const plan = cuts();
+  $('sourceLabel').textContent =
+    clips.length === 1 ? 'SOURCE FILE' : 'EDITING SCENE ' + (selected + 1);
+  $('durationLabel').textContent =
+    clips.length === 1
+      ? 'Duration'
+      : $('auto').checked
+        ? 'Total duration'
+        : 'Scene ' + (selected + 1) + ' duration';
+  $('cutCount').textContent = clips.length + ' scene' + (clips.length === 1 ? '' : 's');
+  $('earlier').disabled = selected === 0;
+  $('later').disabled = selected === clips.length - 1;
+  $('deleteClip').disabled = clips.length === 1;
+  $('addClip').disabled = clips.length >= 100;
+  $('clips').replaceChildren();
+  const minFrames = Math.min(...plan.map((c) => c.frames));
+  $('rail').style.minWidth = Math.min(20000, (48 * total()) / minFrames) + 'px';
+  for (const [index, clip] of clips.entries()) {
+    const label = clip.title.replace(' / index.html', '').replace(/\.html?$/i, '');
+    const btn = element('button', undefined, 'clip');
+    btn.style.flex = plan[index].frames + ' 1 0%';
+    btn.setAttribute('aria-pressed', String(index === selected));
+    btn.title =
+      'Scene ' + (index + 1) + ' · ' + clip.title + ' · ' + time(plan[index].start / fps());
+    btn.setAttribute('aria-label', btn.title);
+    btn.append(
+      element('b', String(index + 1).padStart(2, '0')),
+      element('span', label),
+      element('small', Number((plan[index].frames / fps()).toFixed(2)) + 's')
+    );
+    btn.onclick = () => selectClip(index);
+    $('clips').append(btn);
+  }
+  const rail = $('rail').parentElement,
+    current = $('clips').children[selected];
+  if (
+    current.offsetLeft < rail.scrollLeft ||
+    current.offsetLeft >= rail.scrollLeft + rail.clientWidth
+  )
+    rail.scrollLeft = Math.max(0, current.offsetLeft - 10);
+  $('effectLane').replaceChildren();
+  $('effectLane').hidden = !effects.length;
+  for (const [index, fx] of effects.entries()) {
+    const marker = element('button', String(index + 1), 'cueMark');
+    marker.style.left = 'clamp(0px,' + (100 * fx.at) / (total() / fps()) + '%,100% - 18px)';
+    marker.title = fx.name + ' at ' + time(fx.at);
+    marker.setAttribute('aria-label', 'Seek to ' + marker.title);
+    marker.onclick = () => {
+      pause();
+      seek(Math.round(fx.at * fps()));
+    };
+    $('effectLane').append(marker);
+  }
+}
+$('earlier').onclick = () => moveClip(-1);
+$('later').onclick = () => moveClip(1);
+$('deleteClip').onclick = () => {
+  if (clips.length <= 1) return;
+  clips.splice(selected, 1);
+  selectClip(Math.min(selected, clips.length - 1));
+};
+$('addClip').onclick = () => {
+  pause();
+  const picker = $('clipSource');
+  picker.replaceChildren(
+    new Option('Open local HTML…', 'local'),
+    new Option('Duplicate selected scene', 'copy')
+  );
+  for (const option of $('examples').options) if (option.value) picker.add(option.cloneNode(true));
+  $('newClip').showModal();
+};
+$('cancelClip').onclick = () => $('newClip').close();
+$('insertClip').onclick = () => {
+  const id = $('clipSource').value;
+  $('newClip').close();
+  if (id === 'local') {
+    appendSource = true;
+    $('pick-input').click();
+  } else if (id === 'copy') insertClip({ ...clips[selected] });
+  else insertClip({ input: id, title: id + ' / index.html', duration: 4 });
+};
 $('examples').onchange = (e) => {
   const id = e.target.value;
   e.target.value = '';
@@ -286,6 +422,7 @@ $('examples').onchange = (e) => {
 };
 $('quickDraft').onclick = () => {
   const previousTime = pos / fps();
+  $('eco').checked = true;
   $('size').value = '360';
   $('fps').value = '15 fps';
   $('preset').value = 'draft';
@@ -293,7 +430,13 @@ $('quickDraft').onclick = () => {
   note('Draft set to 360p and 15 fps. Your duration and aspect ratio are unchanged.');
 };
 $('reload').onclick = () => refresh(pos, true);
-for (const key of ['size', 'preset', 'auto', 'duration']) $(key).onchange = () => refresh();
+$('duration').onchange = () => {
+  if (!$('duration').checkValidity()) return $('duration').reportValidity();
+  clips[selected].duration = Number($('duration').value);
+  selectClip(selected);
+};
+$('auto').onchange = () => selectClip(selected);
+for (const key of ['size', 'preset', 'eco']) $(key).onchange = () => refresh();
 $('fps').onchange = () =>
   refresh(Math.round((pos * fps()) / (Number($('fps').dataset.previous) || 30)));
 
@@ -318,21 +461,56 @@ for (const btn of document.querySelectorAll('.folder'))
 function drawMedia() {
   $('media').replaceChildren();
   for (const [key, t] of Object.entries(tracks)) {
-    const btn = element('button', undefined, 'track' + (t.id ? ' loaded' : ''));
+    const loaded = key === 'sfx' ? effects.length : t.id;
+    const btn = element('button', undefined, 'track' + (loaded ? ' loaded' : ''));
     btn.id = 'track-' + key;
     btn.style.setProperty('--tint', t.color);
     const text = element('span', t.title);
-    text.append(element('small', t.name || (key === 'subs' ? 'Add SRT' : 'Add audio')));
+    text.append(
+      element(
+        'small',
+        key === 'sfx' && effects.length
+          ? effects.length + ' cue' + (effects.length === 1 ? '' : 's')
+          : t.name || (key === 'subs' ? 'Add SRT / TXT' : 'Add audio')
+      )
+    );
     btn.title = t.name || 'Add ' + t.title;
     btn.append(glyph(key), text, glyph(t.id ? 'tune' : 'plus'));
     btn.onclick = () => {
       pause();
-      if (t.id) mix(key);
+      if (key === 'sfx') pickEffect();
+      else if (t.id) mix(key);
       else $('pick-' + key).click();
     };
     $('media').append(btn);
   }
+  $('effects').replaceChildren();
+  $('optional').hidden = !!effects.length;
+  $('addEffect').hidden = !effects.length;
+  $('addEffect').disabled = effects.length >= 16;
+  effects.forEach((fx, i) => {
+    const b = element('button', undefined, 'cue');
+    b.append(
+      element('b', String(i + 1)),
+      element('span', fx.name),
+      element('small', time(fx.at) + ' · ' + fx.gain + '%'),
+      glyph('tune')
+    );
+    b.title = 'Edit ' + fx.name;
+    b.onclick = () => {
+      pause();
+      mix('sfx', fx);
+    };
+    $('effects').append(b);
+  });
 }
+function pickEffect(replace = null) {
+  if (!replace && effects.length >= 16) return note('A timeline holds up to 16 sound effects.');
+  pause();
+  replaceEffect = replace;
+  $('pick-sfx').click();
+}
+$('addEffect').onclick = () => pickEffect();
 function removeTrack(t) {
   if (t.audio) {
     t.audio.pause();
@@ -340,8 +518,12 @@ function removeTrack(t) {
   }
   for (const k of ['audio', 'id', 'name', 'seconds', 'playStarted']) delete t[k];
 }
-function mix(key) {
-  const t = tracks[key];
+function mix(key, t = tracks[key]) {
+  $('syncBox').hidden = key !== 'subs';
+  $('captionSync').value = t.sync || 'video';
+  if (key === 'subs')
+    for (const opt of $('captionSync').options)
+      opt.disabled = /\.txt$/i.test(t.name) && opt.value !== 'auto';
   $('mixLabel').textContent = t.title;
   $('mixName').textContent = t.name;
   $('levelBox').hidden = !('gain' in t);
@@ -350,9 +532,11 @@ function mix(key) {
   $('offset').value = t.at ?? 0;
   $('replace').onclick = () => {
     $('mixer').close();
-    $('pick-' + key).click();
+    if (key === 'sfx') pickEffect(t);
+    else $('pick-' + key).click();
   };
   $('remove').onclick = () => {
+    if (key === 'sfx') effects.splice(effects.indexOf(t), 1);
     removeTrack(t);
     $('mixer').close();
     drawMedia();
@@ -360,9 +544,11 @@ function mix(key) {
   };
   $('mixForm').onsubmit = (e) => {
     e.preventDefault();
+    if (key === 'subs') t.sync = $('captionSync').value;
     if ('gain' in t) t.gain = Number($('gain').value);
     if ('at' in t) t.at = Number($('offset').value);
     $('mixer').close();
+    drawMedia();
     refresh();
   };
   $('mixer').showModal();
@@ -375,7 +561,7 @@ for (const key of ['input', ...Object.keys(tracks)]) {
     key === 'input'
       ? '.html,.htm'
       : key === 'subs'
-        ? '.srt'
+        ? '.srt,.txt'
         : 'audio/*,.mp3,.wav,.m4a,.ogg,.flac,.aac';
   input.onchange = async () => {
     const file = input.files[0];
@@ -383,19 +569,27 @@ for (const key of ['input', ...Object.keys(tracks)]) {
     try {
       const info = await window.rl('pick', key);
       if (key === 'input') {
-        choose(info.id, info.name, info.name.replace(/\.html?$/i, ''));
+        if (appendSource) insertClip({ input: info.id, title: info.name, duration: 4 });
+        else choose(info.id, info.name, info.name.replace(/\.html?$/i, ''));
         return;
       }
-      const t = tracks[key];
+      const t =
+        key === 'sfx'
+          ? (replaceEffect ?? { ...tracks.sfx, at: Number((pos / fps()).toFixed(3)) })
+          : tracks[key];
+      if (key === 'sfx' && !replaceEffect) effects.push(t);
       removeTrack(t);
+      if (key === 'subs') t.sync = /\.txt$/i.test(info.name) ? 'auto' : 'video';
       Object.assign(t, info);
       if (key !== 'subs') {
-        t.audio = new Audio(URL.createObjectURL(file));
+        t.audio = new Audio();
+        t.audio.preload = 'metadata';
+        t.audio.src = URL.createObjectURL(file);
         t.audio.loop = key === 'music';
       }
       drawMedia();
       refresh();
-      mix(key);
+      mix(key, t);
     } catch (e) {
       note(message(e));
     } finally {
@@ -406,6 +600,7 @@ for (const key of ['input', ...Object.keys(tracks)]) {
 }
 $('open').onclick = () => {
   pause();
+  appendSource = false;
   $('pick-input').click();
 };
 
@@ -428,7 +623,7 @@ function add(start) {
   const raw = job();
   jobs.push({
     raw,
-    source: $('sourceName').textContent,
+    source: clips.length > 1 ? clips.length + ' scenes' : $('sourceName').textContent,
     state: 'waiting',
     details:
       $('dimensions').textContent +
