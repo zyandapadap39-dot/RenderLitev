@@ -2,7 +2,7 @@
 
 Turn local HTML, CSS, Canvas and Three.js animations into H.264 MP4s. RenderLite Studio and the RenderLite AI Skill share the same renderer. Start a scene with a coding agent, open its HTML in Studio for a manual review and use the CLI for repeatable exports.
 
-[Timeline guide](docs/TIMELINE.md) · [Install the AI Skill](docs/AI-SKILL.md) · [Windows guide in Filipino](docs/WINDOWS.md) · [Scene API](docs/SCENES.md) · [CLI reference](docs/CLI.md) · [Contributing](CONTRIBUTING.md)
+**[Official website](https://zyandapadap39-dot.github.io/RenderLitev/)** · [Timeline guide](docs/TIMELINE.md) · [Install the AI Skill](docs/AI-SKILL.md) · [Windows guide in Filipino](docs/WINDOWS.md) · [Scene API](docs/SCENES.md) · [CLI reference](docs/CLI.md) · [Contributing](CONTRIBUTING.md)
 
 ![RenderLite Studio editing a 3D fan between Gear Lab and Orbit in a ten-second timeline](docs/studio.png)
 
