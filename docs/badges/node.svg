@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="115" height="20" role="img" aria-label="Node.js 22 / 24">
+  <title>Node.js 22 / 24</title>
+  <clipPath id="edges"><rect width="115" height="20" rx="4"/></clipPath>
+  <g clip-path="url(#edges)">
+    <path fill="#303640" d="M0 0h115v20H0z"/>
+    <path fill="#23643e" d="M58 0h57v20H58z"/>
+  </g>
+  <g fill="white" font-family="Verdana,DejaVu Sans,sans-serif" font-size="11" text-anchor="middle">
+    <text x="29" y="14">Node.js</text>
+    <text x="86.5" y="14">22 / 24</text>
+  </g>
+</svg>

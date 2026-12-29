@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>RenderLite · Turbine banner</title>
+    <style>
+      @font-face {
+        font-family: Manrope;
+        src: url('/@renderlite/manrope.woff2');
+        font-weight: 200 800;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        overflow: hidden;
+        height: 100vh;
+        background:
+          radial-gradient(ellipse 37% 80% at 79% 37%, #772e1759, transparent),
+          radial-gradient(ellipse 40% 68% at 71% 65%, #163544, transparent), #090a0e;
+        color: #f9fafb;
+        font:
+          600 4.4vh Manrope,
+          sans-serif;
+      }
+      body::before {
+        content: '';
+        position: absolute;
+        inset: 0;
+        background: radial-gradient(circle, #a8c3db44 0.16vh, transparent 0.22vh) 0 0 / 3vh 3vh;
+        mask-image: linear-gradient(to right, transparent 20%, black 67%);
+      }
+      canvas {
+        position: absolute;
+        left: 4vw;
+        top: -2vh;
+      }
+      main {
+        position: absolute;
+        inset: 10vh auto auto 6vw;
+      }
+      header {
+        display: flex;
+        align-items: center;
+        gap: 1.9vh;
+        font-size: 6.3vh;
+        font-weight: 800;
+        letter-spacing: -0.05em;
+      }
+      svg {
+        height: 7.5vh;
+      }
+      h1 {
+        font-size: 14.8vh;
+        line-height: 1.035;
+        font-weight: 800;
+        letter-spacing: -0.07em;
+        margin: 9vh 0 4.3vh -0.04em;
+      }
+      strong {
+        color: #ff693d;
+        font-weight: inherit;
+      }
+      p {
+        margin: 0;
+        font-size: 4.2vh;
+        font-weight: 500;
+        color: #c6c9d2;
+        letter-spacing: -0.025em;
+      }
+      footer {
+        position: absolute;
+        bottom: 7.5vh;
+        inset-inline: 6vw;
+        display: flex;
+        justify-content: space-between;
+        color: #bdc6d4;
+        font: 500 2.25vh/1.25 monospace;
+        letter-spacing: 0.13em;
+      }
+      footer b {
+        color: #ff8657;
+      }
+      .track {
+        position: absolute;
+        bottom: 5vh;
+        height: 0.43vh;
+        inset-inline: 6vw;
+        background: #ffffff2b;
+      }
+      #progress {
+        background: #ff693d;
+        height: 100%;
+        transform-origin: left;
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Render at 2:1. The original turbine module drives the model, phase and timeline. -->
+    <script type="module" src="fan.js"></script>
+    <main>
+      <header>
+        <svg viewBox="0 0 40 40" aria-hidden="true">
+          <path fill="#ff633f" d="M4 4h18a12 12 0 0 1 5 23l10 10H24L14 26v11H4z" />
+          <path fill="#090a0e" d="m14 10 11 6.5L14 23z" />
+        </svg>
+        RenderLite
+      </header>
+      <h1>From code<br />to <strong>motion.</strong></h1>
+      <p>Render web animations to MP4.</p>
+    </main>
+    <footer>
+      <span><b>THREE.JS</b> &nbsp; / &nbsp; TURBINE</span><span id="phase"></span>
+    </footer>
+    <div class="track"><div id="progress"></div></div>
+  </body>
+</html>
