@@ -189,6 +189,93 @@
     clearTimeout(noticeTimer);
     noticeTimer = setTimeout(() => ($('notice').textContent = ''), 2400);
   }
+  // The original link still works without JS, with modifiers, or on a direct retry.
+  const storyZip = document.querySelector('.pinoy-download');
+  const meter = storyZip?.querySelector('.zip-meter');
+  if (meter && 'download' in storyZip && window.XMLHttpRequest && URL.createObjectURL) {
+    storyZip.addEventListener('click', downloadStory);
+  }
+  function downloadStory(event) {
+    if (event.button || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    if (!meter.hidden) return;
+    meter.hidden = false;
+    storyZip.setAttribute('aria-busy', 'true');
+    $('zip-status').textContent = $('zip-percent').textContent = 'Getting ZIP…';
+    $('zip-level').setAttribute('transform', 'translate(0 53)');
+    let shown = 0;
+    let target = 0;
+    let frame;
+    let last;
+
+    function reset() {
+      meter.hidden = true;
+      meter.classList.remove('ready');
+      storyZip.removeAttribute('aria-busy');
+      $('zip-status').textContent = '';
+    }
+    function retry() {
+      cancelAnimationFrame(frame);
+      reset();
+      storyZip.removeEventListener('click', downloadStory);
+      notify('Could not load the ZIP. Tap again for a direct download.');
+    }
+    // Ease toward received bytes only. The small ZIP often arrives in a single chunk.
+    function advance(percent) {
+      target = percent;
+      if (!frame) {
+        last = performance.now();
+        frame = requestAnimationFrame(paint);
+      }
+    }
+    function paint(now) {
+      shown = motion.matches ? target : Math.min(target, shown + Math.max(0, now - last) / 14);
+      last = now;
+      $('zip-level').setAttribute('transform', 'translate(0 ' + (53 - shown * 0.6) + ')');
+      $('zip-percent').textContent = Math.floor(shown) + '%';
+      frame = shown < target ? requestAnimationFrame(paint) : null;
+      if (shown === 100) {
+        setTimeout(() => {
+          $('zip-percent').textContent = 'ZIP ready';
+          meter.classList.add('ready');
+          setTimeout(reset, 1800);
+        }, motion.matches ? 0 : 240);
+      }
+    }
+
+    const request = new XMLHttpRequest();
+    request.open('GET', storyZip.href);
+    request.responseType = 'arraybuffer';
+    request.timeout = 30000;
+    request.onerror = request.onabort = request.ontimeout = retry;
+    request.onprogress = ({ loaded, total, lengthComputable }) => {
+      if (lengthComputable && total) advance(Math.min(99, (100 * loaded) / total));
+    };
+    request.onload = () => {
+      if (request.status !== 200 || !request.response) return retry();
+      // Reject error pages and incomplete copies of this comment-free archive.
+      const zip = new DataView(request.response);
+      if (
+        zip.byteLength < 22 ||
+        zip.getUint32(0) !== 0x504b0304 ||
+        zip.getUint32(zip.byteLength - 22) !== 0x504b0506
+      ) {
+        return retry();
+      }
+      try {
+        const file = document.createElement('a');
+        file.download = storyZip.pathname.split('/').pop();
+        file.href = URL.createObjectURL(new Blob([zip], { type: 'application/zip' }));
+        setTimeout(() => URL.revokeObjectURL(file.href), 30000);
+        file.click();
+        $('zip-status').textContent = 'ZIP ready';
+        advance(100);
+      } catch {
+        retry();
+      }
+    };
+    request.send();
+  }
   for (const button of document.querySelectorAll('[data-copy]')) {
     button.onclick = async () => {
       const el = $(button.dataset.copy),

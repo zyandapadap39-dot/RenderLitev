@@ -441,9 +441,33 @@
               minutong kuwentong Tagalog na may twist sa dulo. Ikaw ang magbibigay ng boses.
             </p>
             <a class="pinoy-download" href="downloads/pinoy-sad-story-shorts-skill.zip" download lang="en">
-              <img src="assets/download-pinoy-sad-story.svg" width="324" height="60"
-                alt="Download original Pinoy Sad Story Shorts skill (ZIP)" />
+              <picture>
+                <source media="(prefers-reduced-motion: reduce)" srcset="assets/download-pinoy-sad-story.svg#still" />
+                <img src="assets/download-pinoy-sad-story.svg" width="324" height="60"
+                  alt="Download original Pinoy Sad Story Shorts skill (ZIP)" />
+              </picture>
+              <span class="zip-meter" aria-hidden="true" hidden>
+                <svg class="zip-water" viewBox="0 0 324 60">
+                  <defs>
+                    <linearGradient id="zip-tide" x2="0" y2="1">
+                      <stop stop-color="#ffc267" />
+                      <stop offset=".55" stop-color="#ff8544" />
+                      <stop offset="1" stop-color="#ff5731" />
+                    </linearGradient>
+                  </defs>
+                  <g id="zip-level" transform="translate(0 53)">
+                    <path fill="#d65127" d="M0 -2q40.5 12 81 0t81 0 81 0 81 0 81 0 81 0V76H0Z" />
+                    <path fill="url(#zip-tide)" stroke="#ffe49d" stroke-width="1.2"
+                      d="M0 0q40.5 -10 81 0t81 0 81 0 81 0 81 0 81 0V76H0Z" />
+                  </g>
+                </svg>
+                <span class="zip-label">
+                  <svg class="icon"><use href="icons.svg#check"></use></svg>
+                  <span id="zip-percent"></span>
+                </span>
+              </span>
             </a>
+            <span class="sr" role="status" id="zip-status" lang="en"></span>
             <p class="pinoy-guide">
               I-extract ang ZIP, ipabasa sa agent ang
               <a href="https://github.com/zyandapadap39-dot/RenderLitev/blob/main/skills/pinoy-sad-story-shorts/SKILL.md">SKILL.md</a>

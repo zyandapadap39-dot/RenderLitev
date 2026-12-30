@@ -882,11 +882,12 @@ details p {
   color: #ff7953;
 }
 .pinoy-download {
+  position: relative;
   display: block;
   width: min(100%, 324px);
   margin-block: 28px 22px;
-  border-radius: 14px;
-  box-shadow: 0 8px 30px #ff633f1c;
+  border-radius: 999px;
+  box-shadow: 0 6px 24px #ff633f29;
 }
 .pinoy-download img,
 .pinoy-frames img {
@@ -896,10 +897,87 @@ details p {
 }
 .pinoy-download:hover {
   transform: translateY(-2px);
-  box-shadow: 0 10px 34px #ff633f36;
+  box-shadow: 0 8px 32px #ff633f52;
 }
 .pinoy-download:active {
   transform: translateY(1px);
+}
+.zip-meter {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  border-radius: inherit;
+  background: linear-gradient(#392621, #19161a 52%, #401e16);
+}
+.zip-meter::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  box-shadow: inset 0 0 0 1.5px #ff9565;
+}
+.zip-water {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+}
+/* Each 162-unit wave repeats twice across the button, plus one off screen. */
+.zip-water path {
+  animation: zip-current 1.4s linear infinite;
+}
+.zip-water path:first-child {
+  animation-duration: 2.1s;
+  animation-direction: reverse;
+}
+@keyframes zip-current {
+  to {
+    transform: translateX(-162px);
+  }
+}
+.zip-label {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  color: #fff;
+  font-weight: 800;
+  font-size: 20px;
+  font-variant-numeric: tabular-nums;
+  -webkit-text-stroke: 3px #28150e;
+  paint-order: stroke fill;
+}
+.zip-meter:not(.ready) .icon {
+  display: none;
+}
+.zip-meter.ready {
+  animation: zip-finish 0.25s 1.55s ease-out forwards;
+}
+.zip-meter.ready .zip-label {
+  color: #251409;
+  -webkit-text-stroke: 0;
+  animation: zip-confirm 0.28s ease-out;
+}
+.zip-meter.ready .icon {
+  background: #251409;
+  color: #ffba72;
+  border-radius: 50%;
+  padding: 3px;
+  width: 24px;
+  height: 24px;
+  stroke-width: 3;
+}
+@keyframes zip-confirm {
+  from {
+    transform: translateY(5px);
+    opacity: 0;
+  }
+}
+@keyframes zip-finish {
+  to {
+    opacity: 0;
+  }
 }
 .pinoy .pinoy-guide {
   font-size: 14px;
