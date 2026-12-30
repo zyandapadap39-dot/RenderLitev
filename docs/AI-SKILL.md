@@ -2,7 +2,7 @@
 
 Start with an idea, have a coding agent create an editable local scene, then preview it in Studio or render it with the CLI. Both routes use the same clock, browser and encoder. For a first run you can try the entire rendering path with the commands below.
 
-For articulated characters, try the separate [3D Stickman skill](STICKMAN.md). It includes an editable actor, pose presets and a Filipino short. You can install both skills side by side.
+For original Tagalog cartoons, install [Pinoy Sad Story Shorts](PINOY-SAD-STORY.md) with `npm run skill:story -- both`. It guides story selection, narration and scene review. Both skills can coexist in the same checkout.
 
 ## 1. Set up the renderer
 

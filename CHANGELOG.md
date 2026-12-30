@@ -2,7 +2,8 @@
 
 ## Unreleased
 
-- Added an optional [3D Stickman skill](docs/STICKMAN.md) for Codex and Claude Code with a project installer, nine reusable poses and a five-file scene starter.
+- Replaced the optional 3D Stickman agent skill with [Pinoy Sad Story Shorts](docs/PINOY-SAD-STORY.md). The installer includes a Tagalog master prompt and a RenderLite production guide. Existing local installations are left untouched.
+- Added `npm run story:review` to sample 24 frames across two contact sheets and check for black frames, freezes and audio loudness. Added tests for both silent and narrated projects.
 - Added *Isang Butil* to Studio and a verified 360p or 720p demo with generated music and water effects. The new `renderSettings.hasCaptions` flag lets scenes hide built-in words when subtitles are supplied.
 - Added tests for installation alongside the original skill, protecting edited files, shot changes, captions and portrait exports from Studio.
 - Added Midnight Court to Studio, a three-second low-memory draft command and an offline browser editor. Customized scenes download as a single HTML file compatible with the existing renderer.

@@ -16,7 +16,8 @@ Run commands from the project directory. Arguments after `npm run render --` are
 | Additional command | Action |
 | --- | --- |
 | `npm run demo:stickman` | Render and verify [Isang Butil](STICKMAN.md) with music and effects. Append `-- --hd` for 720×1280 at 30 fps. |
-| `npm run skill:stickman -- both` | Install the 3D Stickman skill for this project. Choose `codex`, `claude` or `both`. Append `--dry-run` or `--check` as needed. |
+| `npm run skill:story -- both` | Install [Pinoy Sad Story Shorts](PINOY-SAD-STORY.md) for `codex`, `claude` or `both`. Append `--dry-run` or `--check` as needed. |
+| `npm run story:review -- renders/kuwento-v1.mp4 review-v1` | Verify a RenderLite MP4 with at least 24 frames. Write two 12-frame sheets, timestamps, possible freeze and black intervals, and loudness for videos with audio to a fresh `work/review-v1/` folder. |
 | `npm run scene -- stickman pond` | Copy the five editable scene files to a fresh `work/pond/` folder |
 | `npm run demo:court` | Render the [Midnight Court draft](../examples/court/draft.json) from `main` to `renders/court.mp4` at 360×360 and 15 fps |
 | `npm run demo:gears` | Generate the Gear Lab soundtrack, export a captioned portrait clip and verify it |

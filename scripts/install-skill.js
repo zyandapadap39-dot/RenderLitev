@@ -11,16 +11,21 @@ export const skillFiles = [
   'assets/canvas.html',
   'assets/three.html',
 ];
-export const stickmanFiles = ['SKILL.md', 'agents/openai.yaml', 'references/directing.md'];
+export const storyFiles = [
+  'SKILL.md',
+  'MASTER_PROMPT.md',
+  'agents/openai.yaml',
+  'references/renderlite.md',
+];
 const packages = {
   renderlite: skillFiles,
-  'renderlite-stickman': stickmanFiles,
+  'pinoy-sad-story-shorts': storyFiles,
 };
 const locations = { codex: '.agents', claude: '.claude' };
 
 export async function installSkill(project, agent, mode = 'install', name = 'renderlite') {
   if (!Object.hasOwn(packages, name)) throw new Error('Unknown RenderLite skill.');
-  const script = name === 'renderlite' ? 'skill:install' : 'skill:stickman';
+  const script = name === 'renderlite' ? 'skill:install' : 'skill:story';
   if (
     (!Object.hasOwn(locations, agent) && agent !== 'both') ||
     !['install', '--check', '--dry-run'].includes(mode)
@@ -67,8 +72,8 @@ export async function installSkill(project, agent, mode = 'install', name = 'ren
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   try {
     const args = process.argv.slice(2);
-    const name = args[0] === '--stickman' ? 'renderlite-stickman' : 'renderlite';
-    if (name === 'renderlite-stickman') args.shift();
+    const name = args[0] === '--story' ? 'pinoy-sad-story-shorts' : 'renderlite';
+    if (name === 'pinoy-sad-story-shorts') args.shift();
     if (args.length > 2) throw new Error('Too many arguments.');
     const messages = await installSkill(root, args[0], args[1], name);
     console.log(messages.join('\n'));

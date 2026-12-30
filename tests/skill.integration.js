@@ -1,6 +1,7 @@
+import { reviewStory } from '../scripts/review-story.js';
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { readFile, writeFile, cp, readdir, stat } from 'node:fs/promises';
+import { readFile, writeFile, cp, readdir, stat, mkdir } from 'node:fs/promises';
 import path from 'node:path';
 import { root } from '../src/config.js';
 import { binary } from '../src/media.js';
@@ -23,10 +24,10 @@ test('skill examples use real CLI flags and both CLI quick-start commands run', 
   const installed = path.join(dir, '.agents', 'skills', 'renderlite');
   const text = await readFile(path.join(installed, 'SKILL.md'), 'utf8');
   const recipes = await readFile(path.join(installed, 'references/recipes.md'), 'utf8');
-  await installSkill(dir, 'both', 'install', 'renderlite-stickman');
-  const stickman = path.join(dir, '.agents', 'skills', 'renderlite-stickman');
-  const directions = await readFile(path.join(stickman, 'references/directing.md'), 'utf8');
-  const instructions = await readFile(path.join(stickman, 'SKILL.md'), 'utf8');
+  await installSkill(dir, 'both', 'install', 'pinoy-sad-story-shorts');
+  const story = path.join(dir, '.agents', 'skills', 'pinoy-sad-story-shorts');
+  const directions = await readFile(path.join(story, 'references/renderlite.md'), 'utf8');
+  const instructions = await readFile(path.join(story, 'SKILL.md'), 'utf8');
   const { stdout } = await cli(['--help']);
   for (const [, args] of [text, recipes, directions, instructions]
     .join('\n')
@@ -274,4 +275,87 @@ test('Studio exports a stickman Quick draft in portrait', async (t) => {
     },
   });
   await verifyVideo(path.join(dir, 'stickman.mp4'), { fps: 15, frames: 6, size: '360x640' });
+});
+
+test('story review makes two sheets, reports black and frozen footage and preserves previous work', async (t) => {
+  const { dir } = await tempScene(t);
+  const input = path.join(dir, 'silent.mp4');
+  await exec(binary('ffmpeg'), [
+    '-v',
+    'error',
+    '-f',
+    'lavfi',
+    '-i',
+    'color=c=black:s=90x160:r=15:d=2',
+    '-c:v',
+    'libx264',
+    '-pix_fmt',
+    'yuv420p',
+    input,
+  ]);
+  const folder = await reviewStory(dir, input, 'silent-v1');
+  const report = await readFile(path.join(folder, 'review.md'), 'utf8');
+  assert.match(report, /Silent video/);
+  assert.match(report, /black_start:0/);
+  assert.match(report, /freeze_start: 0/);
+  assert.match(report, /1\.933/);
+  assert.deepEqual((await readdir(folder)).sort(), ['review.md', 'sheet-1.jpg', 'sheet-2.jpg']);
+  for (const sheet of ['sheet-1.jpg', 'sheet-2.jpg']) {
+    const { stdout } = await exec(binary('ffprobe'), [
+      '-v',
+      'error',
+      '-select_streams',
+      'v:0',
+      '-show_entries',
+      'stream=width,height',
+      '-of',
+      'csv=p=0',
+      path.join(folder, sheet),
+    ]);
+    assert.equal(stdout.trim(), '740,976');
+  }
+  await assert.rejects(reviewStory(dir, input, 'silent-v1'), /already exists/);
+  assert.equal(await readFile(path.join(folder, 'review.md'), 'utf8'), report);
+});
+
+test('Pinoy story guide renders a two-shot voice-relative draft and measures audio', async (t) => {
+  const { dir, input, subs } = await tempScene(t);
+  await cp(path.join(root, 'skills'), path.join(dir, 'skills'), { recursive: true });
+  await installSkill(dir, 'both', 'install', 'pinoy-sad-story-shorts');
+  const guide = await readFile(
+    path.join(dir, '.agents/skills/pinoy-sad-story-shorts/references/renderlite.md'),
+    'utf8'
+  );
+  const plan = JSON.parse(guide.split('```json')[1].split('```')[0]);
+  const work = path.join(dir, 'work');
+  const media = path.join(dir, 'media');
+  await mkdir(media);
+  for (const shot of plan.scenes) {
+    const target = path.join(work, shot.input);
+    await mkdir(path.dirname(target), { recursive: true });
+    await cp(input, target);
+    await cp(path.join(dir, 'color.js'), path.join(path.dirname(target), 'color.js'));
+  }
+  await cp(subs, path.join(work, plan.subs));
+  await exec(binary('ffmpeg'), [
+    '-v',
+    'error',
+    '-f',
+    'lavfi',
+    '-i',
+    'sine=frequency=414:duration=2:sample_rate=48000',
+    path.join(work, plan.voice),
+  ]);
+  const json = path.join(work, 'kuwento-v1.json');
+  await writeFile(json, JSON.stringify(plan));
+  await cli(['project', json], { cwd: dir });
+  const video = path.join(work, plan.out);
+  await verifyVideo(video, { size: '360x640', audio: true, frames: 30, fps: 15 });
+  const review = await reviewStory(dir, video, 'review-v1');
+  const notes = await readFile(path.join(review, 'review.md'), 'utf8');
+  assert.match(notes, /Integrated loudness in LUFS — -\d+/);
+  assert.notDeepEqual(
+    await readFile(path.join(review, 'sheet-1.jpg')),
+    await readFile(path.join(review, 'sheet-2.jpg'))
+  );
 });

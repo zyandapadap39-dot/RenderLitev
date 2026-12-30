@@ -7,7 +7,7 @@
 
 **Turn web animations into MP4 videos on your computer.** Start with HTML, CSS, Canvas or Three.js. Add voice, captions and sound effects in Studio, or render the same project from the command line.
 
-**[Try the live editor](https://zyandapadap39-dot.github.io/RenderLitev/play/)** · **[Download v0.3.0](https://github.com/zyandapadap39-dot/RenderLitev/releases/download/v0.3.0/RenderLite-v0.3.0.zip)** · [Quick start](#quick-start) · [3D Stickman](docs/STICKMAN.md) · [AI Skill](#renderlite-ai-skill) · [Examples](#examples) · [Gabay sa Filipino](docs/WINDOWS.md#midnight-court)
+**[Try the live editor](https://zyandapadap39-dot.github.io/RenderLitev/play/)** · **[Download v0.3.0](https://github.com/zyandapadap39-dot/RenderLitev/releases/download/v0.3.0/RenderLite-v0.3.0.zip)** · [Quick start](#quick-start) · [Pinoy Sad Story](docs/PINOY-SAD-STORY.md) · [AI Skill](#renderlite-ai-skill) · [Examples](#examples) · [Gabay sa Filipino](docs/WINDOWS.md#midnight-court)
 
 <p align="center">
   <a href="https://zyandapadap39-dot.github.io/RenderLitev/#showcase">
@@ -25,17 +25,19 @@
   <a href="examples/turbine/banner.html">Banner source</a>
 </p>
 
-## Animate a 3D stickman
+## Pinoy Sad Story Shorts
 
-[![Isang Butil. A farmer tosses a pellet, a fish jumps and the farmer gets soaked.](docs/media/stickman.jpg)](docs/STICKMAN.md)
+**Dalawang baso pa rin ang nilalabas ni Nanay tuwing umaga. Kanino ang isa?**
 
-Start with **Isang Butil**, an editable eight-second Filipino short. Direct a character with nine reusable poses, cut between the pond and the fish below, and time word captions to the action.
+Turn a detail like this into a two-minute Tagalog cartoon short. Start with five story ideas, review a script and shot list, then have your coding agent build the scenes around your own recording. RenderLite exports the MP4 and creates two contact sheets for review.
 
-1. [Get the latest source](https://github.com/zyandapadap39-dot/RenderLitev/archive/refs/heads/main.zip) and follow [setup](#quick-start). This feature is on `main` after v0.3.0.
-2. Run `npm run demo:stickman` for a 360p draft with music and splashes, or choose **Examples → Isang Butil · 3D Stickman** in Studio to add your own audio.
-3. Run `npm run skill:stickman -- both` to install the separate agent skill. Try `$renderlite-stickman` in Codex or `/renderlite-stickman` in Claude Code.
+1. [Get the latest source ZIP](https://github.com/zyandapadap39-dot/RenderLitev/archive/refs/heads/main.zip) and follow [setup](#quick-start). The v0.3.0 release predates this skill.
+2. Run `npm run skill:story -- both` in the project folder. Open that folder in Codex or Claude Code.
+3. Try this prompt in Codex. In Claude Code, start with `/pinoy-sad-story-shorts`.
 
-[Start a new story](docs/STICKMAN.md) · [Gabay sa Filipino](docs/STICKMAN.md#gabay-sa-filipino) · [Scene source](examples/stickman/)
+> $pinoy-sad-story-shorts Bigyan mo ako ng 5 ideya tungkol sa dalawang baso ng kape ni Nanay. Natural na Tagalog at may twist sa dulo. Ako ang magre-record ng boses.
+
+[Gabay sa Filipino](docs/PINOY-SAD-STORY.md) · [Copy the master prompt](skills/pinoy-sad-story-shorts/MASTER_PROMPT.md) · [Review an MP4](docs/PINOY-SAD-STORY.md#3-mag-render-at-mag-review)
 
 ## Try the basketball tutorial
 

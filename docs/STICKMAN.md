@@ -4,7 +4,7 @@ A farmer tosses a single pellet into a quiet pond. The camera dips below the sur
 
 ![Four frames from Isang Butil showing the throw, the school of fish, the jump and the splash](media/stickman.jpg)
 
-[Filipino guide](#gabay-sa-filipino) · [Scene source](../examples/stickman/) · [Skill instructions](../skills/renderlite-stickman/SKILL.md) · [Poses, camera and sound](../skills/renderlite-stickman/references/directing.md)
+[Filipino guide](#gabay-sa-filipino) · [Scene source](../examples/stickman/) · [Poses, camera and sound](../examples/stickman/DIRECTING.md)
 
 ## 1. Set up once
 
@@ -29,28 +29,7 @@ Both commands generate music and timed water effects locally, render the short a
 
 **Prefer Studio?** Run `npm start`. Choose **Examples → Isang Butil · 3D Stickman**, set **9:16** and **8 seconds**, click **Quick draft**, then **Export MP4**. Use **+ Scene** to insert a second clip. Studio and direct HTML exports are silent until you add audio. Only the demo commands generate the [sample soundtrack](../scripts/stickman-demo.js).
 
-## 3. Give a coding agent a scene to direct
-
-Install your coding agent separately. Run the following in the RenderLite folder. Substitute `codex` or `claude` for `both` to install for one client. Use `--dry-run` first to preview the paths.
-
-```sh
-npm run skill:stickman -- both
-npm run skill:stickman -- both --check
-```
-
-This installs only the stickman skill in this project. The [general RenderLite skill](AI-SKILL.md) can coexist with it. The check compares the installed files with the source. If an installation differs, review and move your edited copy before updating. Open a fresh agent session in the same folder. Use the following prompts in the agent chat.
-
-**Codex** · `.agents/skills/renderlite-stickman/`
-
-> $renderlite-stickman Gumawa ng 10-second vertical short. May mangingisdang naghintay buong umaga. Nang hilahin niya ang pamingwit, sarili niyang tsinelas ang nahuli! Ipakita muna ang paghila, saka ang tsinelas at ang reaksyon niya. Gamitin ang maiikling Tagalog captions. I-save ang editable scene at i-check ang 360p draft.
-
-**Claude Code** · `.claude/skills/renderlite-stickman/`
-
-> /renderlite-stickman Create two stick figures at a roadside food stall. A customer points at the last dumpling, a vendor turns around and a hungry duck grabs it. Cut to their faces together. Build a new set, keep the actors on the ground and render a six-second square MP4 draft.
-
-Agent discovery depends on the client version, workspace permissions and settings. If the name is missing, ask the agent to read `skills/renderlite-stickman/SKILL.md` in this project and follow it. Review generated code before running it. Keep private assets local and check which files your agent can access.
-
-## 4. Make it your own
+## 3. Make it your own
 
 You can also edit the scene directly. Choose an unused lowercase name.
 
@@ -60,7 +39,7 @@ npm run scene -- stickman my-story
 
 Keep all five files under `work/my-story/` together. In `story.js`, change `costume.shirt` to `0x734fc8`, change the last caption in `words`, then open the copied `index.html` through **Open HTML** in Studio. RenderLite serves the local Three.js module and font. A double-click in File Explorer cannot load those modules.
 
-For a different story, edit the gestures in `act`, the fish movement in `swim` and the cuts in `shots`. The sample scales eight seconds of action to the output duration. Use the [directing guide](../skills/renderlite-stickman/references/directing.md) to add a second actor or replace the pond. The nine pose presets are **idle, wave, point, walk, jump, duck, surprise, laugh** and **speak**. The last one moves the mouth rhythmically. For dialogue, time mouth openings to the recording yourself.
+For a different story, edit the gestures in `act`, the fish movement in `swim` and the cuts in `shots`. The sample scales eight seconds of action to the output duration. Use the [directing guide](../examples/stickman/DIRECTING.md) to add a second actor or replace the pond. The nine pose presets are **idle, wave, point, walk, jump, duck, surprise, laugh** and **speak**. The last one moves the mouth rhythmically. For dialogue, time mouth openings to the recording yourself.
 
 ```sh
 npm run draft:vertical -- work/my-story/index.html --duration 8 --eco --out renders/my-story.mp4
@@ -82,5 +61,4 @@ External subtitles hide the example words, including between cues. To remove all
 
 1. I-download ang [pinakabagong ZIP ng main](https://github.com/zyandapadap39-dot/RenderLitev/archive/refs/heads/main.zip), i-extract, at sundin ang [setup sa Windows](WINDOWS.md#unang-setup). Wala pa ang 3D Stickman sa v0.3.0.
 2. Buksan ang folder na may `package.json`. Sa address bar ng File Explorer, i-type ang `cmd` at pindutin ang Enter. Patakbuhin ang `npm run demo:stickman`. Panoorin ang `renders/stickman.mp4`. May musika at tunog ng tubig ang demo.
-3. Para gumawa ng sariling kuwento, patakbuhin ang `npm run skill:stickman -- both`. Buksan ang parehong folder sa Codex o Claude Code. Sa chat ng agent, gamitin ang `$renderlite-stickman` sa Codex o `/renderlite-stickman` sa Claude Code, kasunod ang kuwento mo.
-4. Kung gusto mong mag-edit sa Studio, piliin ang **Examples → Isang Butil · 3D Stickman**. Itakda sa **9:16** at **8 seconds**. Idagdag ang sarili mong voice-over at SRT kung meron. Piliin ang **Quick draft**, saka **Export MP4**. Walang awtomatikong boses ang sample.
+3. Kung gusto mong mag-edit sa Studio, piliin ang **Examples → Isang Butil · 3D Stickman**. Itakda sa **9:16** at **8 seconds**. Idagdag ang sarili mong voice-over at SRT kung meron. Piliin ang **Quick draft**, saka **Export MP4**. Walang awtomatikong boses ang sample.

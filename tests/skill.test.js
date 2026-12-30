@@ -1,3 +1,4 @@
+import { reviewFrames, reviewStory } from '../scripts/review-story.js';
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import {
@@ -14,7 +15,7 @@ import {
 } from 'node:fs/promises';
 import path from 'node:path';
 import { tmpdir } from 'node:os';
-import { installSkill, skillFiles } from '../scripts/install-skill.js';
+import { installSkill, skillFiles, storyFiles } from '../scripts/install-skill.js';
 import { newScene } from '../scripts/new-scene.js';
 import { pickSize, root, settings, timeline } from '../src/config.js';
 import { readCaptions } from '../src/captions.js';
@@ -162,4 +163,58 @@ test('the documented Studio samples resolve to local HTML and the public court s
   }
   const pkg = JSON.parse(await readFile(path.join(root, 'package.json'), 'utf8'));
   assert.equal(pkg.scripts['demo:court'], 'node src/cli.js project examples/court/draft.json');
+});
+
+test('Pinoy story install is independent, verifiable and preserves edited skills', async (t) => {
+  const name = 'pinoy-sad-story-shorts';
+  const dir = await project(t);
+  const folder = path.join(dir, '.claude', 'skills');
+  await installSkill(dir, 'both');
+  await installSkill(dir, 'both', '--dry-run', name);
+  await assert.rejects(installSkill(dir, 'both', '--check', name), /not installed/);
+  await installSkill(dir, 'claude', 'install', name);
+  await installSkill(dir, 'claude', '--check', name);
+  const doc = await readFile(path.join(folder, name, 'SKILL.md'), 'utf8');
+  assert.match(
+    doc,
+    /^---\r?\nname: pinoy-sad-story-shorts\r?\ndescription: [^\r\n]{1,1024}\r?\n---/
+  );
+  for (const [, file] of doc.matchAll(/\]\(([^)]+)\)/g)) assert.ok(storyFiles.includes(file));
+  assert.match(
+    await readFile(path.join(folder, name, 'agents/openai.yaml'), 'utf8'),
+    /\$pinoy-sad-story-shorts/
+  );
+  const prompt = await readFile(path.join(folder, name, 'MASTER_PROMPT.md'), 'utf8');
+  assert.match(prompt, /voiceover/i);
+  assert.match(prompt, /5 ide/);
+  for (const file of storyFiles) {
+    const original = await readFile(path.join(dir, 'skills', name, file));
+    assert.deepEqual(await readFile(path.join(folder, name, file)), original);
+    assert.doesNotMatch(original.toString(), /~\/workspace|custom-skills/);
+  }
+  await writeFile(path.join(folder, name, 'SKILL.md'), 'keep');
+  await assert.rejects(installSkill(dir, 'both', 'install', name), /Move it aside/);
+  await assert.rejects(stat(path.join(dir, '.agents', 'skills', name)), { code: 'ENOENT' });
+  assert.equal(await readFile(path.join(folder, name, 'SKILL.md'), 'utf8'), 'keep');
+  await installSkill(dir, 'both', '--check');
+  await assert.rejects(installSkill(dir, 'both', 'install', '../foo'), /Unknown/);
+});
+
+test('story review spans both ends of the film and respects private work folders', async (t) => {
+  const dir = await project(t);
+  for (const length of [24, 25, 120, 7200]) {
+    const selected = reviewFrames(length);
+    assert.equal(selected[0], 0);
+    assert.equal(selected.at(-1), length - 1);
+    assert.equal(new Set(selected).size, 24);
+  }
+  assert.throws(() => reviewFrames(23), /at least 24/);
+  for (const name of ['../movie', 'con', 'a/b', '', 'A']) {
+    await assert.rejects(reviewStory(dir, 'missing.mp4', name), /lowercase/);
+  }
+  const other = path.join(dir, 'outside');
+  await mkdir(other);
+  await symlink(other, path.join(dir, 'work'), process.platform === 'win32' ? 'junction' : 'dir');
+  await assert.rejects(reviewStory(dir, 'missing.mp4', 'review-v1'), /ordinary directory/);
+  assert.deepEqual(await readdir(other), []);
 });

@@ -4,40 +4,17 @@ import { cp, mkdtemp, readFile, writeFile, readdir, realpath, rm, stat } from 'n
 import { tmpdir } from 'node:os';
 import path from 'node:path';
 import { root } from '../src/config.js';
-import { installSkill, stickmanFiles } from '../scripts/install-skill.js';
 import { newScene } from '../scripts/new-scene.js';
 import { action } from '../examples/stickman/actions.js';
 
-const name = 'renderlite-stickman';
 async function setup(t) {
   const dir = await realpath(await mkdtemp(path.join(tmpdir(), 'renderlite stickman ')));
   t.after(() => rm(dir, { recursive: true, force: true, maxRetries: 3 }));
-  for (const sub of ['skills', 'examples/stickman'])
-    await cp(path.join(root, sub), path.join(dir, sub), { recursive: true });
+  await cp(path.join(root, 'examples/stickman'), path.join(dir, 'examples/stickman'), {
+    recursive: true,
+  });
   return dir;
 }
-test('stickman install is independent, verifiable and preserves edited skills', async (t) => {
-  const dir = await setup(t);
-  const folder = path.join(dir, '.claude', 'skills');
-  await installSkill(dir, 'both');
-  await installSkill(dir, 'both', '--dry-run', name);
-  await assert.rejects(installSkill(dir, 'both', '--check', name), /not installed/);
-  await installSkill(dir, 'claude', 'install', name);
-  await installSkill(dir, 'claude', '--check', name);
-  const doc = await readFile(path.join(folder, name, 'SKILL.md'), 'utf8');
-  assert.match(doc, /^---\r?\nname: renderlite-stickman\r?\ndescription: [^\r\n]{1,1024}\r?\n---/);
-  for (const [, file] of doc.matchAll(/\]\(([^)]+)\)/g)) assert.ok(stickmanFiles.includes(file));
-  assert.match(
-    await readFile(path.join(folder, name, 'agents/openai.yaml'), 'utf8'),
-    /\$renderlite-stickman/
-  );
-  await writeFile(path.join(folder, name, 'SKILL.md'), 'keep');
-  await assert.rejects(installSkill(dir, 'both', 'install', name), /Move it aside/);
-  await assert.rejects(stat(path.join(dir, '.agents', 'skills', name)), { code: 'ENOENT' });
-  assert.equal(await readFile(path.join(folder, name, 'SKILL.md'), 'utf8'), 'keep');
-  await installSkill(dir, 'both', '--check');
-  await assert.rejects(installSkill(dir, 'both', 'install', '../foo'), /Unknown/);
-});
 test('stickman scene copies just the editable source and never overwrites a scene', async (t) => {
   const dir = await setup(t);
   const scene = path.dirname(path.join(dir, await newScene(dir, 'stickman', 'pond')));

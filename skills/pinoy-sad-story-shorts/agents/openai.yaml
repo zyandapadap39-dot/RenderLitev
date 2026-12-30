@@ -1,0 +1,4 @@
+interface:
+  display_name: "Pinoy Sad Story Shorts"
+  short_description: "Plan Filipino cartoon shorts around your own voiceover"
+  default_prompt: "Use $pinoy-sad-story-shorts to suggest five original Tagalog stories about ordinary Filipino families. Ipapakita mo muna ang mga ideya bago tayo gumawa ng script."

@@ -2,7 +2,7 @@
 
 Galing ka ba sa basketball tutorial ni Zyan? [Subukan ang Midnight Court](#midnight-court) kahit wala ka pang naka-install. Para sa MP4, gawin ang setup sa PC.
 
-Para sa **3D Stickman**, sundin muna ang setup sa ibaba at tingnan ang [gabay sa paggawa ng sarili mong kuwento](STICKMAN.md#gabay-sa-filipino).
+Para sa **Pinoy Sad Story Shorts**, buksan ang [gabay sa pag-install at paggawa ng kuwento](PINOY-SAD-STORY.md).
 
 ## Unang setup
 

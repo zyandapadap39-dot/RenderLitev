@@ -11,6 +11,15 @@ import {
 } from 'node:fs/promises';
 import path from 'node:path';
 
+export function validSlug(slug) {
+  return (
+    typeof slug === 'string' &&
+    slug.length <= 60 &&
+    /^[a-z0-9]+(-[a-z0-9]+)*$/.test(slug) &&
+    !/^(con|prn|aux|nul|com\d|lpt\d)$/.test(slug)
+  );
+}
+
 async function inspect(file) {
   try {
     return await lstat(file);

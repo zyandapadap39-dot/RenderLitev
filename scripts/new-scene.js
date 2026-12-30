@@ -1,15 +1,9 @@
 import { pathToFileURL } from 'node:url';
 import { root } from '../src/config.js';
-import { directory, plainFile, writeNew } from './project-files.js';
+import { directory, plainFile, writeNew, validSlug } from './project-files.js';
 
 export async function newScene(project, type, slug) {
-  if (
-    !['css', 'canvas', 'three', 'stickman'].includes(type) ||
-    !slug ||
-    !/^[a-z0-9]+(-[a-z0-9]+)*$/.test(slug) ||
-    slug.length > 60 ||
-    /^(con|prn|aux|nul|com\d|lpt\d)$/.test(slug)
-  )
+  if (!['css', 'canvas', 'three', 'stickman'].includes(type) || !validSlug(slug))
     throw new Error('Usage: npm run scene -- css|canvas|three|stickman lowercase-name');
   const contents = {};
   if (type === 'stickman') {
