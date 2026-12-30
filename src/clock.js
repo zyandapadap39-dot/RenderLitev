@@ -4,6 +4,7 @@ export function installClock({
   frames,
   duration,
   cues,
+  hasCaptions = cues.length > 0,
   eco = false,
   draft = false,
   preview = false,
@@ -11,6 +12,7 @@ export function installClock({
   startFrame = 0,
 }) {
   window.renderSettings = Object.freeze({
+    hasCaptions,
     eco,
     draft,
     preview,

@@ -20,6 +20,8 @@ Thumbs.db
 # Generated agent installations and private creator work
 /.agents/skills/renderlite/
 /.claude/skills/renderlite/
+/.agents/skills/renderlite-stickman/
+/.claude/skills/renderlite-stickman/
 /.claude/settings*.json
 /.codex/
 /work/

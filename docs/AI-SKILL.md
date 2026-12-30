@@ -2,6 +2,8 @@
 
 Start with an idea, have a coding agent create an editable local scene, then preview it in Studio or render it with the CLI. Both routes use the same clock, browser and encoder. For a first run you can try the entire rendering path with the commands below.
 
+For articulated characters, try the separate [3D Stickman skill](STICKMAN.md). It includes an editable actor, pose presets and a Filipino short. You can install both skills side by side.
+
 ## 1. Set up the renderer
 
 Extract the project or clone the repository. In a terminal, open the **renderlite** directory containing `package.json` and `src/cli.js`. Use Node.js 22 or 24 with npm. Install [FFmpeg](https://ffmpeg.org/download.html) and ffprobe with H.264 (libx264) and AAC support. Windows users can start with the [Filipino setup guide](WINDOWS.md).

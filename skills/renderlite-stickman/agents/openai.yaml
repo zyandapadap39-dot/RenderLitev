@@ -1,0 +1,4 @@
+interface:
+  display_name: "RenderLite 3D Stickman"
+  short_description: "Direct 3D stick figures and render short MP4 stories"
+  default_prompt: "Use $renderlite-stickman to make a vertical Tagalog short about a farmer surprised by a jumping fish. Render and check an MP4 draft."

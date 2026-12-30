@@ -195,6 +195,7 @@ export async function scene(browser, job, { preview = false, signal } = {}) {
       frames,
       duration,
       cues,
+      hasCaptions: Boolean(job.subs || cues.length),
       eco: job.eco,
       draft,
       preview,

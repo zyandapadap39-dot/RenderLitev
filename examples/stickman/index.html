@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="fil">
+  <meta charset="utf-8" />
+  <title>Isang Butil · 3D Stickman</title>
+  <style>
+    @font-face {
+      font-family: Manrope;
+      src: url('/@renderlite/manrope.woff2');
+    }
+    body {
+      margin: 0;
+      background: #8ae1ff;
+      overflow: hidden;
+    }
+    canvas {
+      display: block;
+    }
+    #word {
+      position: fixed;
+      top: 71%;
+      width: 94%;
+      left: 3%;
+      text-align: center;
+      font:
+        850 min(6.7vw, 6.9vh)/1.25 Manrope,
+        sans-serif;
+      letter-spacing: -0.035em;
+      color: white;
+      -webkit-text-stroke: 0.2em #151120;
+      text-shadow: 0 0.13em 0.04em #151120;
+      paint-order: stroke fill;
+      overflow-wrap: anywhere;
+    }
+  </style>
+  <body>
+    <div id="word"></div>
+    <script type="module" src="./story.js"></script>
+  </body>
+</html>

@@ -35,6 +35,10 @@ jobs:
       - run: npm run skill:install -- both
       - run: npm run skill:install -- both --check
       - run: npm run scene -- canvas ci-scene
+      - run: npm run skill:stickman -- both --dry-run
+      - run: npm run skill:stickman -- both
+      - run: npm run skill:stickman -- both --check
+      - run: npm run scene -- stickman ci-pond
 
   integration:
     runs-on: ubuntu-latest

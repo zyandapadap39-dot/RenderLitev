@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- Added an optional [3D Stickman skill](docs/STICKMAN.md) for Codex and Claude Code with a project installer, nine reusable poses and a five-file scene starter.
+- Added *Isang Butil* to Studio and a verified 360p or 720p demo with generated music and water effects. The new `renderSettings.hasCaptions` flag lets scenes hide built-in words when subtitles are supplied.
+- Added tests for installation alongside the original skill, protecting edited files, shot changes, captions and portrait exports from Studio.
 - Added Midnight Court to Studio, a three-second low-memory draft command and an offline browser editor. Customized scenes download as a single HTML file compatible with the existing renderer.
 - Added a linked scene gallery, a Filipino tutorial, a basketball remix prompt and a community showcase form.
 - Added tests for sample discovery, Studio selection, the frame clock and downloaded scenes. The rendering engine and runtime dependencies are unchanged.

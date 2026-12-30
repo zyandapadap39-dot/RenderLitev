@@ -11,32 +11,37 @@ export const skillFiles = [
   'assets/canvas.html',
   'assets/three.html',
 ];
+export const stickmanFiles = ['SKILL.md', 'agents/openai.yaml', 'references/directing.md'];
+const packages = {
+  renderlite: skillFiles,
+  'renderlite-stickman': stickmanFiles,
+};
 const locations = { codex: '.agents', claude: '.claude' };
 
-export async function installSkill(project, agent, mode = 'install') {
+export async function installSkill(project, agent, mode = 'install', name = 'renderlite') {
+  if (!Object.hasOwn(packages, name)) throw new Error('Unknown RenderLite skill.');
+  const script = name === 'renderlite' ? 'skill:install' : 'skill:stickman';
   if (
     (!Object.hasOwn(locations, agent) && agent !== 'both') ||
     !['install', '--check', '--dry-run'].includes(mode)
   )
-    throw new Error('Usage: npm run skill:install -- codex|claude|both [--check|--dry-run]');
-  const source = await directory(project, ['skills', 'renderlite']);
+    throw new Error('Usage: npm run ' + script + ' -- codex|claude|both [--check|--dry-run]');
+  const source = await directory(project, ['skills', name]);
   if (!source)
-    throw new Error('Missing skills/renderlite. Run from the complete RenderLite project.');
+    throw new Error('Missing skills/' + name + '. Run from the complete RenderLite project.');
   const contents = {};
-  for (const key of skillFiles) contents[key] = await plainFile(source, key);
-  if (
-    !/^---\r?\nname: renderlite\r?\ndescription: [^\r\n]+\r?\n---\r?\n/.test(
-      contents['SKILL.md'].toString()
-    )
-  )
-    throw new Error('Invalid RenderLite skill metadata.');
+  for (const key of packages[name]) contents[key] = await plainFile(source, key);
+  const header = /^---\r?\nname: ([a-z-]+)\r?\ndescription: [^\r\n]+\r?\n---\r?\n/.exec(
+    contents['SKILL.md'].toString()
+  );
+  if (header?.[1] !== name) throw new Error('Invalid RenderLite skill metadata.');
   const requested = agent === 'both' ? Object.keys(locations) : [agent];
   const tasks = [];
   // Check both destinations first so a conflict at either location leaves the other alone.
   for (const target of requested) {
     const parents = [locations[target], 'skills'];
-    const dest = await directory(project, [...parents, 'renderlite']);
-    const label = parents.join('/') + '/renderlite';
+    const dest = await directory(project, [...parents, name]);
+    const label = parents.join('/') + '/' + name;
     if (dest) {
       const same = await snapshot(dest, contents).catch(() => false);
       if (!same)
@@ -51,7 +56,7 @@ export async function installSkill(project, agent, mode = 'install') {
   const result = [];
   for (const { label, parents, dest } of tasks) {
     if (!dest && mode === 'install')
-      await writeNew(await directory(project, parents, true), 'renderlite', contents);
+      await writeNew(await directory(project, parents, true), name, contents);
     result.push(
       (dest ? 'Verified' : mode === '--dry-run' ? 'Would install' : 'Installed') + ' ' + label
     );
@@ -61,8 +66,11 @@ export async function installSkill(project, agent, mode = 'install') {
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   try {
-    if (process.argv.length > 4) throw new Error('Too many arguments.');
-    const messages = await installSkill(root, process.argv[2], process.argv[3]);
+    const args = process.argv.slice(2);
+    const name = args[0] === '--stickman' ? 'renderlite-stickman' : 'renderlite';
+    if (name === 'renderlite-stickman') args.shift();
+    if (args.length > 2) throw new Error('Too many arguments.');
+    const messages = await installSkill(root, args[0], args[1], name);
     console.log(messages.join('\n'));
   } catch (e) {
     console.error('RenderLite:', e.message);

@@ -7,7 +7,7 @@
 
 **Turn web animations into MP4 videos on your computer.** Start with HTML, CSS, Canvas or Three.js. Add voice, captions and sound effects in Studio, or render the same project from the command line.
 
-**[Try the live editor](https://zyandapadap39-dot.github.io/RenderLitev/play/)** · **[Download v0.3.0](https://github.com/zyandapadap39-dot/RenderLitev/releases/download/v0.3.0/RenderLite-v0.3.0.zip)** · [Quick start](#quick-start) · [AI Skill](#renderlite-ai-skill) · [Examples](#examples) · [Gabay sa Filipino](docs/WINDOWS.md#midnight-court)
+**[Try the live editor](https://zyandapadap39-dot.github.io/RenderLitev/play/)** · **[Download v0.3.0](https://github.com/zyandapadap39-dot/RenderLitev/releases/download/v0.3.0/RenderLite-v0.3.0.zip)** · [Quick start](#quick-start) · [3D Stickman](docs/STICKMAN.md) · [AI Skill](#renderlite-ai-skill) · [Examples](#examples) · [Gabay sa Filipino](docs/WINDOWS.md#midnight-court)
 
 <p align="center">
   <a href="https://zyandapadap39-dot.github.io/RenderLitev/#showcase">
@@ -24,6 +24,18 @@
   <a href="examples/timeline.json">Timeline</a> ·
   <a href="examples/turbine/banner.html">Banner source</a>
 </p>
+
+## Animate a 3D stickman
+
+[![Isang Butil. A farmer tosses a pellet, a fish jumps and the farmer gets soaked.](docs/media/stickman.jpg)](docs/STICKMAN.md)
+
+Start with **Isang Butil**, an editable eight-second Filipino short. Direct a character with nine reusable poses, cut between the pond and the fish below, and time word captions to the action.
+
+1. [Get the latest source](https://github.com/zyandapadap39-dot/RenderLitev/archive/refs/heads/main.zip) and follow [setup](#quick-start). This feature is on `main` after v0.3.0.
+2. Run `npm run demo:stickman` for a 360p draft with music and splashes, or choose **Examples → Isang Butil · 3D Stickman** in Studio to add your own audio.
+3. Run `npm run skill:stickman -- both` to install the separate agent skill. Try `$renderlite-stickman` in Codex or `/renderlite-stickman` in Claude Code.
+
+[Start a new story](docs/STICKMAN.md) · [Gabay sa Filipino](docs/STICKMAN.md#gabay-sa-filipino) · [Scene source](examples/stickman/)
 
 ## Try the basketball tutorial
 
@@ -185,6 +197,7 @@ Choose a scene to see its code or play the result. Run `npm run demo` to render 
 | [Turbine](examples/turbine/fan.js) | Twisted blades, an exploded assembly and camera keyframes | [Play 4s](https://zyandapadap39-dot.github.io/RenderLitev/media/turbine.mp4) |
 | [Helix](examples/helix/index.html) | WebGL 2 using the local Three.js module | [Play 6s](https://zyandapadap39-dot.github.io/RenderLitev/media/helix.mp4) |
 | [Bounce Back](examples/rebound/index.html) | A three-second square basketball animation created through the skill workflow | [Play 3s](https://zyandapadap39-dot.github.io/RenderLitev/media/rebound.mp4) |
+| [Isang Butil](examples/stickman/) | 3D stickman, underwater cutaway, expressive reactions and word captions | [Direct a short](docs/STICKMAN.md) |
 | [Midnight Court](examples/court/) | Day and night lighting, custom titles and three aspect ratios | [Edit live](https://zyandapadap39-dot.github.io/RenderLitev/play/) |
 | [Gear Lab](examples/gears/gears.js) | A 36-tooth gear turns a 12-tooth gear. The [timed labels](examples/gears/labels.srt) follow the demonstration. | [Play 3s](https://zyandapadap39-dot.github.io/RenderLitev/media/gears.mp4) |
 

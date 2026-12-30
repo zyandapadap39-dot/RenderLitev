@@ -1,6 +1,6 @@
 import { test, before, after } from 'node:test';
 import assert from 'node:assert/strict';
-import { writeFile, readdir, readFile } from 'node:fs/promises';
+import { writeFile, readdir, readFile, cp } from 'node:fs/promises';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { openBrowser, scene } from '../src/browser.js';
@@ -239,5 +239,51 @@ test('the court editor downloads a local scene with the chosen settings and lite
     assert.notDeepEqual(await sceneFromDownload.grab(0), await sceneFromDownload.grab(7));
   } finally {
     await sceneFromDownload.close();
+  }
+});
+
+test('stickman draft renders all four shots and hides sample words when subtitles are loaded', async (t) => {
+  const { dir, subs } = await tempScene(t);
+  const input = path.join(dir, 'index.html');
+  const source = path.join(root, 'examples', 'stickman');
+  await cp(source, dir, { recursive: true });
+  // Use the public renderFrame hook to check both caption modes, including an SRT gap.
+  await writeFile(
+    path.join(dir, 'story.js'),
+    (await readFile(path.join(source, 'story.js'), 'utf8')) +
+      `
+ const draw=window.renderFrame;
+ window.renderFrame=(t,meta)=>{
+   draw(t,meta);
+   const word=document.querySelector('#word').textContent;
+   if(window.renderSettings.hasCaptions&&word)throw Error('Double captions');
+   if(!window.renderSettings.hasCaptions&&t===0&&word!=='Isang')throw Error('Missing caption');
+ };
+ window.renderFrame.seekable=true;`
+  );
+  const base = {
+    input,
+    duration: 8,
+    fps: 10,
+    size: '320x180',
+    aspect: 'tall',
+    preset: 'draft',
+    eco: true,
+  };
+  const first = await scene(browser, timeline(await files(base)));
+  const frames = [];
+  try {
+    for (const i of [0, 32, 46, 72]) frames.push(await first.grab(i));
+  } finally {
+    await first.close();
+  }
+  assert.equal(new Set(frames.map((x) => x.toString('base64'))).size, 4);
+  const second = await scene(browser, timeline(await files({ ...base, subs })));
+  try {
+    assert.notDeepEqual(await second.grab(0), frames[0]);
+    await second.grab(1);
+    assert.notDeepEqual(await second.grab(46), frames[2]);
+  } finally {
+    await second.close();
   }
 });

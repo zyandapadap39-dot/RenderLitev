@@ -23,8 +23,14 @@ test('skill examples use real CLI flags and both CLI quick-start commands run', 
   const installed = path.join(dir, '.agents', 'skills', 'renderlite');
   const text = await readFile(path.join(installed, 'SKILL.md'), 'utf8');
   const recipes = await readFile(path.join(installed, 'references/recipes.md'), 'utf8');
+  await installSkill(dir, 'both', 'install', 'renderlite-stickman');
+  const stickman = path.join(dir, '.agents', 'skills', 'renderlite-stickman');
+  const directions = await readFile(path.join(stickman, 'references/directing.md'), 'utf8');
+  const instructions = await readFile(path.join(stickman, 'SKILL.md'), 'utf8');
   const { stdout } = await cli(['--help']);
-  for (const [, args] of (text + '\n' + recipes).matchAll(/^npm run render -- (.*)$/gm)) {
+  for (const [, args] of [text, recipes, directions, instructions]
+    .join('\n')
+    .matchAll(/^npm run render -- (.*)$/gm)) {
     for (const flag of args.match(/--[a-z-]+/g))
       assert.ok(stdout.includes(flag), 'Unsupported render flag ' + flag);
   }
@@ -58,10 +64,14 @@ test('every starter renders with a draft shortcut and a distinct orientation', a
   const { dir } = await tempScene(t);
   await cp(path.join(root, 'skills'), path.join(dir, 'skills'), { recursive: true });
   const pkg = JSON.parse(await readFile(path.join(root, 'package.json'), 'utf8'));
+  await cp(path.join(root, 'examples/stickman'), path.join(dir, 'examples/stickman'), {
+    recursive: true,
+  });
   for (const [type, orientation, size] of [
     ['css', 'landscape', '640x360'],
     ['canvas', 'vertical', '360x640'],
     ['three', 'square', '360x360'],
+    ['stickman', 'vertical', '360x640'],
   ]) {
     const scene = await newScene(dir, type, type + '-sample');
     const dest = path.join(dir, type + ' draft.mp4');
@@ -239,4 +249,29 @@ test('a scene with a broken image fails before publishing', async (t) => {
     (e) => e.code === 1 && e.stderr.includes('image could not be decoded')
   );
   await assert.rejects(stat(out), { code: 'ENOENT' });
+});
+
+test('Studio exports a stickman Quick draft in portrait', async (t) => {
+  const { dir } = await tempScene(t);
+  await studio({
+    headless: true,
+    outputDir: dir,
+    onReady: async (page) => {
+      page.setDefaultTimeout(45000);
+      await page.locator('#preview').waitFor();
+      await page.selectOption('#examples', 'stickman');
+      assert.equal(await page.textContent('#sourceName'), 'stickman / index.html');
+      await page.click('[data-aspect=tall]');
+      await page.fill('#duration', '0.4');
+      await page.click('#quickDraft');
+      await page.click('#export');
+      await page.locator('.job .done, .job .failed').waitFor();
+      assert.equal(
+        await page.locator('.job .failed').count(),
+        0,
+        await page.locator('.job').innerText()
+      );
+    },
+  });
+  await verifyVideo(path.join(dir, 'stickman.mp4'), { fps: 15, frames: 6, size: '360x640' });
 });

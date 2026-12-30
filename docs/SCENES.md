@@ -70,6 +70,8 @@ The MP4 uses separate media inputs. Voice and effects start at their selected of
 
 By default, captions use video time. See [voice and automatic timing](TIMELINE.md#set-subtitle-timing) for narration. SRT may use commas or periods for milliseconds. Put a blank line between cues. Italic, bold and underline tags are removed. Other markup is displayed as plain text. The position and font size are set by the renderer. For different styling, draw text in the scene and omit the SRT track.
 
+Use `window.renderSettings.hasCaptions` to hide built-in scene text when an external caption track is supplied. The [stickman scene](../examples/stickman/story.js) checks this once before the first frame so words stay hidden between cues.
+
 ## Scene time and 3D keyframes
 
 In a [project](TIMELINE.md), `seconds`, `frame`, `frames` and `duration` refer to the current scene. The hook also receives `timelineTime` in seconds, zero-based `sceneIndex` and the boolean flags `eco`, `draft` and `preview`. Before the first frame, `window.renderSettings` supplies the flags, `fps`, `frames`, `duration`, `sceneIndex` and the global `startFrame`. Use them when choosing a mesh resolution.

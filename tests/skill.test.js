@@ -156,6 +156,7 @@ test('the documented Studio samples resolve to local HTML and the public court s
   assert.ok(list);
   const samples = Array.from(list.matchAll(/<option value="([a-z-]+)"/g), (match) => match[1]);
   assert.ok(samples.includes('court'));
+  assert.ok(samples.includes('stickman'));
   for (const name of samples) {
     assert.ok((await stat(path.join(root, 'examples', name, 'index.html'))).isFile());
   }
