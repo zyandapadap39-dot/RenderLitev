@@ -1,13 +1,30 @@
 # RenderLite
 
+> [!TIP]
+> **[Try the live editor](https://zyandapadap39-dot.github.io/RenderLitev/play/)** to remix a basketball scene in your browser. Save the HTML, then [export an MP4 in Studio](#your-first-studio-export).
+
+<p align="center">
+  <a href="https://zyandapadap39-dot.github.io/RenderLitev/#showcase">
+    <picture>
+      <source media="(max-width: 540px)" srcset="docs/media/renderlite-cover-mobile.webp">
+      <img src="docs/media/renderlite-cover.webp" width="100%" alt="RenderLite turns web animations into MP4 videos. Studio shows Saturn above the Gears, Turbine and Orbit timeline. Edit in Studio, batch render with the CLI or start with an AI prompt.">
+    </picture>
+  </a>
+</p>
+
 [![RenderLite checks on main](https://github.com/zyandapadap39-dot/RenderLitev/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/zyandapadap39-dot/RenderLitev/actions/workflows/ci.yml)
 [![Release v0.3.0](docs/badges/release.svg)](https://github.com/zyandapadap39-dot/RenderLitev/releases/tag/v0.3.0)
 [![Node.js 22 or 24](docs/badges/node.svg)](#quick-start)
 [![MIT license](docs/badges/license.svg)](LICENSE)
 
-**Turn web animations into MP4 videos on your computer.** Start with HTML, CSS, Canvas or Three.js. Add voice, captions and sound effects in Studio, or render the same project from the command line.
+**RenderLite turns web animations into MP4 videos on your computer.** Write a scene in HTML, CSS, Canvas or Three.js, or ask a coding agent to create one with the AI Skill. Add narration, captions and sound effects in Studio, or render a batch from the command line.
 
-**[Try the live editor](https://zyandapadap39-dot.github.io/RenderLitev/play/)** · **[Download v0.3.0](https://github.com/zyandapadap39-dot/RenderLitev/releases/download/v0.3.0/RenderLite-v0.3.0.zip)** · [Quick start](#quick-start) · [Pinoy Sad Story Shorts](#pinoy-sad-story-shorts) · [AI Skill](#renderlite-ai-skill) · [Examples](#examples) · [Gabay sa Filipino](docs/WINDOWS.md#midnight-court)
+**[Download v0.3.0](https://github.com/zyandapadap39-dot/RenderLitev/releases/download/v0.3.0/RenderLite-v0.3.0.zip)** · [Quick start](#quick-start) · [Pinoy Sad Story Shorts](#pinoy-sad-story-shorts) · [AI Skill](#renderlite-ai-skill) · [Examples](#examples) · [Gabay sa Filipino](docs/WINDOWS.md#midnight-court)
+
+[Watch the 10-second demo with sound](https://zyandapadap39-dot.github.io/RenderLitev/media/showreel.mp4) · [Official website](https://zyandapadap39-dot.github.io/RenderLitev/) · [Timeline project](examples/timeline.json)
+
+<details>
+<summary>Preview the 3D turbine animation</summary>
 
 <p align="center">
   <a href="https://zyandapadap39-dot.github.io/RenderLitev/#showcase">
@@ -18,12 +35,9 @@
   </a>
 </p>
 
-<p align="center">
-  <a href="https://zyandapadap39-dot.github.io/RenderLitev/media/showreel.mp4"><strong>Watch the 10-second demo with sound</strong></a> ·
-  <a href="https://zyandapadap39-dot.github.io/RenderLitev/">Official website</a> ·
-  <a href="examples/timeline.json">Timeline</a> ·
-  <a href="examples/turbine/banner.html">Banner source</a>
-</p>
+[View the turbine animation source](examples/turbine/banner.html)
+
+</details>
 
 ## Pinoy Sad Story Shorts
 
