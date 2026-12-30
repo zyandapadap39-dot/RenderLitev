@@ -1,3 +1,4 @@
+import { readCaptions } from '../src/captions.js';
 import { test, before, after } from 'node:test';
 import assert from 'node:assert/strict';
 import { writeFile, readdir, readFile, cp } from 'node:fs/promises';
@@ -285,5 +286,32 @@ test('stickman draft renders all four shots and hides sample words when subtitle
     assert.notDeepEqual(await second.grab(46), frames[2]);
   } finally {
     await second.close();
+  }
+});
+
+test('Dalawang Tasa tutorial keeps the narration, subtitles and three camera shots in sync', async () => {
+  const dir = path.join(root, 'examples/dalawang-tasa');
+  const project = JSON.parse(await readFile(path.join(dir, 'draft.json'), 'utf8'));
+  const job = timeline(await files(project, dir));
+  assert.equal(job.out, path.join(root, 'renders/dalawang-tasa.mp4'));
+  assert.deepEqual([job.width, job.height, job.fps, job.frames], [360, 640, 15, 150]);
+  const srt = await readCaptions(job.subs);
+  const script = await readCaptions(path.join(dir, 'basahin.txt'));
+  assert.equal(srt.length, 3);
+  assert.deepEqual(
+    srt.map((c) => c.text.replace(/\s+/g, ' ')),
+    script.map((c) => c.text)
+  );
+  const stage = await scene(browser, job);
+  try {
+    const images = new Set();
+    for (const cue of srt) {
+      assert.ok(cue.start >= 0 && cue.end <= job.duration);
+      const frame = Math.floor(((cue.start + cue.end) / 2) * job.fps);
+      images.add((await stage.grab(frame)).toString('base64'));
+    }
+    assert.equal(images.size, 3);
+  } finally {
+    await stage.close();
   }
 });

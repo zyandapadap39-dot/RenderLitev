@@ -1,5 +1,9 @@
 # Pinoy Sad Story Shorts
 
+**[Baguhan? Simulan ang tutorial sa Dalawang Tasa](DALAWANG-TASA.md)**
+
+Gumawa muna ng 10-segundong MP4. May kasamang 3D scene, captions, mga larawan ng resulta at mga prompt na puwedeng kopyahin sa AI chat.
+
 Magsimula sa limang ideya, pumili ng isang kuwento at i-record ang sarili mong boses. Tutulungan ka ng coding agent sa script, plano ng mga eksena at paggawa ng animasyon. Sa RenderLite mo ipi-preview at ie-export ang MP4.
 
 [Master prompt](../skills/pinoy-sad-story-shorts/MASTER_PROMPT.md) · [Mga tagubilin sa agent](../skills/pinoy-sad-story-shorts/SKILL.md) · [Mga command para sa rendering](../skills/pinoy-sad-story-shorts/references/renderlite.md)

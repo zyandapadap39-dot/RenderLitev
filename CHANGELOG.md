@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Added a [Filipino tutorial](docs/DALAWANG-TASA.md) with an editable Three.js short, a recording script, timed subtitles, Studio and CLI instructions, and examples of reviewing a draft.
 - Replaced the optional 3D Stickman agent skill with [Pinoy Sad Story Shorts](docs/PINOY-SAD-STORY.md). The installer includes a Tagalog master prompt and a RenderLite production guide. Existing local installations are left untouched.
 - Added `npm run story:review` to sample 24 frames across two contact sheets and check for black frames, freezes and audio loudness. Added tests for both silent and narrated projects.
 - Added *Isang Butil* to Studio and a verified 360p or 720p demo with generated music and water effects. The new `renderSettings.hasCaptions` flag lets scenes hide built-in words when subtitles are supplied.

@@ -2,7 +2,7 @@
 
 Galing ka ba sa basketball tutorial ni Zyan? [Subukan ang Midnight Court](#midnight-court) kahit wala ka pang naka-install. Para sa MP4, gawin ang setup sa PC.
 
-Para sa **Pinoy Sad Story Shorts**, buksan ang [gabay sa pag-install at paggawa ng kuwento](PINOY-SAD-STORY.md).
+Para sa **Pinoy Sad Story Shorts**, sundan ang [tutorial sa Dalawang Tasa](DALAWANG-TASA.md). Makakagawa ka ng unang MP4 kahit wala ka pang recording.
 
 ## Unang setup
 

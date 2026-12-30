@@ -1,0 +1,11 @@
+{
+  "input": "index.html",
+  "subs": "kape.srt",
+  "duration": 10,
+  "aspect": "tall",
+  "size": 360,
+  "fps": 15,
+  "preset": "draft",
+  "eco": true,
+  "out": "../../renders/dalawang-tasa.mp4"
+}
