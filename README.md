@@ -6,8 +6,10 @@
 <p align="center">
   <a href="https://zyandapadap39-dot.github.io/RenderLitev/#showcase">
     <picture>
-      <source media="(max-width: 540px)" srcset="docs/media/renderlite-cover-mobile.webp">
-      <img src="docs/media/renderlite-cover.webp" width="100%" alt="RenderLite turns web animations into MP4 videos. Studio shows Saturn above the Gears, Turbine and Orbit timeline. Edit in Studio, batch render with the CLI or start with an AI prompt.">
+      <source media="(max-width: 540px) and (prefers-reduced-motion: reduce)" srcset="docs/media/renderlite-cover-mobile.webp">
+      <source media="(prefers-reduced-motion: reduce)" srcset="docs/media/renderlite-cover.webp">
+      <source media="(max-width: 540px)" srcset="docs/media/renderlite-saturn-mobile.webp">
+      <img src="docs/media/renderlite-saturn.webp" width="100%" alt="RenderLite turns web animations into MP4 videos. Studio previews Saturn and its rings above a three-scene timeline. Edit in Studio, batch render with the CLI or start with an AI prompt.">
     </picture>
   </a>
 </p>
@@ -24,7 +26,26 @@
 [Watch the 10-second demo with sound](https://zyandapadap39-dot.github.io/RenderLitev/media/showreel.mp4) · [Official website](https://zyandapadap39-dot.github.io/RenderLitev/) · [Timeline project](examples/timeline.json)
 
 <details>
-<summary>Preview the 3D turbine animation</summary>
+<summary>Preview the 3D animations · Saturn and Turbine</summary>
+
+**Saturn · Three.js**
+
+<p align="center">
+  <a href="examples/saturn/">
+    <picture>
+      <source media="(prefers-reduced-motion: reduce)" srcset="docs/media/saturn-3d-still.webp">
+      <img src="docs/media/saturn-3d.webp" width="100%" alt="A moon orbits Saturn as the camera tilts above its rings and cloud bands turn across the sunlit face.">
+    </picture>
+  </a>
+</p>
+
+After [setup](#quick-start) on the [latest main branch](https://github.com/zyandapadap39-dot/RenderLitev/archive/refs/heads/main.zip), choose **Examples → Saturn · 3D** in Studio. You can also [edit the scene](examples/saturn/saturn.js) and render the six-second loop with WebGL 2.
+
+```sh
+npm run render -- examples/saturn/index.html --size 360 --fps 20 --duration 6 --preset balanced --out renders/saturn-3d.mp4
+```
+
+**Turbine · Three.js**
 
 <p align="center">
   <a href="https://zyandapadap39-dot.github.io/RenderLitev/#showcase">
@@ -216,6 +237,7 @@ Choose a scene to see its code or play the result. Run `npm run demo` to render 
 | Scene source | What to explore | Preview |
 | --- | --- | --- |
 | [Orbit](examples/orbit/orbit.js) | Procedural lighting, rings and orbital motion | [Play 3s](https://zyandapadap39-dot.github.io/RenderLitev/media/orbit.mp4) |
+| [Saturn 3D](examples/saturn/saturn.js) | Rotating cloud bands, ring shadows and an orbiting moon in Three.js | [Play 6s](docs/media/saturn-3d.webp) |
 | [Kinetic](examples/kinetic/index.html) | Animated typography in HTML and CSS | [Play 5s](https://zyandapadap39-dot.github.io/RenderLitev/media/kinetic.mp4) |
 | [Turbine](examples/turbine/fan.js) | Twisted blades, an exploded assembly and camera keyframes | [Play 4s](https://zyandapadap39-dot.github.io/RenderLitev/media/turbine.mp4) |
 | [Helix](examples/helix/index.html) | WebGL 2 using the local Three.js module | [Play 6s](https://zyandapadap39-dot.github.io/RenderLitev/media/helix.mp4) |
@@ -228,7 +250,7 @@ Choose a scene to see its code or play the result. Run `npm run demo` to render 
 Studio opens the visual portion of each example. Use the demo commands for the generated music, or choose your own files in Studio.
 
 <details>
-<summary>Render the animated README banner</summary>
+<summary>Render the animated turbine banner</summary>
 
 The [banner](examples/turbine/banner.html) uses the same Three.js model and camera as [Turbine](examples/turbine/fan.js). From a checkout of `main`, render and verify the four-second loop with WebGL 2.
 

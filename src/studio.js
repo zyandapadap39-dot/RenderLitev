@@ -58,7 +58,18 @@ export async function studio({
     closing = false,
     stopRequested = false;
   const allow = new Map();
-  for (const name of ['orbit', 'kinetic', 'helix', 'gears', 'rebound', 'court', 'stickman', 'turbine'])
+  const examples = [
+    'orbit',
+    'kinetic',
+    'helix',
+    'gears',
+    'rebound',
+    'court',
+    'stickman',
+    'turbine',
+    'saturn',
+  ];
+  for (const name of examples)
     allow.set(name, { kind: 'input', file: path.join(root, 'examples', name, 'index.html') });
   const ff = await checkMedia().then(
     () => null,

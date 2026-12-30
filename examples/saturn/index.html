@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Saturn · Orbital Studies</title>
+    <style>
+      @font-face {
+        font-family: Manrope;
+        src: url('/@renderlite/manrope.woff2');
+        font-weight: 200 800;
+      }
+      body {
+        margin: 0;
+        height: 100vh;
+        overflow: hidden;
+        background:
+          radial-gradient(ellipse at 78% 32%, #2a3462, transparent 48%),
+          radial-gradient(ellipse at 37% 78%, #30203f, transparent 47%),
+          radial-gradient(ellipse at 0% 0%, #152137, transparent 37%), #060916;
+        color: #fff;
+        font:
+          650 1.8vmin Manrope,
+          sans-serif;
+        letter-spacing: 0.21em;
+      }
+      canvas {
+        position: absolute;
+        inset: 0;
+      }
+      header,
+      footer,
+      main {
+        position: absolute;
+        left: 6%;
+      }
+      header,
+      footer {
+        right: 6%;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        color: #cdd7ea;
+      }
+      header {
+        top: 7%;
+      }
+      footer {
+        bottom: 8%;
+        font-size: 1.6vmin;
+      }
+      header svg {
+        width: 4.5vmin;
+        vertical-align: middle;
+        margin-right: 1.5vmin;
+      }
+      header b {
+        font:
+          300 3.5vmin Manrope,
+          sans-serif;
+      }
+      main {
+        top: 40%;
+        color: #ffc78f;
+      }
+      main::before,
+      footer span::before {
+        content: '';
+        display: inline-block;
+        width: 5vmin;
+        height: 0.23vmin;
+        margin-right: 1.5vmin;
+        vertical-align: middle;
+        background: #ffaf70;
+      }
+      footer span::before {
+        width: 1.2vmin;
+        height: 1.2vmin;
+        border-radius: 50%;
+      }
+      h1 {
+        font-size: 15vmin;
+        font-weight: 650;
+        line-height: 1.05;
+        color: white;
+        letter-spacing: -0.075em;
+        margin: 1.7vmin 0 0;
+      }
+      @media (max-aspect-ratio: 3/2) {
+        main {
+          top: 13%;
+        }
+        h1 {
+          font-size: 11vmin;
+        }
+        footer {
+          bottom: 6%;
+        }
+      }
+      @media (max-aspect-ratio: 4/5) {
+        main {
+          top: 19%;
+        }
+        h1 {
+          font-size: 17vmin;
+        }
+        body {
+          font-size: 2.4vmin;
+        }
+        footer {
+          font-size: 2vmin;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <canvas></canvas>
+    <header>
+      <span
+        ><svg viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="1.5">
+          <circle cx="18" cy="18" r="11" />
+          <ellipse cx="18" cy="18" rx="18" ry="5" transform="rotate(-32 18 18)" /></svg
+        >ORBITAL STUDIES</span
+      >
+      <b>+</b>
+    </header>
+    <main>
+      PLANET 06
+      <h1>Saturn</h1>
+    </main>
+    <footer><span>SOLAR SYSTEM</span>06 ─── 08</footer>
+    <script type="module" src="saturn.js"></script>
+  </body>
+</html>

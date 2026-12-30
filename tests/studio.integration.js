@@ -75,6 +75,25 @@ test('Studio stops queued work without leaving temporary files', async (t) => {
   );
 });
 
+test('Studio can preview Saturn in 3D and seek to a different frame', async (t) => {
+  const { dir } = await tempScene(t);
+  await studio({
+    headless: true,
+    outputDir: dir,
+    onReady: async (page) => {
+      await page.selectOption('#examples', 'saturn');
+      await page.locator('#preview').waitFor();
+      assert.equal(await page.textContent('#sourceName'), 'saturn / index.html');
+      const first = await page.getAttribute('#preview', 'src');
+      await page.fill('#scrub', '30');
+      await page.waitForFunction((src) => {
+        const img = document.getElementById('preview');
+        return !img.hidden && img.src !== src && img.naturalWidth > 0;
+      }, first);
+    },
+  });
+});
+
 test('Midnight Court is available for both replacement and insertion in Studio', async (t) => {
   const { dir } = await tempScene(t);
   await studio({
