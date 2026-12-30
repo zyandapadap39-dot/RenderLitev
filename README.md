@@ -7,7 +7,7 @@
 
 **Turn web animations into MP4 videos on your computer.** Start with HTML, CSS, Canvas or Three.js. Add voice, captions and sound effects in Studio, or render the same project from the command line.
 
-**[Try the live editor](https://zyandapadap39-dot.github.io/RenderLitev/play/)** · **[Download v0.3.0](https://github.com/zyandapadap39-dot/RenderLitev/releases/download/v0.3.0/RenderLite-v0.3.0.zip)** · [Quick start](#quick-start) · [Pinoy Sad Story tutorial](docs/DALAWANG-TASA.md) · [AI Skill](#renderlite-ai-skill) · [Examples](#examples) · [Gabay sa Filipino](docs/WINDOWS.md#midnight-court)
+**[Try the live editor](https://zyandapadap39-dot.github.io/RenderLitev/play/)** · **[Download v0.3.0](https://github.com/zyandapadap39-dot/RenderLitev/releases/download/v0.3.0/RenderLite-v0.3.0.zip)** · [Quick start](#quick-start) · [Pinoy Sad Story Shorts](#pinoy-sad-story-shorts) · [AI Skill](#renderlite-ai-skill) · [Examples](#examples) · [Gabay sa Filipino](docs/WINDOWS.md#midnight-court)
 
 <p align="center">
   <a href="https://zyandapadap39-dot.github.io/RenderLitev/#showcase">
@@ -27,23 +27,15 @@
 
 ## Pinoy Sad Story Shorts
 
-[![Three frames from Dalawang Tasa. Two morning coffees, a cup marked Tatay and an empty chair.](docs/media/dalawang-tasa.jpg)](docs/DALAWANG-TASA.md)
+<p align="center">
+  <a href="skills/pinoy-sad-story-shorts/SKILL.md">
+    <img src="docs/media/pinoy-sad-story-shorts.webp" width="440" alt="Mga eksena ng mag-ina sa bahay, sa tindahan at sa paliparan.">
+  </a>
+</p>
 
-**[Sundan ang tutorial sa Filipino](docs/DALAWANG-TASA.md)** · [Try the 10-second example](docs/DALAWANG-TASA.md#2-i-render-ang-sample) · [Use your voice](docs/DALAWANG-TASA.md#4-idagdag-ang-recording)
+**[SKILL.md](skills/pinoy-sad-story-shorts/SKILL.md)** · **[MASTER_PROMPT.md](skills/pinoy-sad-story-shorts/MASTER_PROMPT.md)**
 
-**“Ma, bakit dalawa pa rin?”**
-
-Render *Dalawang Tasa* with `npm run project -- examples/dalawang-tasa/draft.json` after setup. The sample includes captions and leaves the narration to you.
-
-For your own two-minute Tagalog cartoon, use the Pinoy Sad Story Shorts skill. Start with five story ideas, review a script and shot list, then have your coding agent build the scenes around your own recording. RenderLite exports the MP4 and creates two contact sheets for review.
-
-1. [Get the latest source ZIP](https://github.com/zyandapadap39-dot/RenderLitev/archive/refs/heads/main.zip) and follow [setup](#quick-start). The v0.3.0 release predates this skill.
-2. Run `npm run skill:story -- both` in the project folder. Open that folder in Codex or Claude Code.
-3. Try this prompt in Codex. In Claude Code, start with `/pinoy-sad-story-shorts`.
-
-> $pinoy-sad-story-shorts Bigyan mo ako ng 5 ideya tungkol sa dalawang tasa ng kape ni Nanay. Natural na Tagalog at may twist sa dulo. Ako ang magre-record ng boses.
-
-[Skill overview](docs/PINOY-SAD-STORY.md) · [Copy the master prompt](skills/pinoy-sad-story-shorts/MASTER_PROMPT.md) · [Review an MP4](docs/PINOY-SAD-STORY.md#3-mag-render-at-mag-review)
+Ipabasa sa AI agent ang `SKILL.md` at kopyahin sa chat ang `MASTER_PROMPT.md`. Hiwalay ang `pinoy-animated-shorts` engine na kailangan para sa animation.
 
 ## Try the basketball tutorial
 
