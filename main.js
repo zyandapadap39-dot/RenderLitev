@@ -99,19 +99,89 @@
     card.onclick = (e) => {
       if (e.altKey || e.shiftKey || e.ctrlKey || e.metaKey) return;
       e.preventDefault();
-      const { scene, size, fps } = card.dataset;
+      const { scene, size, fps, ref = 'v0.3.0' } = card.dataset;
       const src = card.getAttribute('href');
       show(
         card.querySelector('h3').textContent,
         size + ' · ' + fps + ' fps · ' + card.querySelector('.caption span').textContent,
         src,
-        base + '/tree/v0.3.0/examples/' + scene,
+        base + '/tree/' + ref + '/examples/' + scene,
         src,
         card.querySelector('img').src,
       );
     };
+  const filters = $('gallery-tools');
+  const choices = [...filters.querySelectorAll('a')];
+  let shownCards = cards;
+  function filterExamples() {
+    if (location.hash && !choices.some((link) => link.hash === location.hash)) return;
+    const three = location.hash === '#3d-animations';
+    for (const card of cards) card.hidden = three && !card.hasAttribute('data-3d');
+    shownCards = three ? cards.filter((card) => !card.hidden) : cards;
+    for (const link of choices)
+      link.setAttribute('aria-current', link.hash === (three ? '#3d-animations' : '#showcase'));
+    clips.scrollLeft = 0;
+    $('clip-status').textContent = shownCards.length + (three ? ' 3D animations' : ' scenes');
+  }
+  filters.hidden = false;
+  filterExamples();
+  window.addEventListener('hashchange', filterExamples);
+  // Switching categories in place should not scroll the page away from the controls.
+  for (const link of choices)
+    link.onclick = (event) => {
+      if (event.altKey || event.shiftKey || event.ctrlKey || event.metaKey) return;
+      event.preventDefault();
+      if (location.hash !== link.hash) history.pushState(null, '', link.hash);
+      filterExamples();
+    };
+
+  // Only load the silent loop while its thumbnail is visible. The full video opens on click.
+  const preview = $('saturn-preview');
+  const toggle = $('saturn-motion');
+  let inView = false;
+  let animate = !motion.matches && !navigator.connection?.saveData;
+  function updatePreview() {
+    const run = inView && animate && !document.hidden && !viewer.open;
+    if (run) {
+      if (!preview.hasAttribute('src')) preview.src = preview.closest('a').href;
+      preview.play().catch((error) => {
+        if (error.name === 'AbortError') return;
+        animate = false;
+        updatePreview();
+      });
+    } else {
+      preview.pause();
+    }
+    toggle.hidden = !inView || !!preview.error;
+    icon(toggle, animate ? 'pause' : 'play');
+    toggle.querySelector('span').textContent = animate ? 'Pause preview' : 'Play preview';
+    toggle.setAttribute('aria-label', animate ? 'Pause Saturn preview' : 'Play Saturn preview');
+  }
+  preview.onplaying = () => preview.classList.add('ready');
+  preview.onerror = () => {
+    preview.classList.remove('ready');
+    toggle.hidden = true;
+  };
+  toggle.onclick = () => {
+    animate = !animate;
+    updatePreview();
+  };
+  motion.addEventListener('change', () => {
+    animate = !motion.matches && !navigator.connection?.saveData;
+    updatePreview();
+  });
+  document.addEventListener('visibilitychange', updatePreview);
+  document.addEventListener('viewerstate', updatePreview);
+  new IntersectionObserver(
+    ([entry]) => {
+      inView = entry.intersectionRatio >= 0.4;
+      updatePreview();
+    },
+    { threshold: 0.4 },
+  ).observe(preview);
+
   function slide(dir) {
-    const dist = cards[1].offsetLeft - cards[0].offsetLeft;
+    const dist = shownCards[1].offsetLeft - shownCards[0].offsetLeft;
     const max = clips.scrollWidth - clips.clientWidth;
     const dest =
       dir === 1 && clips.scrollLeft >= max - 3
@@ -128,7 +198,7 @@
     clearTimeout(timer);
     timer = setTimeout(() => {
       const b = clips.getBoundingClientRect();
-      const visible = cards.filter((c) => {
+      const visible = shownCards.filter((c) => {
         const r = c.getBoundingClientRect();
         return r.right > b.left + 20 && r.left < b.right - 20;
       });
