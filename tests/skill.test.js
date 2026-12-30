@@ -187,10 +187,18 @@ test('Pinoy story install is independent, verifiable and preserves edited skills
   const prompt = await readFile(path.join(folder, name, 'MASTER_PROMPT.md'), 'utf8');
   assert.match(prompt, /voiceover/i);
   assert.match(prompt, /5 ide/);
+  // The original Markdown quotes these paths once each. Reject other workspace references.
+  const enginePath = '`~/workspace/custom-skills/pinoy-animated-shorts/`';
+  const documentedPaths = {
+    'SKILL.md': [enginePath],
+    'MASTER_PROMPT.md': ['`~/workspace/custom-skills/pinoy-sad-story-shorts/SKILL.md`', enginePath],
+  };
   for (const file of storyFiles) {
     const original = await readFile(path.join(dir, 'skills', name, file));
     assert.deepEqual(await readFile(path.join(folder, name, file)), original);
-    assert.doesNotMatch(original.toString(), /~\/workspace|custom-skills/);
+    let text = original.toString();
+    for (const ref of documentedPaths[file] ?? []) text = text.replace(ref, '');
+    assert.doesNotMatch(text, /~\/workspace|custom-skills/, file);
   }
   await writeFile(path.join(folder, name, 'SKILL.md'), 'keep');
   await assert.rejects(installSkill(dir, 'both', 'install', name), /Move it aside/);
