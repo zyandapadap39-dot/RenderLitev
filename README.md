@@ -28,6 +28,12 @@
 ## Pinoy Sad Story Shorts
 
 <p align="center">
+  <a href="https://raw.githubusercontent.com/zyandapadap39-dot/RenderLitev/refs/heads/main/skills/pinoy-sad-story-shorts-skill.zip">
+    <img src="docs/badges/download-pinoy-sad-story.svg" width="288" alt="Download original Pinoy Sad Story Shorts skill (ZIP)">
+  </a>
+</p>
+
+<p align="center">
   <a href="skills/pinoy-sad-story-shorts/SKILL.md">
     <img src="docs/media/pinoy-sad-story-shorts.webp" width="440" alt="Mga eksena ng mag-ina sa bahay, sa tindahan at sa paliparan.">
   </a>
@@ -35,7 +41,7 @@
 
 **[SKILL.md](skills/pinoy-sad-story-shorts/SKILL.md)** · **[MASTER_PROMPT.md](skills/pinoy-sad-story-shorts/MASTER_PROMPT.md)**
 
-Ipabasa sa AI agent ang `SKILL.md` at kopyahin sa chat ang `MASTER_PROMPT.md`. Hiwalay ang `pinoy-animated-shorts` engine na kailangan para sa animation.
+I-extract ang ZIP, ipabasa sa AI agent ang `SKILL.md` at kopyahin sa chat ang `MASTER_PROMPT.md`. Hiwalay ang `pinoy-animated-shorts` engine na kailangan para sa animation.
 
 ## Try the basketball tutorial
 
