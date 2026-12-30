@@ -1,23 +1,42 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="324" height="60" viewBox="0 0 324 60" role="img" aria-labelledby="title">
   <title id="title">Download original Pinoy Sad Story Shorts skill (ZIP)</title>
   <defs>
-    <linearGradient id="coral" x1="0" y1="0" x2="1" y2=".45">
-      <stop stop-color="#ffaf64"/>
-      <stop offset=".58" stop-color="#ff8050"/>
-      <stop offset="1" stop-color="#ff633f"/>
+    <linearGradient id="glass" x2="0" y2="1">
+      <stop stop-color="#392621"/>
+      <stop offset=".52" stop-color="#19161a"/>
+      <stop offset="1" stop-color="#401e16"/>
     </linearGradient>
-    <linearGradient id="rim" x1="0" y1="0" x2="0" y2="1">
-      <stop stop-color="#fff4d5" stop-opacity=".74"/>
-      <stop offset="1" stop-color="#ffaf80" stop-opacity=".3"/>
+    <linearGradient id="rim" x2=".2" y2="1">
+      <stop stop-color="#ffc091"/>
+      <stop offset=".5" stop-color="#fa7644"/>
+      <stop offset="1" stop-color="#ff522b"/>
     </linearGradient>
+    <linearGradient id="tide" x2="0" y2="1">
+      <stop stop-color="#ffb24d"/>
+      <stop offset=".55" stop-color="#ff6232"/>
+      <stop offset="1" stop-color="#ed3c20"/>
+    </linearGradient>
+    <clipPath id="pill"><rect x="1" y="1" width="322" height="58" rx="29"/></clipPath>
   </defs>
-  <rect y="2" width="324" height="58" rx="14" fill="#ae381e"/>
-  <rect x=".75" y=".75" width="322.5" height="55.5" rx="13.25" fill="url(#coral)" stroke="url(#rim)" stroke-width="1.5"/>
-  <g fill="#171417" font-family="Arial,Helvetica,DejaVu Sans,sans-serif" font-weight="bold" text-anchor="middle">
-    <path d="M32 17v15m-6-6 6 6 6-6M21 32v4a3 3 0 0 0 3 3h16a3 3 0 0 0 3-3v-4"
-          fill="none" stroke="#171417" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
-    <text x="149" y="34.5" font-size="17" letter-spacing="-.35">Download original skill</text>
-    <rect x="258" y="15" width="49" height="27" rx="7"/>
-    <text x="283" y="33" font-size="13" letter-spacing="1.1" fill="#ffab80">ZIP</text>
+  <style>
+    @media (prefers-reduced-motion: no-preference) {
+      .back { animation: flow 7s linear infinite reverse }
+      .front { animation: flow 4.6s linear infinite }
+    }
+    #still:target path { animation: none }
+    @keyframes flow { to { transform: translateX(-162px) } }
+  </style>
+  <rect x=".8" y=".8" width="322.4" height="58.4" rx="29.2" stroke="url(#rim)" stroke-width="1.6" fill="url(#glass)"/>
+  <g id="still" clip-path="url(#pill)">
+    <path class="back" fill="#c94a25" d="M0 51q40.5 10 81 0t81 0 81 0 81 0 81 0 81 0V66H0Z"/>
+    <path class="front" fill="url(#tide)" stroke="#ffcc77" stroke-width=".8"
+          d="M0 53q40.5 -8 81 0t81 0 81 0 81 0 81 0 81 0V64H0Z"/>
+  </g>
+  <g font-family="Arial,Helvetica,DejaVu Sans,sans-serif" font-weight="bold" text-anchor="middle">
+    <path d="M34 16v15m-6-6 6 6 6-6M24 31v4a3 3 0 0 0 3 3h14a3 3 0 0 0 3-3v-4"
+          fill="none" stroke="#ffa367" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="149" y="33.5" fill="#fff8ef" font-size="17" letter-spacing="-.35">Download original skill</text>
+    <rect x="259" y="15" width="45" height="24" rx="12" fill="#ffab70"/>
+    <text x="282" y="31.5" font-size="12.5" letter-spacing="1" fill="#28150e">ZIP</text>
   </g>
 </svg>
