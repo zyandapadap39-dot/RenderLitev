@@ -29,7 +29,7 @@
 
 <p align="center">
   <a href="https://raw.githubusercontent.com/zyandapadap39-dot/RenderLitev/refs/heads/main/skills/pinoy-sad-story-shorts-skill.zip">
-    <img src="docs/badges/download-pinoy-sad-story.svg" width="288" alt="Download original Pinoy Sad Story Shorts skill (ZIP)">
+    <img src="docs/badges/download-pinoy-sad-story.svg" width="324" alt="Download original Pinoy Sad Story Shorts skill (ZIP)">
   </a>
 </p>
 
