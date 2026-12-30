@@ -2,6 +2,7 @@ import { test, before, after } from 'node:test';
 import assert from 'node:assert/strict';
 import { writeFile, readdir, readFile } from 'node:fs/promises';
 import path from 'node:path';
+import { pathToFileURL } from 'node:url';
 import { openBrowser, scene } from '../src/browser.js';
 import { files, timeline, root } from '../src/config.js';
 import { render } from '../src/engine.js';
@@ -181,5 +182,62 @@ test('blocks remote scripts and explains how to load local dependencies', async 
     await assert.rejects(s.grab(0), /External resource blocked/);
   } finally {
     await s.close();
+  }
+});
+
+test('Midnight Court draft has 45 frames and redraws across the loop', async () => {
+  const base = path.join(root, 'examples', 'court');
+  const config = JSON.parse(await readFile(path.join(base, 'draft.json'), 'utf8'));
+  const job = timeline(await files(config, base));
+  assert.deepEqual([job.width, job.height, job.frames, job.eco], [360, 360, 45, true]);
+  const court = await scene(browser, job);
+  try {
+    const first = await court.grab(0);
+    const impact = await court.grab(7);
+    const last = await court.grab(44);
+    assert.notDeepEqual(first, impact);
+    assert.notDeepEqual(last, impact);
+  } finally {
+    await court.close();
+  }
+});
+
+test('the court editor downloads a local scene with the chosen settings and literal title', async (t) => {
+  const { dir } = await tempScene(t);
+  const page = await browser.newPage({
+    reducedMotion: 'reduce',
+    viewport: { width: 390, height: 844 },
+  });
+  t.after(() => page.close());
+  const pathToEditor = path.join(root, 'examples/court/playground.html');
+  await page.goto(pathToFileURL(pathToEditor).href);
+  assert.equal(await page.getAttribute('#play', 'aria-label'), 'Play');
+  assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+  await page.check('[value=sunset]');
+  await page.check('[value=ice]');
+  await page.check('[value=tall]');
+  const title = 'A </script> & "B"';
+  await page.fill('#title', title);
+  assert.match(await page.textContent('#command'), /draft:vertical/);
+  const [download] = await Promise.all([page.waitForEvent('download'), page.click('#download')]);
+  assert.equal(download.suggestedFilename(), 'court.html');
+  const input = path.join(dir, 'court.html');
+  await download.saveAs(input);
+  const notice = await readFile(path.join(root, 'LICENSE'), 'utf8');
+  assert.ok((await readFile(input, 'utf8')).includes(notice.trim()));
+  await page.click('#reset');
+  assert.equal(await page.inputValue('#title'), 'Bounce Back');
+  assert.ok(await page.isChecked('[value=square]'));
+  await page.goto(pathToFileURL(input).href);
+  assert.equal(await page.locator('script').count(), 1);
+  assert.equal(await page.getAttribute('canvas', 'width'), '720');
+  assert.equal(await page.getAttribute('canvas', 'height'), '1280');
+  assert.ok((await page.getAttribute('canvas', 'aria-label')).includes(title));
+  const job = timeline(await files({ input, duration: 3, fps: 15, size: 360, aspect: 'tall' }));
+  const sceneFromDownload = await scene(browser, job);
+  try {
+    assert.notDeepEqual(await sceneFromDownload.grab(0), await sceneFromDownload.grab(7));
+  } finally {
+    await sceneFromDownload.close();
   }
 });

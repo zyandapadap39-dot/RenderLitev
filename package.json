@@ -17,6 +17,7 @@
     "render": "node src/cli.js render",
     "project": "node src/cli.js project",
     "demo:timeline": "node scripts/timeline-demo.js",
+    "demo:court": "node src/cli.js project examples/court/draft.json",
     "batch": "node src/cli.js batch",
     "demo": "node scripts/demo.js",
     "test": "node --test tests/core.test.js tests/skill.test.js tests/timeline.test.js",

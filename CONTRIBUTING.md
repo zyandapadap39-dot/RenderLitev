@@ -12,6 +12,13 @@ A reproducible example is the most useful place to start. Use the issue template
 6. For skill changes, edit `skills/renderlite/`. Test both installation targets in a clean checkout. If you change the file set, update the installer manifest and tests. Try a prompt from [the guide](docs/AI-SKILL.md).
 7. Run `npm audit --audit-level=high` and `npm run demo:gears`. Review the MP4 as well as its verification output. Move the previous output before rerunning.
 
+## Contribute a scene
+
+1. Start in `work/` with [an editable starter](docs/AI-SKILL.md#4-try-the-same-workflow-by-hand) and test a short draft. Keep your private files there.
+2. Copy only the finished source files and redistributable assets into a new `examples/your-scene/` folder. Include an `index.html`, the recommended aspect and duration, and one reproducible command. Use relative paths and document any asset credits.
+3. Check the first frame, a point in the middle and the last frame. Run [the MP4 verifier](docs/CLI.md) with your expected dimensions, frame rate and frame count.
+4. Link a preview in your pull request. Keep rendered videos and personal audio out of Git. If you only want to share the finished animation, use the [showcase form](https://github.com/zyandapadap39-dot/RenderLitev/issues/new?template=showcase.yml).
+
 ## Code map
 
 | Area | Files |

@@ -1,5 +1,11 @@
 # Change log
 
+## Unreleased
+
+- Added Midnight Court to Studio, a three-second low-memory draft command and an offline browser editor. Customized scenes download as a single HTML file compatible with the existing renderer.
+- Added a linked scene gallery, a Filipino tutorial, a basketball remix prompt and a community showcase form.
+- Added tests for sample discovery, Studio selection, the frame clock and downloaded scenes. The rendering engine and runtime dependencies are unchanged.
+
 ## 0.3.0 — Timelines and narration · 2026-12-29
 
 - Added a Studio timeline to arrange, duplicate, replace and time up to 100 local scenes. The new `project` command renders a single JSON project to one MP4.

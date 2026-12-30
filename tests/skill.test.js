@@ -149,3 +149,16 @@ test('asset resolver rejects links to hidden local directories', async (t) => {
     /outside/
   );
 });
+
+test('the documented Studio samples resolve to local HTML and the public court shortcut exists', async () => {
+  const html = await readFile(path.join(root, 'studio/index.html'), 'utf8');
+  const list = html.match(/<select id="examples"[\s\S]+?<\/select>/)?.[0];
+  assert.ok(list);
+  const samples = Array.from(list.matchAll(/<option value="([a-z-]+)"/g), (match) => match[1]);
+  assert.ok(samples.includes('court'));
+  for (const name of samples) {
+    assert.ok((await stat(path.join(root, 'examples', name, 'index.html'))).isFile());
+  }
+  const pkg = JSON.parse(await readFile(path.join(root, 'package.json'), 'utf8'));
+  assert.equal(pkg.scripts['demo:court'], 'node src/cli.js project examples/court/draft.json');
+});

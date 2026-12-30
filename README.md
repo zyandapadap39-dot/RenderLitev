@@ -5,9 +5,9 @@
 [![Node.js 22 or 24](docs/badges/node.svg)](#quick-start)
 [![MIT license](docs/badges/license.svg)](LICENSE)
 
-**Turn HTML, CSS, Canvas and Three.js animations into MP4 videos.** RenderLite captures each frame locally, so you can export a video without recording your screen. Add narration, timed captions, music and sound effects in the same project.
+**Turn web animations into MP4 videos on your computer.** Start with HTML, CSS, Canvas or Three.js. Add voice, captions and sound effects in Studio, or render the same project from the command line.
 
-**[Download ZIP](https://github.com/zyandapadap39-dot/RenderLitev/releases/download/v0.3.0/RenderLite-v0.3.0.zip)** · **[Quick start](#quick-start)** · [Official website](https://zyandapadap39-dot.github.io/RenderLitev/) · [AI Skill](#renderlite-ai-skill) · [Examples](#examples)
+**[Try the live editor](https://zyandapadap39-dot.github.io/RenderLitev/play/)** · **[Download v0.3.0](https://github.com/zyandapadap39-dot/RenderLitev/releases/download/v0.3.0/RenderLite-v0.3.0.zip)** · [Quick start](#quick-start) · [AI Skill](#renderlite-ai-skill) · [Examples](#examples) · [Gabay sa Filipino](docs/WINDOWS.md#midnight-court)
 
 <p align="center">
   <a href="https://zyandapadap39-dot.github.io/RenderLitev/#showcase">
@@ -20,9 +20,22 @@
 
 <p align="center">
   <a href="https://zyandapadap39-dot.github.io/RenderLitev/media/showreel.mp4"><strong>Watch the 10-second demo with sound</strong></a> ·
-  <a href="examples/timeline.json">Open the timeline</a> ·
-  <a href="examples/turbine/banner.html">View the banner source</a>
+  <a href="https://zyandapadap39-dot.github.io/RenderLitev/">Official website</a> ·
+  <a href="examples/timeline.json">Timeline</a> ·
+  <a href="examples/turbine/banner.html">Banner source</a>
 </p>
+
+## Try the basketball tutorial
+
+[![The same basketball mid-bounce on a sunset court and under a starry sky. Open the editor to change the scene.](docs/media/court.jpg)](https://zyandapadap39-dot.github.io/RenderLitev/play/)
+
+1. **[Open Midnight Court](https://zyandapadap39-dot.github.io/RenderLitev/play/)** in your browser. Switch between sunset and night, choose a ball color and add your own title. No account or setup needed.
+2. Pick **9:16** for Shorts, **1:1** for a square post or **16:9** for landscape. Choose **Download HTML** to save your editable scene.
+3. On a computer with [RenderLite installed](#quick-start), choose **Open HTML** in Studio. Select the downloaded file, match the aspect ratio, set **3 seconds**, then choose **Quick draft** and **Export MP4**.
+
+The browser saves a single HTML file. Studio or the CLI makes the video. The download works with v0.3.0. The built-in **Midnight Court** sample and `npm run demo:court` are available in the [latest source ZIP](https://github.com/zyandapadap39-dot/RenderLitev/archive/refs/heads/main.zip).
+
+[Follow the tutorial in Filipino](docs/WINDOWS.md#midnight-court) · [Copy an AI prompt](docs/AI-SKILL.md#remix-the-basketball-court) · [Open the example files](examples/court/)
 
 ## Choose how to render
 
@@ -38,7 +51,7 @@ Studio, the CLI and the AI Skill use the same renderer. You can start a scene wi
 
 ## Quick start
 
-Start with the [release ZIP](https://github.com/zyandapadap39-dot/RenderLitev/releases/download/v0.3.0/RenderLite-v0.3.0.zip) or a local checkout. Use Node.js 22 or 24 with npm, a recent FFmpeg build with ffprobe, libx264 and AAC (6 or newer recommended), and a compatible Chromium browser. The first setup needs internet access. Rendering is local and requires no API key.
+Start with the [release ZIP](https://github.com/zyandapadap39-dot/RenderLitev/releases/download/v0.3.0/RenderLite-v0.3.0.zip) or a [checkout of main](https://github.com/zyandapadap39-dot/RenderLitev/archive/refs/heads/main.zip) for the newest examples. Use Node.js 22 or 24 with npm, a recent FFmpeg build with ffprobe, libx264 and AAC (6 or newer recommended), and a compatible Chromium browser. The first setup needs internet access. Rendering is local and requires no API key.
 
 **Windows** — Extract the project first. Run `Setup-Windows.cmd` to check for Node and FFmpeg. It offers to install missing tools through WinGet. Then open `Start-RenderLite.cmd`. Studio can use an installed Microsoft Edge or Chrome. See the [Windows instructions](docs/WINDOWS.md) for manual setup.
 
@@ -161,9 +174,9 @@ npm run render -- examples/rebound/index.html --aspect square --size 720 --fps 3
 
 ## Examples
 
-![Saturn and its rings in the built-in Orbit animation](docs/orbit.jpg)
+[![Six RenderLite scenes showing Saturn, kinetic type, an exploded turbine, gears, a helix and a moonlit basketball court](docs/media/scenes.jpg)](https://zyandapadap39-dot.github.io/RenderLitev/#showcase)
 
-*The Orbit example uses a procedural Canvas scene. Run `npm run demo` to render the eight-second animation with its original synthesized score.*
+Choose a scene to see its code or play the result. Run `npm run demo` to render [Orbit](docs/orbit.jpg) with its original synthesized score.
 
 | Scene source | What to explore | Preview |
 | --- | --- | --- |
@@ -172,6 +185,7 @@ npm run render -- examples/rebound/index.html --aspect square --size 720 --fps 3
 | [Turbine](examples/turbine/fan.js) | Twisted blades, an exploded assembly and camera keyframes | [Play 4s](https://zyandapadap39-dot.github.io/RenderLitev/media/turbine.mp4) |
 | [Helix](examples/helix/index.html) | WebGL 2 using the local Three.js module | [Play 6s](https://zyandapadap39-dot.github.io/RenderLitev/media/helix.mp4) |
 | [Bounce Back](examples/rebound/index.html) | A three-second square basketball animation created through the skill workflow | [Play 3s](https://zyandapadap39-dot.github.io/RenderLitev/media/rebound.mp4) |
+| [Midnight Court](examples/court/) | Day and night lighting, custom titles and three aspect ratios | [Edit live](https://zyandapadap39-dot.github.io/RenderLitev/play/) |
 | [Gear Lab](examples/gears/gears.js) | A 36-tooth gear turns a 12-tooth gear. The [timed labels](examples/gears/labels.srt) follow the demonstration. | [Play 3s](https://zyandapadap39-dot.github.io/RenderLitev/media/gears.mp4) |
 
 Studio opens the visual portion of each example. Use the demo commands for the generated music, or choose your own files in Studio.
@@ -224,6 +238,8 @@ The [scene guide](docs/SCENES.md) covers loading assets and controlling time.
 - The queue lives in memory. Keep source files in place until export finishes. Save repeatable jobs as [JSON](examples/jobs.json).
 
 ## Feedback and contributions
+
+Made a scene with RenderLite? [Share your animation](https://github.com/zyandapadap39-dot/RenderLitev/issues/new?template=showcase.yml) with a preview and one technique others can try. To contribute a reusable example, see [how to submit a scene](CONTRIBUTING.md#contribute-a-scene).
 
 If RenderLite helped you make a video, **star the repository** to find it again.
 

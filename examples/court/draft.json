@@ -1,0 +1,10 @@
+{
+  "input": "index.html",
+  "out": "../../renders/court.mp4",
+  "aspect": "square",
+  "size": 360,
+  "fps": 15,
+  "duration": 3,
+  "preset": "draft",
+  "eco": true
+}

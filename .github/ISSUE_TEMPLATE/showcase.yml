@@ -1,0 +1,39 @@
+name: Share a render
+description: Show an animation made with RenderLite and explain how you made it
+title: "[Showcase] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Share only work you have permission to publish. Remove private paths, credentials and personal media. For a bug or feature request, use the matching template instead.
+  - type: textarea
+    id: preview
+    attributes:
+      label: Show us your animation
+      description: Attach a still or short preview, or link to a public video.
+    validations:
+      required: true
+  - type: dropdown
+    id: workflow
+    attributes:
+      label: How did you make it?
+      multiple: true
+      options:
+        - Studio
+        - CLI
+        - AI Skill
+        - Browser playground
+    validations:
+      required: true
+  - type: textarea
+    id: technique
+    attributes:
+      label: What could another creator try?
+      description: Describe a useful technique or include a small snippet and the render settings.
+    validations:
+      required: true
+  - type: input
+    id: source
+    attributes:
+      label: Public source link (optional)
+      description: Link to your own example with its license if others can remix it.

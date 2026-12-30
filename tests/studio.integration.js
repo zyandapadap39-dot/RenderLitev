@@ -74,3 +74,21 @@ test('Studio stops queued work without leaving temporary files', async (t) => {
     false
   );
 });
+
+test('Midnight Court is available for both replacement and insertion in Studio', async (t) => {
+  const { dir } = await tempScene(t);
+  await studio({
+    headless: true,
+    outputDir: dir,
+    onReady: async (page) => {
+      await page.selectOption('#examples', 'court');
+      await page.locator('#preview').waitFor();
+      assert.equal(await page.textContent('#sourceName'), 'court / index.html');
+      await page.click('#addClip');
+      await page.selectOption('#clipSource', 'court');
+      await page.click('#insertClip');
+      assert.equal(await page.textContent('#cutCount'), '2 scenes');
+      await page.locator('#preview').waitFor();
+    },
+  });
+});

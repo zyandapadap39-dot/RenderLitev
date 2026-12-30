@@ -15,6 +15,7 @@ Run commands from the project directory. Arguments after `npm run render --` are
 
 | Additional command | Action |
 | --- | --- |
+| `npm run demo:court` | Render the [Midnight Court draft](../examples/court/draft.json) from `main` to `renders/court.mp4` at 360×360 and 15 fps |
 | `npm run demo:gears` | Generate the Gear Lab soundtrack, export a captioned portrait clip and verify it |
 | `npm run skill:install -- both --check` | Check both project copies. See the [installer](AI-SKILL.md) for targets and modes. |
 | `npm run scene -- canvas sunrise` | Create a fresh `work/sunrise/index.html` from a `css`, `canvas` or `three` starter |

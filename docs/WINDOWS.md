@@ -1,5 +1,7 @@
 # RenderLite sa Windows
 
+Galing ka ba sa basketball tutorial ni Zyan? [Subukan ang Midnight Court](#midnight-court) kahit wala ka pang naka-install. Para sa MP4, gawin ang setup sa PC.
+
 ## Unang setup
 
 1. I-extract ang ZIP sa folder na puwede mong sulatan, gaya ng Documents. Buksan ang folder na may `package.json`.
@@ -15,6 +17,25 @@ npm run doctor
 ```
 
 Kapag lumabas ang **Ready to render**, buksan ulit ang **Start-RenderLite.cmd**.
+
+## Midnight Court
+
+1. Buksan ang [live editor](https://zyandapadap39-dot.github.io/RenderLitev/play/). Pindutin ang **Sunset** at **Night** para makita ang pagbabago sa court. Pumili ng kulay ng bola at palitan ang **Court title**. Puwede mo ring burahin ang title.
+2. Piliin ang **9:16** para sa Reels, Shorts o TikTok, **1:1** para sa square, o **16:9** para sa landscape. Gamitin ang pause at slider para tingnan ang bawat bahagi ng talbog.
+3. Pindutin ang **Download HTML**. Kapag sa tablet ka nag-edit, ilipat ang na-download na `court.html` sa PC. Nakasama na sa file ang animation at mga pinili mo. I-download ulit kung may binago ka pagkatapos.
+4. Pagkatapos ng [unang setup](#unang-setup), buksan ang Studio at piliin ang **Open HTML**. Buksan ang na-download mong file. Itakda ang parehong aspect ratio at **3** sa **Duration**.
+5. Pindutin ang **Quick draft**, pagkatapos ang **Export MP4**. Kapag **Done** na ang nasa Queue, piliin ang **Open renders**. Ang unang vertical draft ay 360 × 640, 15 fps at 45 frames. Tahimik ang eksena. Puwede kang magdagdag ng sariling audio bago mag-export.
+
+**Gamit ang terminal sa v0.3.0 o mas bago** — Sa loob ng RenderLite, gumawa ng folder na `work` kung wala pa. Sa loob nito, gumawa ng folder na `court` at doon ilagay ang `court.html`. Para sa 9:16 na bersiyon, patakbuhin ito mula sa folder ng `package.json`.
+
+```bat
+npm run draft:vertical -- work/court/court.html --duration 3 --eco --out renders/my-court.mp4
+npm run verify -- renders/my-court.mp4 --size 360x640 --fps 15 --frames 45
+```
+
+Kapag may `my-court.mp4` na, gumamit ng bagong pangalan sa parehong command. Sa [pinakabagong source code](https://github.com/zyandapadap39-dot/RenderLitev/archive/refs/heads/main.zip), puwede ring piliin ang **Examples → Midnight Court** o gamitin ang `npm run demo:court` para sa square draft. Wala pa ang dalawang shortcut na ito sa v0.3.0 ZIP.
+
+Para baguhin ang original na example gamit ang AI, tingnan ang [prompt para sa basketball court](AI-SKILL.md#remix-the-basketball-court).
 
 ## Unang video
 

@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#0b0c10" />
+    <meta name="description" content="Remix a basketball animation in your browser. Change the sky, title and colors, then download a self-contained HTML scene for RenderLite Studio." />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; object-src 'none'; connect-src 'none'; base-uri 'none'; form-action 'none'" />
+    <title>Midnight Court · RenderLite Playground</title>
+    <link rel="stylesheet" href="playground.css" />
+    <script defer src="court.js"></script>
+    <script defer src="playground.js"></script>
+  </head>
+  <body>
+    <header>
+      <div class="wrap bar">
+        <a class="brand" href="https://zyandapadap39-dot.github.io/RenderLitev/">
+          <svg width="32" height="32" viewBox="0 0 40 40" aria-hidden="true">
+            <path fill="#ff633f" d="M4 4h18a12 12 0 0 1 5 23l10 10H24L14 26v11H4z" />
+            <path fill="#0b0c10" d="m14 10 11 6.5L14 23z" />
+          </svg>RenderLite
+        </a>
+        <nav aria-label="Resources">
+          <a lang="fil" href="https://github.com/zyandapadap39-dot/RenderLitev/blob/main/docs/WINDOWS.md#midnight-court">Gabay sa Filipino</a>
+          <a href="https://github.com/zyandapadap39-dot/RenderLitev/tree/main/examples/court">Source ↗</a>
+        </nav>
+      </div>
+    </header>
+    <main class="wrap">
+      <noscript>Enable JavaScript to edit and download the scene.</noscript>
+      <div class="heading">
+        <div><span class="kicker">Scene playground</span><h1>Midnight Court</h1></div>
+        <p>Remix a three-second loop. Download the scene and turn it into an MP4 in RenderLite Studio.</p>
+      </div>
+      <div class="workbench">
+        <section class="player" aria-label="Preview">
+          <div class="stage">
+            <canvas id="preview" width="720" height="720" aria-label="Basketball animation"></canvas>
+          </div>
+          <div class="controls">
+            <button type="button" id="play" aria-label="Play" title="Play">
+              <svg width="20" height="20" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                <path d="M5 2.5v15L18 10Z" />
+                <path d="M4 3h4v14H4zM12 3h4v14h-4z" />
+              </svg>
+            </button>
+            <input type="range" aria-label="Preview position" id="seek" min="0" max="2999" value="1380" />
+            <span class="time"><span id="clock">1.38</span> / 3.00s</span>
+          </div>
+        </section>
+        <section class="panel" aria-label="Scene settings">
+          <div class="panel-head">
+            <h2>Scene settings</h2>
+            <button id="reset" type="button">↺&nbsp; Reset</button>
+          </div>
+          <fieldset>
+            <legend>Lighting</legend>
+            <div class="options">
+              <label><input type="radio" name="sky" value="sunset" /><span>
+                <svg viewBox="0 0 24 24"><path d="M5 16a7 7 0 0 1 14 0M3 16h18M6 20h12M12 3v2M3 7l2 2m16-2-2 2"/></svg>Sunset</span></label>
+              <label><input type="radio" name="sky" value="night" checked /><span>
+                <svg viewBox="0 0 24 24"><path d="M21 14a9 9 0 0 1-11-11A9 9 0 1 0 21 14ZM17 3v6m-3-3h6"/></svg>Night</span></label>
+            </div>
+          </fieldset>
+          <fieldset>
+            <legend>Ball color</legend>
+            <div class="paint">
+              <label><input type="radio" name="ball" aria-label="Orange" value="orange" checked /><span title="Orange"></span></label>
+              <label><input type="radio" name="ball" aria-label="Mint" value="mint" /><span title="Mint"></span></label>
+              <label><input type="radio" name="ball" aria-label="Violet" value="violet" /><span title="Violet"></span></label>
+              <label><input type="radio" name="ball" aria-label="Ice blue" value="ice" /><span title="Ice blue"></span></label>
+            </div>
+          </fieldset>
+          <label class="type" for="title">Court title
+            <input type="text" maxlength="22" autocomplete="off" id="title" value="Bounce Back" placeholder="Leave blank to hide" />
+          </label>
+          <fieldset>
+            <legend>Aspect ratio</legend>
+            <div class="options">
+              <label><input type="radio" name="aspect" value="square" checked /><span>
+                <svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2"/></svg>1:1</span></label>
+              <label><input type="radio" name="aspect" value="tall" /><span>
+                <svg viewBox="0 0 24 24"><rect x="6" y="2" width="12" height="20" rx="2"/></svg>9:16</span></label>
+              <label><input type="radio" name="aspect" value="wide" /><span>
+                <svg viewBox="0 0 24 24"><rect x="2" y="6" width="20" height="12" rx="2"/></svg>16:9</span></label>
+            </div>
+          </fieldset>
+          <button type="button" id="download">
+            <svg viewBox="0 0 24 24"><path d="M12 2v13m-5-5 5 5 5-5M4 15v4q0 2 2 2h12q2 0 2-2v-4"/></svg>
+            Download HTML
+          </button>
+          <p id="status" role="status">One editable file. Your changes stay on this device.</p>
+        </section>
+      </div>
+      <section class="export" aria-label="Export options">
+        <h2>Make your MP4</h2>
+        <p>In <a href="https://github.com/zyandapadap39-dot/RenderLitev#quick-start">RenderLite Studio</a>, choose <b>Open HTML</b> and select your download. Set <b id="ratio">1:1</b> and <b>3 seconds</b>, then choose <b>Quick draft</b> and <b>Export MP4</b>.</p>
+        <details>
+          <summary>Use the command line</summary>
+          <p>Save the download as <code>court.html</code> inside a new <code>work/court</code> folder in RenderLite. Run this command from the folder containing <code>package.json</code>. Choose a fresh output name for each render.</p>
+          <div class="snippet"><code id="command"></code><button id="copy" type="button">Copy</button></div>
+        </details>
+      </section>
+    </main>
+  </body>
+</html>

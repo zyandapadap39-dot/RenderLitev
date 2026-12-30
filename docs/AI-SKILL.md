@@ -56,6 +56,16 @@ Start a new session at the project root. Trust only code you have reviewed. In C
 
 The last prompt assumes those files exist. Use your own licensed files. Omit any absent input. RenderLite accepts a voice track, a looping music bed, up to 16 sound effects and UTF-8 SRT or TXT captions. It does not synthesize speech or transcribe audio.
 
+### Remix the basketball court
+
+The [original sunset example](../examples/rebound/index.html) ships with v0.3.0. Try this prompt after installing the skill in the RenderLite folder. For Claude Code, change the first word to `/renderlite`.
+
+```text
+$renderlite Kopyahin ang examples/rebound/index.html sa bagong folder sa work. Panatilihin ang tatlong talbog ng bola. Gawing gabi ang court, maglagay ng buwan at kumikislap na bituin, at panatilihing malinaw ang title. I-export ang 3 segundong square draft sa 360×360 at 15 fps. I-verify ang 45 frames at ibigay ang HTML at MP4.
+```
+
+For a manual comparison, open the [interactive court](https://zyandapadap39-dot.github.io/RenderLitev/play/) and switch between **Sunset** and **Night**. This editor draws a local Canvas scene with preset controls. The agent can make further changes to a saved HTML file. Review the generated code before running it.
+
 ## 4. Try the same workflow by hand
 
 No agent account or external media is needed for this check. Pick an unused project name.
