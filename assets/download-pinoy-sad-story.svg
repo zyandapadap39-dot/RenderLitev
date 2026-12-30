@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="324" height="60" viewBox="0 0 324 60" role="img" aria-labelledby="title">
+  <title id="title">Download original Pinoy Sad Story Shorts skill (ZIP)</title>
+  <defs>
+    <linearGradient id="coral" x1="0" y1="0" x2="1" y2=".45">
+      <stop stop-color="#ffaf64"/>
+      <stop offset=".58" stop-color="#ff8050"/>
+      <stop offset="1" stop-color="#ff633f"/>
+    </linearGradient>
+    <linearGradient id="rim" x1="0" y1="0" x2="0" y2="1">
+      <stop stop-color="#fff4d5" stop-opacity=".74"/>
+      <stop offset="1" stop-color="#ffaf80" stop-opacity=".3"/>
+    </linearGradient>
+  </defs>
+  <rect y="2" width="324" height="58" rx="14" fill="#ae381e"/>
+  <rect x=".75" y=".75" width="322.5" height="55.5" rx="13.25" fill="url(#coral)" stroke="url(#rim)" stroke-width="1.5"/>
+  <g fill="#171417" font-family="Arial,Helvetica,DejaVu Sans,sans-serif" font-weight="bold" text-anchor="middle">
+    <path d="M32 17v15m-6-6 6 6 6-6M21 32v4a3 3 0 0 0 3 3h16a3 3 0 0 0 3-3v-4"
+          fill="none" stroke="#171417" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="149" y="34.5" font-size="17" letter-spacing="-.35">Download original skill</text>
+    <rect x="258" y="15" width="49" height="27" rx="7"/>
+    <text x="283" y="33" font-size="13" letter-spacing="1.1" fill="#ffab80">ZIP</text>
+  </g>
+</svg>
