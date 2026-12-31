@@ -23,11 +23,25 @@
 
 **RenderLite turns web animations into MP4 videos on your computer.** Write a scene in HTML, CSS, Canvas or Three.js, or ask a coding agent to create one with the AI Skill. Add narration, captions and sound effects in Studio, or render a batch from the command line.
 
-**[Download v0.3.0](https://github.com/zyandapadap39-dot/RenderLitev/releases/download/v0.3.0/RenderLite-v0.3.0.zip)** · [Quick start](#quick-start) · [Pinoy Sad Story Shorts](#pinoy-sad-story-shorts) · [AI Skill](#renderlite-ai-skill) · [Examples](#examples) · [Gabay sa Filipino](docs/WINDOWS.md#midnight-court)
+**[Download v0.3.0](https://github.com/zyandapadap39-dot/RenderLitev/releases/download/v0.3.0/RenderLite-v0.3.0.zip)** · [Quick start](#quick-start) · [3D Stickman](#3d-stickman) · [Pinoy Sad Story Shorts](#pinoy-sad-story-shorts) · [AI Skill](#renderlite-ai-skill) · [Examples](#examples) · [Gabay sa Filipino](docs/WINDOWS.md#midnight-court)
 
 [Watch the 10-second demo with sound](https://zyandapadap39-dot.github.io/RenderLitev/media/showreel.mp4) · [Official website](https://zyandapadap39-dot.github.io/RenderLitev/) · [3D animations](https://zyandapadap39-dot.github.io/RenderLitev/#3d-animations) · [Timeline project](examples/timeline.json)
 
 ## 3D Stickman
+
+<p align="center">
+  <a href="https://raw.githubusercontent.com/zyandapadap39-dot/RenderLitev/refs/heads/main/skills/toon-canyon-shorts.skill">
+    <picture>
+      <source media="(prefers-reduced-motion: reduce)" srcset="docs/badges/download-toon-canyon.svg#still">
+      <img src="docs/badges/download-toon-canyon.svg" width="364" alt="Download Toon Canyon Shorts skill">
+    </picture>
+  </a>
+</p>
+
+<p align="center">
+  <a href="skills/toon-canyon-shorts.skill">toon-canyon-shorts.skill</a> · 64 KiB<br>
+  Create vertical cartoon shorts with a moving 3D camera and captions timed to your voice-over.
+</p>
 
 <p align="center">
   <a href="https://zyandapadap39-dot.github.io/RenderLitev/media/palaisdaan.mp4">
