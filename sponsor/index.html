@@ -6,12 +6,12 @@
     <meta name="theme-color" content="#090a0c" />
     <meta
       name="description"
-      content="Sponsor RenderLite with GCash. One-time and monthly amounts. The toolkit stays free."
+      content="Sponsor RenderLite with GCash. Send to 0935 028 4504 or scan the QR. One-time and monthly."
     />
     <meta property="og:title" content="Sponsor RenderLite" />
     <meta
       property="og:description"
-      content="One-time or monthly support via GCash. RenderLite stays free and MIT-licensed."
+      content="Send to GCash 0935 028 4504, or scan the QR. One-time and monthly support."
     />
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://zyandapadap39-dot.github.io/RenderLitev/sponsor/" />
@@ -56,50 +56,83 @@
     <main id="content">
       <section class="wrap sponsor">
         <p class="kicker">Sponsor this project</p>
-        <h1>Support via <span>GCash.</span></h1>
+        <h1>Pay with <span>GCash.</span></h1>
         <p class="lead">
-          RenderLite stays free under the MIT license. Pick a one-time amount or a monthly amount,
-          then send it to the GCash number below. Put the tier name in the message.
+          RenderLite stays free. Use the number first, or scan the QR. Tap Buy to lock a price into
+          the code.
         </p>
 
-        <div class="gcash">
-          <p>GCash</p>
-          <a href="tel:+639350284504">0935 028 4504</a>
-          <span>Send the exact amount. Monthly means the same amount each month.</span>
+        <div class="pay" id="pay">
+          <div class="number-card">
+            <p>1 · Number</p>
+            <strong>Send here</strong>
+            <a href="tel:+639350284504">0935 028 4504</a>
+            <button class="btn secondary" id="copy" type="button">Copy number</button>
+            <p class="picked" id="picked" hidden>
+              <b></b>
+              <span></span>
+            </p>
+          </div>
+          <div class="qr-card">
+            <p>2 · Scan</p>
+            <img
+              id="qr"
+              src="qr-open.png"
+              width="280"
+              height="280"
+              alt="GCash QR for 0935 028 4504. Amount is entered in the app."
+            />
+            <span>Open GCash, tap QR, then scan. If it does not open, send to the number.</span>
+          </div>
         </div>
 
         <h2>One-time</h2>
-        <p class="hint">Bayad nang isang beses lang.</p>
+        <p class="hint">Isang padala lang.</p>
         <ul class="prices">
           <li>
             <strong>Kape</strong>
             <b>₱50</b>
             <span>One-time</span>
+            <button class="btn primary buy" type="button" data-amount="50" data-tier="Kape" data-plan="One-time" data-qr="qr-50.png">
+              Buy
+            </button>
           </li>
           <li>
             <strong>Suporta</strong>
             <b>₱150</b>
             <span>One-time</span>
+            <button class="btn primary buy" type="button" data-amount="150" data-tier="Suporta" data-plan="One-time" data-qr="qr-150.png">
+              Buy
+            </button>
           </li>
           <li>
             <strong>Producer</strong>
             <b>₱500</b>
             <span>One-time</span>
+            <button class="btn primary buy" type="button" data-amount="500" data-tier="Producer" data-plan="One-time" data-qr="qr-500.png">
+              Buy
+            </button>
           </li>
         </ul>
 
         <h2>Monthly</h2>
-        <p class="hint">Ulitin ang padala kada buwan. Walang auto-charge.</p>
+        <p class="hint">Parehong halaga kada buwan. Walang auto-charge.</p>
         <ul class="prices">
           <li>
             <strong>Buwanan</strong>
             <b>₱100</b>
             <span>Monthly</span>
+            <button class="btn primary buy" type="button" data-amount="100" data-tier="Buwanan" data-plan="Monthly" data-qr="qr-100.png">
+              Buy
+            </button>
           </li>
-          <li class="featured">
+          <li>
             <strong>Patron</strong>
             <b>₱250</b>
             <span>Monthly</span>
+            <button class="btn primary buy" type="button" data-amount="250" data-tier="Patron" data-plan="Monthly" data-qr="qr-250.png">
+              Buy
+            </button>
           </li>
         </ul>
       </section>
@@ -116,5 +149,6 @@
         </div>
       </div>
     </footer>
+    <script src="sponsor.js" defer></script>
   </body>
 </html>
