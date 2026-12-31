@@ -13,22 +13,20 @@ function openCart(button) {
   const plan = button.dataset.plan;
   const monthly = plan === "Monthly";
   const price = pesos(amount);
-  document.querySelector("#drawer-kicker").textContent = monthly ? "Monthly" : "Confirmation";
+  document.querySelector("#drawer-kicker").textContent = monthly ? "Monthly card" : "Confirmation";
   document.querySelector("#line-name").textContent = tier;
-  document.querySelector("#line-plan").textContent = monthly ? "Billed every month" : "One-time";
+  document.querySelector("#line-plan").textContent = monthly ? "Monthly payment" : "One-time";
   document.querySelector("#line-price").textContent = monthly ? `${price}/mo` : price;
-  document.querySelector("#sub-label").textContent = monthly ? "Every month" : "Subtotal";
-  document.querySelector("#total-label").textContent = monthly ? "Due today" : "Total";
+  document.querySelector("#sub-label").textContent = monthly ? "Monthly card" : "Subtotal";
+  document.querySelector("#total-label").textContent = monthly ? "You pay" : "Total";
   document.querySelector("#subtotal").textContent = monthly ? `${price}/mo` : price;
-  document.querySelector("#total").textContent = price;
-  document.querySelector("#today").textContent = price;
-  document.querySelector("#after").textContent = price;
-  document.querySelector("#cycle").hidden = !monthly;
+  document.querySelector("#total").textContent = monthly ? `${price}/mo` : price;
+  document.querySelector("#cycle").hidden = true;
   document.querySelector("#thanks-note").textContent = monthly
-    ? `Thank you. ${tier} is ${price} a month. No auto-charge, so send ${price} today, then the same amount every month.`
+    ? `Thank you. You pay the ${tier} card: ${price} every month.`
     : `${tier} is ${price}, one time. Send it on GCash to finish.`;
   document.querySelector("#settle-note").textContent = monthly
-    ? "Scan and send today's amount. Send the same amount again each month."
+    ? `Send ${price} now. That same monthly card is the payment each month. No auto-charge.`
     : "Scan this, or send the total to the number.";
   const qr = document.querySelector("#drawer-qr");
   qr.src = button.dataset.qr;
