@@ -4,14 +4,16 @@
 > **[Try the live editor](https://zyandapadap39-dot.github.io/RenderLitev/play/)** to remix a basketball scene in your browser. Save the HTML, then [export an MP4 in Studio](#your-first-studio-export).
 
 <p align="center">
-  <a href="https://zyandapadap39-dot.github.io/RenderLitev/#3d-animations">
+  <a href="https://zyandapadap39-dot.github.io/RenderLitev/media/saturn.mp4">
     <picture>
       <source media="(max-width: 540px) and (prefers-reduced-motion: reduce)" srcset="docs/media/renderlite-cover-mobile.webp">
       <source media="(prefers-reduced-motion: reduce)" srcset="docs/media/renderlite-cover.webp">
-      <source media="(max-width: 540px)" srcset="docs/media/renderlite-3d-mobile.webp">
-      <img src="docs/media/renderlite-3d.webp" width="100%" alt="RenderLite Studio previews Saturn and Isang Butil, a 3D stickman short. Turn web animations into MP4 videos with Studio, the CLI or the AI Skill.">
+      <source media="(max-width: 540px)" srcset="docs/media/renderlite-saturn-mobile.webp">
+      <img src="docs/media/renderlite-saturn.webp" width="100%" alt="Play Saturn 3D. RenderLite Studio previews Saturn and its rings above a three-scene timeline.">
     </picture>
   </a>
+  <br>
+  <strong><a href="https://zyandapadap39-dot.github.io/RenderLitev/media/saturn.mp4">▶ Watch Saturn 3D · 0:06</a></strong>
 </p>
 
 [![RenderLite checks on main](https://github.com/zyandapadap39-dot/RenderLitev/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/zyandapadap39-dot/RenderLitev/actions/workflows/ci.yml)
@@ -23,10 +25,26 @@
 
 **[Download v0.3.0](https://github.com/zyandapadap39-dot/RenderLitev/releases/download/v0.3.0/RenderLite-v0.3.0.zip)** · [Quick start](#quick-start) · [Pinoy Sad Story Shorts](#pinoy-sad-story-shorts) · [AI Skill](#renderlite-ai-skill) · [Examples](#examples) · [Gabay sa Filipino](docs/WINDOWS.md#midnight-court)
 
-[Watch the 10-second demo with sound](https://zyandapadap39-dot.github.io/RenderLitev/media/showreel.mp4) · [Official website](https://zyandapadap39-dot.github.io/RenderLitev/) · [Timeline project](examples/timeline.json)
+[Watch the 10-second demo with sound](https://zyandapadap39-dot.github.io/RenderLitev/media/showreel.mp4) · [Official website](https://zyandapadap39-dot.github.io/RenderLitev/) · [3D animations](https://zyandapadap39-dot.github.io/RenderLitev/#3d-animations) · [Timeline project](examples/timeline.json)
+
+## 3D Stickman
+
+<p align="center">
+  <a href="https://zyandapadap39-dot.github.io/RenderLitev/media/palaisdaan.mp4">
+    <picture>
+      <source media="(prefers-reduced-motion: reduce)" srcset="docs/media/palaisdaan-still.webp">
+      <img src="docs/media/palaisdaan.webp" width="270" alt="Watch Palaisdaan. A stickman digs a backyard pond and fills it with tilapia.">
+    </picture>
+  </a>
+</p>
+
+<p align="center">
+  <strong><a href="https://zyandapadap39-dot.github.io/RenderLitev/media/palaisdaan.mp4">▶ Watch Palaisdaan · 1:25</a></strong><br>
+  Reference video with Tagalog narration and captions
+</p>
 
 <details>
-<summary>Preview the 3D animations · Saturn, 3D Stickman and Turbine</summary>
+<summary>Explore the Saturn and Turbine examples</summary>
 
 **Saturn · Three.js**
 
@@ -44,14 +62,6 @@ After [setup](#quick-start) on the [latest main branch](https://github.com/zyand
 ```sh
 npm run render -- examples/saturn/index.html --size 360 --fps 20 --duration 6 --preset balanced --out renders/saturn-3d.mp4
 ```
-
-**Isang Butil · 3D Stickman**
-
-[![A farmer tosses a pellet into a pond. A fish jumps out and splashes him. Watch Isang Butil with sound.](docs/media/stickman.jpg)](https://zyandapadap39-dot.github.io/RenderLitev/media/stickman.mp4)
-
-[Watch the 8-second short with sound](https://zyandapadap39-dot.github.io/RenderLitev/media/stickman.mp4) · [Gabay sa Filipino](docs/STICKMAN.md#gabay-sa-filipino) · [Edit the scene](examples/stickman/)
-
-Choose **Examples → Isang Butil · 3D Stickman** in Studio, or run `npm run demo:stickman` from `main` to render the portrait version with music and sound effects.
 
 **Turbine · Three.js**
 
@@ -251,7 +261,7 @@ Choose a scene to see its code or play the result. Run `npm run demo` to render 
 | [Helix](examples/helix/index.html) | WebGL 2 using the local Three.js module | [Play 6s](https://zyandapadap39-dot.github.io/RenderLitev/media/helix.mp4) |
 | [Bounce Back](examples/rebound/index.html) | A three-second square basketball animation created through the skill workflow | [Play 3s](https://zyandapadap39-dot.github.io/RenderLitev/media/rebound.mp4) |
 | [Dalawang Tasa](examples/dalawang-tasa/) | Three camera shots, a recording script and timed Tagalog captions | [Follow the tutorial](docs/DALAWANG-TASA.md) |
-| [Isang Butil](examples/stickman/) | [Direct a 3D stickman short](docs/STICKMAN.md) with an underwater cutaway, reactions and word captions | [Play 8s](https://zyandapadap39-dot.github.io/RenderLitev/media/stickman.mp4) |
+| [Stickman starter scene](examples/stickman/) | Render a separate eight-second pond scene with `npm run demo:stickman` | [Scene guide](docs/STICKMAN.md) · [Filipino](docs/STICKMAN.md#gabay-sa-filipino) |
 | [Midnight Court](examples/court/) | Day and night lighting, custom titles and three aspect ratios | [Edit live](https://zyandapadap39-dot.github.io/RenderLitev/play/) |
 | [Gear Lab](examples/gears/gears.js) | A 36-tooth gear turns a 12-tooth gear. The [timed labels](examples/gears/labels.srt) follow the demonstration. | [Play 3s](https://zyandapadap39-dot.github.io/RenderLitev/media/gears.mp4) |
 
