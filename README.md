@@ -109,7 +109,10 @@ Studio, the CLI and the AI Skill use the same renderer. Start a scene with a cod
   <tr>
     <td width="50%" valign="top">
       <a href="https://zyandapadap39-dot.github.io/RenderLitev/media/palaisdaan.mp4">
-        <img src="docs/media/palaisdaan-still.webp" width="100%" alt="A stickman digs a backyard pond and fills it with tilapia.">
+        <picture>
+          <source media="(prefers-reduced-motion: reduce)" srcset="docs/media/palaisdaan-still.webp">
+          <img src="docs/media/palaisdaan.webp" width="270" alt="Watch Palaisdaan. A stickman digs a backyard pond and fills it with tilapia.">
+        </picture>
       </a>
       <br>
       <strong><a href="https://zyandapadap39-dot.github.io/RenderLitev/media/palaisdaan.mp4">Palaisdaan · 1:25</a></strong><br>
@@ -164,6 +167,20 @@ Studio, the CLI and the AI Skill use the same renderer. Start a scene with a cod
   Vertical cartoon shorts with a moving 3D camera and captions timed to your voice-over.<br>
   On a phone or tablet, open the ZIP in <strong>Files</strong> and tap <strong>Extract</strong>.<br>
   Keep the <code>toon-canyon-shorts</code> folder together so your agent can use <code>SKILL.md</code> and its scripts.
+</p>
+
+<p align="center">
+  <a href="https://zyandapadap39-dot.github.io/RenderLitev/media/palaisdaan.mp4">
+    <picture>
+      <source media="(prefers-reduced-motion: reduce)" srcset="docs/media/palaisdaan-still.webp">
+      <img src="docs/media/palaisdaan.webp" width="270" alt="Watch Palaisdaan. A stickman digs a backyard pond and fills it with tilapia.">
+    </picture>
+  </a>
+</p>
+
+<p align="center">
+  <strong><a href="https://zyandapadap39-dot.github.io/RenderLitev/media/palaisdaan.mp4">▶ Watch Palaisdaan · 1:25</a></strong><br>
+  Reference video with Tagalog narration and captions
 </p>
 
 <details>
