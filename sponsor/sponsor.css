@@ -1,3 +1,87 @@
+/* RenderLite's motion curves sit behind the page, clear of the payment controls. */
+body {
+  position: relative;
+  isolation: isolate;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background:
+    radial-gradient(ellipse 44% 44% at 90% 17%, #872d134f, transparent),
+    radial-gradient(ellipse 43% 45% at 0% 52%, #9d2e1140, transparent),
+    radial-gradient(#ffdec214 0.8px, transparent 1px) center top / 22px 22px,
+    #090a0d;
+}
+body::before,
+body::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  top: var(--offset);
+  z-index: -1;
+  width: min(45vw, 1160px);
+  aspect-ratio: 940 / 760;
+  background: url("motion.svg") center / contain no-repeat;
+  pointer-events: none;
+}
+body::before {
+  mask-image: linear-gradient(90deg, transparent 19%, #000 37%);
+}
+body::after {
+  inset: auto auto max(24%, 205px) 0;
+  transform: rotate(180deg);
+  mask-image: linear-gradient(transparent 0%, #000 18%);
+  opacity: 0.65;
+}
+footer {
+  margin-top: auto;
+  background: var(--bg);
+}
+@media (max-width: 1340px) {
+  body::before {
+    width: 43vw;
+    mask-image: linear-gradient(90deg, transparent 26%, black 60%);
+  }
+  body::after {
+    width: 56vw;
+  }
+}
+@media (max-width: 1100px) {
+  body::before {
+    width: 38vw;
+    mask-image: linear-gradient(90deg, transparent 31%, #000 72%);
+  }
+}
+@media (max-width: 800px) {
+  body::before {
+    width: 41vw;
+    mask-image: linear-gradient(90deg, transparent 32%, #000b 82%);
+  }
+  body::after {
+    width: 75vw;
+  }
+}
+@media (max-width: 600px) {
+  .sponsor h1 span {
+    display: block;
+    width: fit-content;
+  }
+  body::before {
+    width: min(69vw, 344px);
+    top: calc(var(--offset) + 6px);
+    mask-image: linear-gradient(90deg, transparent 32%, black 77%);
+  }
+  body::after {
+    width: min(85%, 340px);
+    bottom: 138px;
+    opacity: 0.43;
+  }
+}
+@media (max-width: 355px) {
+  body::before {
+    width: 56vw;
+  }
+}
+
 .sponsor {
   max-width: 944px;
   padding-block: clamp(28px, 4vw, 56px) 72px;
@@ -9,6 +93,7 @@
 }
 .support-intro {
   max-width: 62ch;
+  text-wrap: balance;
   font-size: clamp(16px, 2vw, 19px);
   color: #bdc0ca;
   letter-spacing: -0.02em;
@@ -17,10 +102,15 @@
   display: grid;
   grid-template-columns: 1.24fr 1fr;
   margin-top: 34px;
-  border: 1px solid #343437;
+  border: 1px solid transparent;
+  box-shadow:
+    0 28px 80px #0009,
+    0 5px 24px #0004;
   border-radius: 24px;
   overflow: hidden;
-  background: var(--surface);
+  background:
+    linear-gradient(130deg, #18181c, #101114 52%) padding-box,
+    linear-gradient(140deg, #51403a, #35353b 38%, #6e4435) border-box;
 }
 .plans,
 .scan {
@@ -194,7 +284,8 @@
   margin-top: 13px;
 }
 .scan {
-  background: linear-gradient(149deg, #201817, #121215 55%);
+  background:
+    radial-gradient(ellipse at 80% -15%, #602e1f65, transparent 68%), #141315;
   border-left: 1px solid #343437;
   display: flex;
   flex-direction: column;
