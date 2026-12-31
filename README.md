@@ -32,17 +32,19 @@
 ## Zy 3D Stickman Skill
 
 <p align="center">
-  <a href="https://raw.githubusercontent.com/zyandapadap39-dot/RenderLitev/refs/heads/main/skills/zy-3d-stickman.skill">
+  <a href="https://raw.githubusercontent.com/zyandapadap39-dot/RenderLitev/refs/heads/main/skills/zy-3d-stickman.zip">
     <picture>
       <source media="(prefers-reduced-motion: reduce)" srcset="docs/badges/download-zy-3d-stickman.svg#still">
-      <img src="docs/badges/download-zy-3d-stickman.svg" width="364" alt="Download Zy 3D Stickman Skill">
+      <img src="docs/badges/download-zy-3d-stickman.svg" width="364" alt="Download Zy 3D Stickman Skill (ZIP)">
     </picture>
   </a>
 </p>
 
 <p align="center">
-  <a href="skills/zy-3d-stickman.skill">zy-3d-stickman.skill</a> · 64 KiB<br>
-  Create vertical cartoon shorts with a moving 3D camera and captions timed to your voice-over.
+  <a href="https://raw.githubusercontent.com/zyandapadap39-dot/RenderLitev/refs/heads/main/skills/zy-3d-stickman.zip">zy-3d-stickman.zip</a> · 64 KiB<br>
+  Create vertical cartoon shorts with a moving 3D camera and captions timed to your voice-over.<br>
+  On a phone or tablet, open the ZIP in <strong>Files</strong> and tap <strong>Extract</strong>.<br>
+  Keep the <code>toon-canyon-shorts</code> folder together so your agent can use <code>SKILL.md</code> and its scripts.
 </p>
 
 <p align="center">

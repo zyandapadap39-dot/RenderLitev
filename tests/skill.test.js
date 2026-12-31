@@ -166,6 +166,16 @@ test('the documented Studio samples resolve to local HTML and the public court s
   assert.equal(pkg.scripts['demo:court'], 'node src/cli.js project examples/court/draft.json');
 });
 
+test('Zy 3D Stickman downloads as a ZIP with the original skill contents', async () => {
+  const base = path.join(root, 'skills', 'zy-3d-stickman');
+  const zip = await readFile(base + '.zip');
+  assert.deepEqual(zip.subarray(0, 4), Buffer.from([0x50, 0x4b, 0x03, 0x04]));
+  assert.deepEqual(zip, await readFile(base + '.skill'));
+  const readme = await readFile(path.join(root, 'README.md'), 'utf8');
+  assert.match(readme, /href="https:\/\/[^"]+\/skills\/zy-3d-stickman\.zip"/);
+  assert.doesNotMatch(readme, /href="[^"]*zy-3d-stickman\.skill"/);
+});
+
 test('Pinoy story install is independent, verifiable and preserves edited skills', async (t) => {
   const name = 'pinoy-sad-story-shorts';
   const dir = await project(t);
