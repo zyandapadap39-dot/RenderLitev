@@ -1,6 +1,6 @@
 .sponsor {
-  padding: 72px 0 96px;
-  max-width: 760px;
+  padding: 64px 0 96px;
+  max-width: 860px;
 }
 .sponsor .kicker {
   color: var(--orange);
@@ -10,45 +10,85 @@
   text-transform: uppercase;
 }
 .sponsor h1 {
-  font-size: clamp(48px, 6vw, 72px);
+  font-size: clamp(48px, 6vw, 76px);
   margin-top: 12px;
 }
-.sponsor .lead {
-  max-width: 38rem;
+.sponsor h2 {
+  margin-top: 48px;
+  font-size: clamp(28px, 3vw, 36px);
+}
+.sponsor .lead,
+.hint {
+  max-width: 40rem;
   color: #b4b4bc;
-  font-size: 18px;
-  margin-bottom: 28px;
 }
-.sponsor .note {
-  margin-top: 18px;
-  color: var(--muted);
+.hint {
+  margin-top: 8px;
 }
-.reasons {
-  list-style: none;
-  padding: 0;
-  margin: 40px 0 0;
-  display: grid;
-  gap: 12px;
-}
-.reasons li {
-  display: grid;
-  gap: 4px;
-  padding: 18px 20px;
+.gcash {
+  margin-top: 28px;
+  padding: 22px 24px;
+  border-radius: 16px;
   background: var(--surface);
   border: 1px solid var(--line);
-  border-radius: 14px;
+  display: grid;
+  gap: 4px;
 }
-.reasons strong {
-  letter-spacing: -0.03em;
+.gcash p {
+  color: var(--orange);
+  font-size: 13px;
+  font-weight: 750;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
 }
-.reasons span {
+.gcash a {
+  font-size: clamp(32px, 4vw, 44px);
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  line-height: 1.1;
+}
+.gcash a:hover {
+  color: var(--orange);
+}
+.gcash span,
+.prices span {
   color: var(--muted);
+}
+.prices {
+  list-style: none;
+  padding: 0;
+  margin: 18px 0 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 12px;
+}
+.prices li {
+  display: grid;
+  gap: 6px;
+  align-content: start;
+  padding: 20px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+}
+.prices b {
+  font-size: 36px;
+  font-weight: 800;
+  letter-spacing: -0.05em;
+  line-height: 1;
+}
+.prices .featured {
+  border-color: #ff633f88;
+  box-shadow: inset 0 0 0 1px #ff633f33;
 }
 @media (max-width: 720px) {
   nav {
     display: none;
   }
   .sponsor {
-    padding-top: 40px;
+    padding-top: 36px;
+  }
+  .prices {
+    grid-template-columns: 1fr;
   }
 }
