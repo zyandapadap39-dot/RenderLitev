@@ -23,7 +23,7 @@
   <text x="218" y="214" fill="#f6f6f7" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="62" font-weight="700">RenderLite</text>
   <text x="220" y="258" fill="#ff633f" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="26" font-weight="600">From code to motion.</text>
   <text x="220" y="296" fill="#a4a5ac" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="16">HTML · CSS · Canvas · Three.js  →  local MP4</text>
-  <g transform="translate(1048 180)">
+  <g transform="translate(960 188)">
     <ellipse cx="0" cy="0" rx="168" ry="46" fill="none" stroke="#ff633f" stroke-width="10" transform="rotate(-22)" opacity="0.95"/>
     <ellipse cx="0" cy="0" rx="168" ry="46" fill="none" stroke="#ff633f" stroke-width="2" transform="rotate(-22)" opacity="0.35"/>
     <circle r="78" fill="#17181c" stroke="#252629" stroke-width="2"/>
