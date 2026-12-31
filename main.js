@@ -45,8 +45,9 @@
     player = $('player'),
     image = $('screenshot'),
     save = $('save'),
+    skillDownload = $('viewer-skill'),
     source = $('source');
-  function show(title, info, src, code, dl = src, poster, portrait = false) {
+  function show(title, info, src, code, dl = src, poster, portrait = false, skill) {
     $('movie-name').textContent = title;
     $('info').textContent = info;
     player.hidden = !src;
@@ -55,6 +56,9 @@
     source.hidden = !code;
     if (code) source.href = code;
     else source.removeAttribute('href');
+    skillDownload.hidden = !skill;
+    if (skill) skillDownload.href = skill.href;
+    else skillDownload.removeAttribute('href');
     viewer.classList.toggle('portrait', portrait);
     if (src) {
       player.poster = poster;
@@ -100,12 +104,14 @@
   const clips = $('clips'),
     cards = [...clips.children];
   const all = $('view-all');
-  for (const card of cards)
-    card.onclick = (e) => {
+  for (const card of cards) {
+    // Keep the skill download independent of the video link and native browser controls.
+    const videoLink = card.querySelector('.clip-video') || card;
+    videoLink.onclick = (e) => {
       if (e.altKey || e.shiftKey || e.ctrlKey || e.metaKey) return;
       e.preventDefault();
-      const { scene, size, fps, ref = 'v0.3.0' } = card.dataset;
-      const src = card.getAttribute('href');
+      const { scene, size, fps, ref = 'v0.3.0' } = videoLink.dataset;
+      const src = videoLink.getAttribute('href');
       show(
         card.querySelector('h3').textContent,
         size + ' · ' + fps + ' fps · ' + card.querySelector('.caption span').textContent,
@@ -113,9 +119,11 @@
         scene ? base + '/tree/' + ref + '/examples/' + scene : null,
         src,
         card.querySelector('img').src,
-        card.hasAttribute('data-portrait'),
+        videoLink.hasAttribute('data-portrait'),
+        card.querySelector('.toon-download'),
       );
     };
+  }
   const filters = $('gallery-tools');
   const choices = [...filters.querySelectorAll('a')];
   let shownCards = cards;

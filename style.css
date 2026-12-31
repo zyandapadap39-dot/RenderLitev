@@ -671,7 +671,11 @@ h2 {
   display: block;
   min-width: 0;
 }
-.clip:focus-visible {
+.clip-video {
+  display: block;
+}
+.clip:focus-visible,
+.clip-video:focus-visible {
   outline-offset: -2px;
   border-radius: 16px;
 }
@@ -738,11 +742,13 @@ time {
   padding: 4px 7px;
   border-radius: 5px;
 }
-.clip:hover img,
-.clip:hover video {
+a.clip:hover .thumb img,
+.clip-video:hover .thumb img,
+.clip:hover .thumb video {
   transform: scale(1.05);
 }
-.clip:hover .play {
+a.clip:hover .play,
+.clip-video:hover .play {
   color: #15100b;
   background: #fff;
 }
@@ -757,6 +763,31 @@ time {
 .caption span {
   font: 12px var(--mono);
   color: var(--muted);
+}
+.toon-download {
+  display: block;
+  width: min(100%, 314px);
+  margin: 14px auto 4px;
+  border-radius: 5% / 23%;
+}
+.toon-download img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.toon-download:hover {
+  box-shadow: 0 0 20px #ff70332b;
+}
+.toon-download:focus-visible {
+  outline-offset: 1px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .toon-download:hover {
+    transform: translateY(-2px);
+  }
+  .toon-download:active {
+    transform: scale(.98);
+  }
 }
 .band {
   background: #0e0f12;
@@ -1354,6 +1385,21 @@ dialog.portrait {
 }
 .dialog-tail .compact {
   color: white;
+}
+#viewer-skill {
+  background: linear-gradient(115deg, #ffba64, #ff7645);
+  color: #23111b;
+  font-weight: 750;
+}
+#viewer-skill:hover {
+  background: #ffbd79;
+}
+@media (max-width: 390px) {
+  .portrait .compact {
+    font-size: 12px;
+    gap: 5px;
+    padding: 11px 8px;
+  }
 }
 .media-holder {
   background: black;

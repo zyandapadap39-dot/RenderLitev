@@ -214,26 +214,39 @@
               <span>Three.js</span>
             </div></a
           >
-          <a
-            class="clip"
-            href="media/palaisdaan.mp4"
-            data-3d
-            data-portrait
-            data-fps="30"
-            data-size="720×1280"
-            aria-label="Play Palaisdaan, 3D Stickman reference video in Tagalog, 1 minute 25 seconds"
-          >
-            <div class="thumb">
-              <img src="assets/palaisdaan-cover.webp" width="640" height="360" alt="" /><span
-                class="round play"
-                ><svg class="icon" aria-hidden="true"><use href="icons.svg#play"></use></svg></span
-              ><time datetime="PT1M25S">1:25</time>
-            </div>
-            <div class="caption">
-              <h3 lang="fil">Palaisdaan</h3>
-              <span>3D Stickman · Reference</span>
-            </div></a
-          >
+          <div class="clip" id="3d-stickman" data-3d>
+            <a
+              class="clip-video"
+              href="media/palaisdaan.mp4"
+              data-portrait
+              data-fps="30"
+              data-size="720×1280"
+              aria-label="Play Palaisdaan, 3D Stickman reference video in Tagalog, 1 minute 25 seconds"
+            >
+              <div class="thumb">
+                <img src="assets/palaisdaan-cover.webp" width="640" height="360" alt="" />
+                <span class="round play">
+                  <svg class="icon" aria-hidden="true"><use href="icons.svg#play"></use></svg>
+                </span>
+                <time datetime="PT1M25S">1:25</time>
+              </div>
+              <div class="caption">
+                <h3 lang="fil">Palaisdaan</h3>
+                <span>3D Stickman · Reference</span>
+              </div>
+            </a>
+            <a class="toon-download" href="downloads/toon-canyon-shorts.skill" download>
+              <picture>
+                <source media="(prefers-reduced-motion: reduce)" srcset="assets/download-toon-canyon.svg#still" />
+                <img
+                  src="assets/download-toon-canyon.svg"
+                  alt="Download Toon Canyon Shorts skill"
+                  width="364"
+                  height="80"
+                />
+              </picture>
+            </a>
+          </div>
           <a
             class="clip"
             href="media/helix.mp4"
@@ -729,8 +742,11 @@ npm start</pre>
           class="compact"
           download
           ><svg class="icon" aria-hidden="true"><use href="icons.svg#download"></use></svg> Download
-          MP4</a
-        >
+          MP4</a>
+        <a class="compact" id="viewer-skill" download hidden>
+          <svg class="icon" aria-hidden="true"><use href="icons.svg#download"></use></svg>
+          Download skill
+        </a>
       </div>
     </dialog>
     <div id="notice" role="status"></div>
