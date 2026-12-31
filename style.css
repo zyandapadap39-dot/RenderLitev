@@ -1387,7 +1387,7 @@ dialog.portrait {
   color: white;
 }
 #viewer-skill {
-  background: linear-gradient(115deg, #ffba64, #ff7645);
+  background: #ff974f linear-gradient(115deg, #ffba64, #ff7645);
   color: #23111b;
   font-weight: 750;
 }
