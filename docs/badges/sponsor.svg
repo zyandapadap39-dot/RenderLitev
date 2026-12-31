@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="151" height="20" role="img" aria-label="Sponsor this project">
+  <title>Sponsor this project</title>
+  <rect width="151" height="20" rx="4" fill="#303640"/>
+  <path fill="#ff8668" d="M14 16 8.5 10.5C4.7 6.4 10.2 1.7 14 6c3.8-4.3 9.3.4 5.5 4.5Z"/>
+  <text x="84" y="14" fill="white" font-family="Verdana,DejaVu Sans,sans-serif" font-size="11" text-anchor="middle">Sponsor this project</text>
+</svg>

@@ -7,6 +7,7 @@
   <a href="https://github.com/zyandapadap39-dot/RenderLitev/releases/tag/v0.3.0"><img src="docs/badges/release.svg" alt="Release v0.3.0"></a>
   <a href="#quick-start"><img src="docs/badges/node.svg" alt="Node.js 22 or 24"></a>
   <a href="LICENSE"><img src="docs/badges/license.svg" alt="MIT license"></a>
+  <a href="https://zyandapadap39-dot.github.io/RenderLitev/sponsor/"><img src="docs/badges/sponsor.svg" alt="Sponsor this project"></a>
 </p>
 
 <p align="center">
@@ -444,6 +445,8 @@ The [scene guide](docs/SCENES.md) covers loading assets and controlling time.
 Made a scene with RenderLite? [Share your animation](https://github.com/zyandapadap39-dot/RenderLitev/issues/new?template=showcase.yml) with a preview and one technique others can try. To contribute a reusable example, see [how to submit a scene](CONTRIBUTING.md#contribute-a-scene).
 
 If RenderLite helped you make a video, **star the repository** to find it again.
+
+[Sponsor this project](https://zyandapadap39-dot.github.io/RenderLitev/sponsor/) with a [one-time contribution](https://zyandapadap39-dot.github.io/RenderLitev/sponsor/?plan=one-time) from GCash or your bank, or view the [monthly card plans](https://zyandapadap39-dot.github.io/RenderLitev/sponsor/?plan=monthly).
 
 To [report a bug](https://github.com/zyandapadap39-dot/RenderLitev/issues/new?template=bug.yml), include a small scene that reproduces it. To [request a feature](https://github.com/zyandapadap39-dot/RenderLitev/issues/new?template=feature.yml), describe the video you want to make. Remove personal paths and private media before sharing.
 
