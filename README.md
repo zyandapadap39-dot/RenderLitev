@@ -1,7 +1,92 @@
-# RenderLite
+<p align="center">
+  <img src="docs/media/readme-banner.svg" width="100%" alt="RenderLite — From code to motion. Open-source animation toolkit.">
+</p>
+
+<p align="center">
+  <a href="https://github.com/zyandapadap39-dot/RenderLitev/actions/workflows/ci.yml"><img src="https://github.com/zyandapadap39-dot/RenderLitev/actions/workflows/ci.yml/badge.svg?branch=main" alt="RenderLite checks on main"></a>
+  <a href="https://github.com/zyandapadap39-dot/RenderLitev/releases/tag/v0.3.0"><img src="docs/badges/release.svg" alt="Release v0.3.0"></a>
+  <a href="#quick-start"><img src="docs/badges/node.svg" alt="Node.js 22 or 24"></a>
+  <a href="LICENSE"><img src="docs/badges/license.svg" alt="MIT license"></a>
+</p>
+
+<p align="center">
+  <a href="https://github.com/zyandapadap39-dot/RenderLitev/releases/download/v0.3.0/RenderLite-v0.3.0.zip"><img src="https://img.shields.io/badge/Download-v0.3.0-ff633f?style=for-the-badge&logo=github&logoColor=white" alt="Download v0.3.0"></a>
+  &nbsp;
+  <a href="https://zyandapadap39-dot.github.io/RenderLitev/play/"><img src="https://img.shields.io/badge/Live_editor-try_a_scene-16181c?style=for-the-badge&logoColor=white" alt="Open the live editor"></a>
+  &nbsp;
+  <a href="https://zyandapadap39-dot.github.io/RenderLitev/"><img src="https://img.shields.io/badge/Website-renderlite-16181c?style=for-the-badge" alt="Official website"></a>
+  &nbsp;
+  <a href="https://zyandapadap39-dot.github.io/RenderLitev/media/showreel.mp4"><img src="https://img.shields.io/badge/Watch-showreel-16181c?style=for-the-badge" alt="Watch the 10-second demo"></a>
+</p>
+
+<p align="center">
+  <strong>RenderLite turns web animations into MP4 videos on your computer.</strong><br>
+  Write a scene in HTML, CSS, Canvas or Three.js — or ask a coding agent to create one.<br>
+  Add narration, captions and sound in Studio, or render a batch from the command line.
+</p>
+
+<p align="center">
+  <a href="#showcase">Showcase</a>
+  &nbsp;·&nbsp;
+  <a href="#zy-3d-stickman-skill">Zy 3D Stickman</a>
+  &nbsp;·&nbsp;
+  <a href="#pinoy-sad-story-shorts">Pinoy Shorts</a>
+  &nbsp;·&nbsp;
+  <a href="#quick-start">Quick start</a>
+  &nbsp;·&nbsp;
+  <a href="#renderlite-ai-skill">AI Skill</a>
+  &nbsp;·&nbsp;
+  <a href="#examples">Examples</a>
+  &nbsp;·&nbsp;
+  <a href="docs/WINDOWS.md#midnight-court">Gabay sa Filipino</a>
+</p>
 
 > [!TIP]
 > **[Try the live editor](https://zyandapadap39-dot.github.io/RenderLitev/play/)** to remix a basketball scene in your browser. Save the HTML, then [export an MP4 in Studio](#your-first-studio-export).
+
+---
+
+## Three ways to render
+
+Studio, the CLI and the AI Skill use the same renderer. Start a scene with a coding agent, review the HTML in Studio, and repeat the export from the terminal.
+
+<table>
+  <tr>
+    <td width="33%" valign="top">
+      <h3 align="center">Studio</h3>
+      <p align="center">Arrange scenes, preview captions and queue exports on your desktop.</p>
+      <p align="center"><a href="#quick-start"><code>npm start</code></a></p>
+    </td>
+    <td width="33%" valign="top">
+      <h3 align="center">Command line</h3>
+      <p align="center">Render one clip or a batch. Headless — no window required.</p>
+      <p align="center"><a href="#command-line"><code>npm run demo</code></a></p>
+    </td>
+    <td width="33%" valign="top">
+      <h3 align="center">AI Skill</h3>
+      <p align="center">Hand Codex or Claude Code a prompt. It writes the scene and exports MP4.</p>
+      <p align="center"><a href="#renderlite-ai-skill">Install the skill</a></p>
+    </td>
+  </tr>
+</table>
+
+<p align="center">
+  <a href="docs/TIMELINE.md">Timeline</a>
+  &nbsp;·&nbsp;
+  <a href="docs/SCENES.md">Scene API</a>
+  &nbsp;·&nbsp;
+  <a href="docs/CLI.md">CLI reference</a>
+  &nbsp;·&nbsp;
+  <a href="docs/WINDOWS.md">Windows · Filipino</a>
+  &nbsp;·&nbsp;
+  <a href="CONTRIBUTING.md">Contributing</a>
+</p>
+
+---
+
+<a name="showcase"></a>
+
+## Showcase
 
 <p align="center">
   <a href="https://zyandapadap39-dot.github.io/RenderLitev/media/saturn.mp4">
@@ -14,18 +99,52 @@
   </a>
   <br>
   <strong><a href="https://zyandapadap39-dot.github.io/RenderLitev/media/saturn.mp4">▶ Watch Saturn 3D · 0:06</a></strong>
+  &nbsp;·&nbsp;
+  <a href="https://zyandapadap39-dot.github.io/RenderLitev/#showcase">Full gallery</a>
+  &nbsp;·&nbsp;
+  <a href="https://zyandapadap39-dot.github.io/RenderLitev/media/showreel.mp4">Showreel with sound</a>
 </p>
 
-[![RenderLite checks on main](https://github.com/zyandapadap39-dot/RenderLitev/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/zyandapadap39-dot/RenderLitev/actions/workflows/ci.yml)
-[![Release v0.3.0](docs/badges/release.svg)](https://github.com/zyandapadap39-dot/RenderLitev/releases/tag/v0.3.0)
-[![Node.js 22 or 24](docs/badges/node.svg)](#quick-start)
-[![MIT license](docs/badges/license.svg)](LICENSE)
+<table>
+  <tr>
+    <td width="50%" valign="top">
+      <a href="https://zyandapadap39-dot.github.io/RenderLitev/media/palaisdaan.mp4">
+        <img src="docs/media/palaisdaan-still.webp" width="100%" alt="A stickman digs a backyard pond and fills it with tilapia.">
+      </a>
+      <br>
+      <strong><a href="https://zyandapadap39-dot.github.io/RenderLitev/media/palaisdaan.mp4">Palaisdaan · 1:25</a></strong><br>
+      Tagalog narration, captions, moving 3D camera.
+    </td>
+    <td width="50%" valign="top">
+      <a href="https://zyandapadap39-dot.github.io/RenderLitev/play/">
+        <img src="docs/media/court.jpg" width="100%" alt="The same basketball mid-bounce on a sunset court and under a starry sky.">
+      </a>
+      <br>
+      <strong><a href="https://zyandapadap39-dot.github.io/RenderLitev/play/">Midnight Court · live editor</a></strong><br>
+      Sunset or night, your title, three aspect ratios.
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <a href="skills/pinoy-sad-story-shorts/SKILL.md">
+        <img src="docs/media/pinoy-sad-story-shorts.webp" width="100%" alt="Mga eksena ng mag-ina sa bahay, sa tindahan at sa paliparan.">
+      </a>
+      <br>
+      <strong><a href="#pinoy-sad-story-shorts">Pinoy Sad Story Shorts</a></strong><br>
+      Vertical story scenes for an AI agent.
+    </td>
+    <td width="50%" valign="top">
+      <a href="https://zyandapadap39-dot.github.io/RenderLitev/#showcase">
+        <img src="docs/media/scenes.jpg" width="100%" alt="Six RenderLite scenes: Saturn, kinetic type, an exploded turbine, gears, a helix and a moonlit basketball court.">
+      </a>
+      <br>
+      <strong><a href="#examples">Scene library</a></strong><br>
+      Orbit, turbine, helix, gears, kinetic type.
+    </td>
+  </tr>
+</table>
 
-**RenderLite turns web animations into MP4 videos on your computer.** Write a scene in HTML, CSS, Canvas or Three.js, or ask a coding agent to create one with the AI Skill. Add narration, captions and sound effects in Studio, or render a batch from the command line.
-
-**[Download v0.3.0](https://github.com/zyandapadap39-dot/RenderLitev/releases/download/v0.3.0/RenderLite-v0.3.0.zip)** · [Quick start](#quick-start) · [Zy 3D Stickman Skill](#zy-3d-stickman-skill) · [Pinoy Sad Story Shorts](#pinoy-sad-story-shorts) · [AI Skill](#renderlite-ai-skill) · [Examples](#examples) · [Gabay sa Filipino](docs/WINDOWS.md#midnight-court)
-
-[Watch the 10-second demo with sound](https://zyandapadap39-dot.github.io/RenderLitev/media/showreel.mp4) · [Official website](https://zyandapadap39-dot.github.io/RenderLitev/) · [3D animations](https://zyandapadap39-dot.github.io/RenderLitev/#3d-animations) · [Timeline project](examples/timeline.json)
+---
 
 <a name="3d-stickman"></a>
 
@@ -41,24 +160,10 @@
 </p>
 
 <p align="center">
-  <a href="https://raw.githubusercontent.com/zyandapadap39-dot/RenderLitev/refs/heads/main/skills/zy-3d-stickman.zip">zy-3d-stickman.zip</a> · 64 KiB<br>
-  Create vertical cartoon shorts with a moving 3D camera and captions timed to your voice-over.<br>
+  <a href="https://raw.githubusercontent.com/zyandapadap39-dot/RenderLitev/refs/heads/main/skills/zy-3d-stickman.zip"><strong>zy-3d-stickman.zip</strong></a> · 64 KiB<br>
+  Vertical cartoon shorts with a moving 3D camera and captions timed to your voice-over.<br>
   On a phone or tablet, open the ZIP in <strong>Files</strong> and tap <strong>Extract</strong>.<br>
   Keep the <code>toon-canyon-shorts</code> folder together so your agent can use <code>SKILL.md</code> and its scripts.
-</p>
-
-<p align="center">
-  <a href="https://zyandapadap39-dot.github.io/RenderLitev/media/palaisdaan.mp4">
-    <picture>
-      <source media="(prefers-reduced-motion: reduce)" srcset="docs/media/palaisdaan-still.webp">
-      <img src="docs/media/palaisdaan.webp" width="270" alt="Watch Palaisdaan. A stickman digs a backyard pond and fills it with tilapia.">
-    </picture>
-  </a>
-</p>
-
-<p align="center">
-  <strong><a href="https://zyandapadap39-dot.github.io/RenderLitev/media/palaisdaan.mp4">▶ Watch Palaisdaan · 1:25</a></strong><br>
-  Reference video with Tagalog narration and captions
 </p>
 
 <details>
@@ -107,19 +212,11 @@ npm run render -- examples/saturn/index.html --size 360 --fps 20 --duration 6 --
   </a>
 </p>
 
-<p align="center">
-  <a href="skills/pinoy-sad-story-shorts/SKILL.md">
-    <img src="docs/media/pinoy-sad-story-shorts.webp" width="440" alt="Mga eksena ng mag-ina sa bahay, sa tindahan at sa paliparan.">
-  </a>
-</p>
-
 **[SKILL.md](skills/pinoy-sad-story-shorts/SKILL.md)** · **[MASTER_PROMPT.md](skills/pinoy-sad-story-shorts/MASTER_PROMPT.md)**
 
 I-extract ang ZIP, ipabasa sa AI agent ang `SKILL.md` at kopyahin sa chat ang `MASTER_PROMPT.md`. Hiwalay ang `pinoy-animated-shorts` engine na kailangan para sa animation.
 
 ## Try the basketball tutorial
-
-[![The same basketball mid-bounce on a sunset court and under a starry sky. Open the editor to change the scene.](docs/media/court.jpg)](https://zyandapadap39-dot.github.io/RenderLitev/play/)
 
 1. **[Open Midnight Court](https://zyandapadap39-dot.github.io/RenderLitev/play/)** in your browser. Switch between sunset and night, choose a ball color and add your own title. No account or setup needed.
 2. Pick **9:16** for Shorts, **1:1** for a square post or **16:9** for landscape. Choose **Download HTML** to save your editable scene.
@@ -129,25 +226,13 @@ The browser saves a single HTML file. Studio or the CLI makes the video. The dow
 
 [Follow the tutorial in Filipino](docs/WINDOWS.md#midnight-court) · [Copy an AI prompt](docs/AI-SKILL.md#remix-the-basketball-court) · [Open the example files](examples/court/)
 
-## Choose how to render
-
-Studio, the CLI and the AI Skill use the same renderer. You can start a scene with a coding agent, review the HTML in Studio and repeat the export from the terminal.
-
-| I want to… | After [setup](#quick-start) |
-| --- | --- |
-| Edit a video in **Studio** | Run `npm start` to arrange scenes, preview captions and queue exports. |
-| Start with an **AI prompt** | [Install the skill](docs/AI-SKILL.md) for Codex or Claude Code, then [try a prompt](#renderlite-ai-skill). |
-| Render from the **CLI** | Run `npm run demo:timeline` to create and verify a 720p video with a soundtrack and two effects. |
-
-[Timeline guide](docs/TIMELINE.md) · [Scene API](docs/SCENES.md) · [CLI reference](docs/CLI.md) · [Windows guide in Filipino](docs/WINDOWS.md) · [Contributing](CONTRIBUTING.md)
-
 ## Quick start
 
 Start with the [release ZIP](https://github.com/zyandapadap39-dot/RenderLitev/releases/download/v0.3.0/RenderLite-v0.3.0.zip) or a [checkout of main](https://github.com/zyandapadap39-dot/RenderLitev/archive/refs/heads/main.zip) for the newest examples. Use Node.js 22 or 24 with npm, a recent FFmpeg build with ffprobe, libx264 and AAC (6 or newer recommended), and a compatible Chromium browser. The first setup needs internet access. Rendering is local and requires no API key.
 
 **Windows** — Extract the project first. Run `Setup-Windows.cmd` to check for Node and FFmpeg. It offers to install missing tools through WinGet. Then open `Start-RenderLite.cmd`. Studio can use an installed Microsoft Edge or Chrome. See the [Windows instructions](docs/WINDOWS.md) for manual setup.
 
-**Terminal** — From the folder containing `package.json`, with Node and FFmpeg installed, run the following commands.
+**Terminal** — From the folder containing `package.json`, with Node and FFmpeg installed:
 
 ```sh
 npm ci --ignore-scripts
@@ -160,7 +245,9 @@ On Linux, `npx playwright install --with-deps chromium` can also install the sys
 
 ### Your first Studio export
 
-![RenderLite Studio editing a 3D fan between Gear Lab and Orbit in a ten-second timeline](docs/studio.png)
+<p align="center">
+  <img src="docs/studio.png" width="100%" alt="RenderLite Studio editing a 3D fan between Gear Lab and Orbit in a ten-second timeline">
+</p>
 
 1. Launch Studio. The Orbit example opens automatically.
 2. Pick **Examples** to try CSS or Three.js, or choose **Open HTML** to load a trusted scene.
@@ -186,7 +273,7 @@ See [Edit a timeline](docs/TIMELINE.md) for a narrated project with multiple sou
 
 ## RenderLite AI Skill
 
-Install from the same project folder. Choose `codex`, `claude` or `both`. For both clients, run the following commands.
+Install from the same project folder. Choose `codex`, `claude` or `both`.
 
 ```sh
 npm run skill:install -- both
@@ -266,11 +353,9 @@ npm run render -- examples/rebound/index.html --aspect square --size 720 --fps 3
 
 ## Examples
 
-[![Six RenderLite scenes showing Saturn, kinetic type, an exploded turbine, gears, a helix and a moonlit basketball court](docs/media/scenes.jpg)](https://zyandapadap39-dot.github.io/RenderLitev/#showcase)
-
 Choose a scene to see its code or play the result. Run `npm run demo` to render [Orbit](docs/orbit.jpg) with its original synthesized score.
 
-| Scene source | What to explore | Preview |
+| Scene | What to explore | Preview |
 | --- | --- | --- |
 | [Orbit](examples/orbit/orbit.js) | Procedural lighting, rings and orbital motion | [Play 3s](https://zyandapadap39-dot.github.io/RenderLitev/media/orbit.mp4) |
 | [Saturn 3D](examples/saturn/saturn.js) | Rotating cloud bands, ring shadows and an orbiting moon in Three.js | [Play 6s](https://zyandapadap39-dot.github.io/RenderLitev/media/saturn.mp4) |
@@ -278,8 +363,8 @@ Choose a scene to see its code or play the result. Run `npm run demo` to render 
 | [Turbine](examples/turbine/fan.js) | Twisted blades, an exploded assembly and camera keyframes | [Play 4s](https://zyandapadap39-dot.github.io/RenderLitev/media/turbine.mp4) |
 | [Helix](examples/helix/index.html) | WebGL 2 using the local Three.js module | [Play 6s](https://zyandapadap39-dot.github.io/RenderLitev/media/helix.mp4) |
 | [Bounce Back](examples/rebound/index.html) | A three-second square basketball animation created through the skill workflow | [Play 3s](https://zyandapadap39-dot.github.io/RenderLitev/media/rebound.mp4) |
-| [Dalawang Tasa](examples/dalawang-tasa/) | Three camera shots, a recording script and timed Tagalog captions | [Follow the tutorial](docs/DALAWANG-TASA.md) |
-| [Stickman starter scene](examples/stickman/) | Render a separate eight-second pond scene with `npm run demo:stickman` | [Scene guide](docs/STICKMAN.md) · [Filipino](docs/STICKMAN.md#gabay-sa-filipino) |
+| [Dalawang Tasa](examples/dalawang-tasa/) | Three camera shots, a recording script and timed Tagalog captions | [Tutorial](docs/DALAWANG-TASA.md) |
+| [Stickman](examples/stickman/) | Eight-second pond scene with `npm run demo:stickman` | [Guide](docs/STICKMAN.md) · [Filipino](docs/STICKMAN.md#gabay-sa-filipino) |
 | [Midnight Court](examples/court/) | Day and night lighting, custom titles and three aspect ratios | [Edit live](https://zyandapadap39-dot.github.io/RenderLitev/play/) |
 | [Gear Lab](examples/gears/gears.js) | A 36-tooth gear turns a 12-tooth gear. The [timed labels](examples/gears/labels.srt) follow the demonstration. | [Play 3s](https://zyandapadap39-dot.github.io/RenderLitev/media/gears.mp4) |
 
@@ -303,7 +388,10 @@ The README shows a smaller GIF. The [still frame](docs/media/social-preview.png)
 
 For an editable starter, run `npm run scene -- canvas sunrise` and open `work/sunrise/index.html`. Other starter types are `css` and `three`.
 
-For a minimal example, save this as `index.html` in its own folder. The renderer calls `renderFrame` with time in seconds, starting at zero. The dot completes one orbit in the selected duration.
+<details>
+<summary>Minimal HTML scene — one orbiting dot</summary>
+
+Save this as `index.html` in its own folder. The renderer calls `renderFrame` with time in seconds, starting at zero. The dot completes one orbit in the selected duration.
 
 ```html
 <!doctype html>
@@ -321,6 +409,8 @@ For a minimal example, save this as `index.html` in its own folder. The renderer
   };
 </script>
 ```
+
+</details>
 
 The [scene guide](docs/SCENES.md) covers loading assets and controlling time.
 
@@ -349,4 +439,8 @@ npm run test:integration
 
 Unit tests run with Node after `npm ci --ignore-scripts`. Integration tests exercise Chromium, FFmpeg, local file selection, actual MP4 output, cancellation, starter animations and audio timing. CI is configured for Windows and Linux unit checks plus a Linux render run. See [contributing](CONTRIBUTING.md), [security](SECURITY.md) and the [change log](CHANGELOG.md).
 
-RenderLite code and original examples use the [MIT license](LICENSE). Third-party software has its [own licenses](NOTICE.md).
+<p align="center">
+  RenderLite code and original examples use the <a href="LICENSE">MIT license</a>. Third-party software has its <a href="NOTICE.md">own licenses</a>.
+  <br><br>
+  <a href="https://zyandapadap39-dot.github.io/RenderLitev/"><strong>zyandapadap39-dot.github.io/RenderLitev</strong></a>
+</p>
