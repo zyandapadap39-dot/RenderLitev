@@ -245,6 +245,11 @@
 .cycle span {
   color: var(--muted);
 }
+.cancel-plan {
+  width: 100%;
+  justify-content: center;
+  margin-top: 18px;
+}
 .totals {
   margin: 14px 0 0;
 }
