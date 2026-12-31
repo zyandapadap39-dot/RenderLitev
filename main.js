@@ -46,18 +46,23 @@
     image = $('screenshot'),
     save = $('save'),
     source = $('source');
-  function show(title, info, src, code, dl = src, poster) {
+  function show(title, info, src, code, dl = src, poster, portrait = false) {
     $('movie-name').textContent = title;
     $('info').textContent = info;
     player.hidden = !src;
     image.hidden = !!src;
     save.hidden = !src;
-    source.href = code;
+    source.hidden = !code;
+    if (code) source.href = code;
+    else source.removeAttribute('href');
+    viewer.classList.toggle('portrait', portrait);
     if (src) {
       player.poster = poster;
       player.src = src;
       save.href = dl;
-      save.download = dl.startsWith('media/') ? 'RenderLite-' + src.split('/').at(-1) : '';
+      save.download = dl.startsWith('media/')
+        ? (code ? 'RenderLite-' : '') + dl.split('/').at(-1)
+        : '';
     }
     viewer.showModal();
     document.dispatchEvent(new Event('viewerstate'));
@@ -105,9 +110,10 @@
         card.querySelector('h3').textContent,
         size + ' · ' + fps + ' fps · ' + card.querySelector('.caption span').textContent,
         src,
-        base + '/tree/' + ref + '/examples/' + scene,
+        scene ? base + '/tree/' + ref + '/examples/' + scene : null,
         src,
         card.querySelector('img').src,
+        card.hasAttribute('data-portrait'),
       );
     };
   const filters = $('gallery-tools');
