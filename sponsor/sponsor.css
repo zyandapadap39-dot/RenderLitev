@@ -229,6 +229,22 @@
 .receipt b {
   font-size: 20px;
 }
+.cycle {
+  list-style: none;
+  margin: 14px 0 0;
+  padding: 4px 0 4px 18px;
+  border-left: 2px solid #ff633f88;
+  display: grid;
+  gap: 12px;
+}
+.cycle li {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+}
+.cycle span {
+  color: var(--muted);
+}
 .totals {
   margin: 14px 0 0;
 }

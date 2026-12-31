@@ -160,7 +160,7 @@
         <div class="check" aria-hidden="true">
           <svg viewBox="0 0 24 24"><path d="M5 12.5 9.2 17 19 7" /></svg>
         </div>
-        <p class="kicker">Confirmation</p>
+        <p class="kicker" id="drawer-kicker">Confirmation</p>
         <h2 id="drawer-title">Thank you</h2>
         <p class="thanks-note" id="thanks-note">Your support is ready to send.</p>
         <div class="receipt">
@@ -171,13 +171,23 @@
           </div>
           <b id="line-price">₱50</b>
         </div>
+        <ol class="cycle" id="cycle" hidden>
+          <li>
+            <span>Today</span>
+            <b id="today">₱100</b>
+          </li>
+          <li>
+            <span>Every month after</span>
+            <b id="after">₱100</b>
+          </li>
+        </ol>
         <dl class="totals">
           <div>
-            <dt>Subtotal</dt>
+            <dt id="sub-label">Subtotal</dt>
             <dd id="subtotal">₱50</dd>
           </div>
           <div>
-            <dt>Total</dt>
+            <dt id="total-label">Total</dt>
             <dd id="total">₱50</dd>
           </div>
         </dl>
@@ -186,7 +196,7 @@
           <a href="tel:+639350284504">0935 028 4504</a>
           <button class="btn secondary" id="drawer-copy" type="button">Copy number</button>
           <img id="drawer-qr" width="220" height="220" alt="GCash QR" />
-          <span>Scan this, or send the total to the number.</span>
+          <span id="settle-note">Scan this, or send the total to the number.</span>
         </div>
       </div>
     </aside>

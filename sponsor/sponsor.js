@@ -11,16 +11,25 @@ function openCart(button) {
   const amount = button.dataset.amount;
   const tier = button.dataset.tier;
   const plan = button.dataset.plan;
+  const monthly = plan === "Monthly";
   const price = pesos(amount);
+  document.querySelector("#drawer-kicker").textContent = monthly ? "Monthly" : "Confirmation";
   document.querySelector("#line-name").textContent = tier;
-  document.querySelector("#line-plan").textContent = plan;
-  document.querySelector("#line-price").textContent = price;
-  document.querySelector("#subtotal").textContent = price;
+  document.querySelector("#line-plan").textContent = monthly ? "Billed every month" : "One-time";
+  document.querySelector("#line-price").textContent = monthly ? `${price}/mo` : price;
+  document.querySelector("#sub-label").textContent = monthly ? "Every month" : "Subtotal";
+  document.querySelector("#total-label").textContent = monthly ? "Due today" : "Total";
+  document.querySelector("#subtotal").textContent = monthly ? `${price}/mo` : price;
   document.querySelector("#total").textContent = price;
-  document.querySelector("#thanks-note").textContent =
-    plan === "Monthly"
-      ? `${tier} is ${price} every month. Send it on GCash to finish.`
-      : `${tier} is ${price}, one time. Send it on GCash to finish.`;
+  document.querySelector("#today").textContent = price;
+  document.querySelector("#after").textContent = price;
+  document.querySelector("#cycle").hidden = !monthly;
+  document.querySelector("#thanks-note").textContent = monthly
+    ? `Thank you. ${tier} is ${price} a month. No auto-charge, so send ${price} today, then the same amount every month.`
+    : `${tier} is ${price}, one time. Send it on GCash to finish.`;
+  document.querySelector("#settle-note").textContent = monthly
+    ? "Scan and send today's amount. Send the same amount again each month."
+    : "Scan this, or send the total to the number.";
   const qr = document.querySelector("#drawer-qr");
   qr.src = button.dataset.qr;
   qr.alt = `GCash QR, ${tier}, ${amount} pesos, ${plan}`;
