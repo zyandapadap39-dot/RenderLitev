@@ -564,7 +564,7 @@ nav a[aria-current]::after {
 }
 .qr-holder {
   position: relative;
-  width: min(100%, 238px);
+  width: min(100%, 282px);
   padding: 9px;
 }
 .qr-holder::before {
@@ -584,9 +584,7 @@ nav a[aria-current]::after {
   background: white;
   width: 100%;
   height: auto;
-  padding: 8px;
   border-radius: 13px;
-  image-rendering: pixelated;
 }
 #save {
   display: inline-flex;

@@ -36,7 +36,7 @@
       crossorigin
     />
     <link rel="stylesheet" href="../style.css" />
-    <link rel="stylesheet" href="sponsor.css?v=8" />
+    <link rel="stylesheet" href="sponsor.css?v=9" />
     <title>Sponsor RenderLite</title>
   </head>
   <body>
@@ -242,8 +242,8 @@
               </div>
             </div>
           </div>
-          <div id="transfer" class="transfer">
-            <p id="receiver">GCash number</p>
+          <div id="transfer" class="transfer" hidden>
+            <p>GCash number for bank transfers</p>
             <strong id="number">0935 028 4504</strong>
             <button class="btn primary" type="button" id="copy" hidden>
               <svg class="icon" aria-hidden="true">
@@ -293,13 +293,13 @@
             <div class="qr-holder">
               <img
                 id="qr"
-                width="252"
-                height="252"
-                src="qr-50.png"
+                width="264"
+                height="264"
+                src="qr-50.png?v=2"
                 alt="GCash QR for ₱50"
               />
             </div>
-            <a id="save" href="qr-50.png" download="RenderLite-50.png">
+            <a id="save" href="qr-50.png?v=2" download="RenderLite-50.png">
               <svg class="icon" aria-hidden="true"><use href="../icons.svg#download"></use></svg>
               Save QR code
             </a>
@@ -323,7 +323,7 @@
                 amount and any bank fees before confirming.
               </li>
             </ol>
-            <p>This transfer goes to the same GCash wallet.</p>
+            <p>Bank transfers use a different GCash wallet from the QR code.</p>
             <button type="button" id="use-card" class="text-action" hidden>
               Preview card checkout
             </button>
@@ -408,7 +408,7 @@
         </div>
       </div>
     </footer>
-    <script src="sponsor.js?v=6" defer></script>
+    <script src="sponsor.js?v=7" defer></script>
     <script src="waves.js" defer></script>
   </body>
 </html>

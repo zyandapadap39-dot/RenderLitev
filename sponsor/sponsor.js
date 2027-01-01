@@ -118,7 +118,8 @@ function update() {
   byId("pay-amount").hidden = card;
   for (const id of ["once", "methods"]) byId(id).hidden = monthly;
   for (const id of ["monthly", "monthly-method", "card"]) byId(id).hidden = !monthly;
-  byId("transfer").hidden = card;
+  // The QR codes and bank transfers use different receiving wallets.
+  byId("transfer").hidden = !bank;
   byId("one-time-card").hidden = !oneCard;
   byId("card-summary").hidden = !card;
   byId("use-card").hidden = !bank;
@@ -136,11 +137,18 @@ function update() {
     byId(id).hidden = true;
   }
   byId("payment").textContent = bank ? "Bank transfer" : "Pay with GCash";
-  byId("receiver").textContent = bank ? "GCash account number" : "GCash number";
   byId("bank-amount").textContent = `₱${amount}`;
-  const file = `qr-${amount}.png`;
-  byId("qr").alt = `GCash QR for ₱${amount}`;
-  byId("qr").src = file;
+  if (bank) return;
+
+  const file = `qr-${amount}.png?v=2`;
+  const qr = byId("qr");
+  if (qr.getAttribute("src") !== file) {
+    // Never leave the previous amount's QR visible while a new image loads.
+    const next = qr.cloneNode(false);
+    next.alt = `GCash QR for ₱${amount}`;
+    next.src = file;
+    qr.replaceWith(next);
+  }
   byId("save").href = file;
   byId("save").download = `RenderLite-${amount}.png`;
 }
