@@ -55,12 +55,15 @@ function showCardMethod() {
   cardInput.disabled = false;
 }
 
-function updateCardSummary(monthly, amount) {
-  const group = monthly ? "monthly" : "once";
-  const tier = document.querySelector(
-    `input[name="${group}"]:checked + span small`
-  );
-  byId("card-tier").textContent = tier.textContent;
+function monthlyLink(amount) {
+  const link = billing.links[amount];
+  return billing.renewalNoticeDays === 2 &&
+    /^https:\/\/buy\.stripe\.com\/[a-zA-Z0-9]+$/.test(link)
+    ? link : null;
+}
+
+function updateCardSummary(monthly, amount, tier) {
+  byId("card-tier").textContent = tier;
   byId("cycle").textContent = monthly ? "Monthly" : "One-time";
   byId("card-total").textContent = `₱${amount}`;
   byId("total-label").textContent = monthly ? "Monthly total" : "Total";
@@ -68,10 +71,8 @@ function updateCardSummary(monthly, amount) {
 
   let available;
   if (monthly) {
-    const link = billing.links[amount];
-    available =
-      billing.renewalNoticeDays === 2 &&
-      /^https:\/\/buy\.stripe\.com\/[a-zA-Z0-9]+$/.test(link);
+    const link = monthlyLink(amount);
+    available = Boolean(link);
     byId("ready").hidden = !available;
     byId("pending").hidden = available;
     if (available) checkout.href = link;
@@ -103,7 +104,18 @@ function update() {
   const bank = !monthly && selected("method") === "bank";
   const oneCard = !monthly && !cardInput.disabled && cardInput.checked;
   const card = monthly || oneCard;
-  const amount = selected(monthly ? "monthly" : "once");
+  const group = monthly ? "monthly" : "once";
+  const amount = selected(group);
+  const tier = document.querySelector(
+    `input[name="${group}"]:checked + span small`
+  ).textContent.trim();
+  byId("scan-symbol").toggleAttribute("hidden", card || bank);
+  byId("bank-symbol").toggleAttribute("hidden", !bank);
+  byId("card-symbol").toggleAttribute("hidden", !card);
+  byId("payment-caption").textContent = `${tier} · One-time`;
+  byId("payment-caption").hidden = card;
+  byId("pay-amount").textContent = `₱${amount}`;
+  byId("pay-amount").hidden = card;
   for (const id of ["once", "methods"]) byId(id).hidden = monthly;
   for (const id of ["monthly", "monthly-method", "card"]) byId(id).hidden = !monthly;
   byId("transfer").hidden = card;
@@ -116,14 +128,14 @@ function update() {
   payOnce.disabled = true;
   checkout.removeAttribute("href");
   if (card) {
-    updateCardSummary(monthly, amount);
+    updateCardSummary(monthly, amount, tier);
     return;
   }
 
   for (const id of ["billing-example", "card-example", "preview-hint", "hosted-hint"]) {
     byId(id).hidden = true;
   }
-  byId("payment").textContent = `Send ₱${amount} once`;
+  byId("payment").textContent = bank ? "Bank transfer" : "Pay with GCash";
   byId("receiver").textContent = bank ? "GCash account number" : "GCash number";
   byId("bank-amount").textContent = `₱${amount}`;
   const file = `qr-${amount}.png`;
@@ -133,6 +145,10 @@ function update() {
   byId("save").download = `RenderLite-${amount}.png`;
 }
 
+byId("monthly-tag").hidden = Array.from(
+  document.querySelectorAll('input[name="monthly"]')
+).every((option) => monthlyLink(option.value));
+byId("method-tag").hidden = cardsReady;
 if (cardsReady || previewCard) showCardMethod();
 if (cardsReady) byId("use-card").textContent = "Use a card instead";
 if (params.get("plan") === "monthly") {
@@ -163,21 +179,25 @@ byId("switch").addEventListener("click", () => {
 });
 copy.addEventListener("click", async () => {
   const text = copy.querySelector("span");
+  const icon = copy.querySelector("use");
   clearTimeout(timer);
   try {
     await navigator.clipboard.writeText(number);
-    text.textContent = "Number copied";
+    text.textContent = "Copied";
+    icon.setAttribute("href", "../icons.svg#check");
   } catch {
     const range = document.createRange();
     range.selectNodeContents(byId("number"));
     const selection = window.getSelection();
     selection.removeAllRanges();
     selection.addRange(range);
-    text.textContent = "Copy selected number";
+    text.textContent = "Copy selection";
+    icon.setAttribute("href", "../icons.svg#copy");
   }
   byId("status").textContent = text.textContent;
   timer = setTimeout(() => {
     text.textContent = "Copy number";
+    icon.setAttribute("href", "../icons.svg#copy");
   }, 2000);
 });
 update();
