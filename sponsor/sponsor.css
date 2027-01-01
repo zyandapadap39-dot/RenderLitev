@@ -11,22 +11,24 @@ body {
     radial-gradient(#ffdec214 0.8px, transparent 1px) center top / 22px 22px,
     #090a0d;
 }
-body::before,
-body::after {
-  content: "";
+.wave {
   position: absolute;
   right: 0;
   top: var(--offset);
   z-index: -1;
   width: min(45vw, 1160px);
+  height: auto;
   aspect-ratio: 940 / 760;
   background: url("motion.svg") center / contain no-repeat;
   pointer-events: none;
 }
-body::before {
+.wave.is-moving {
+  background-image: none;
+}
+.wave-top {
   mask-image: linear-gradient(90deg, transparent 19%, #000 37%);
 }
-body::after {
+.wave-bottom {
   inset: auto auto max(24%, 205px) 0;
   transform: rotate(180deg);
   mask-image: linear-gradient(transparent 0%, #000 18%);
@@ -37,26 +39,26 @@ footer {
   background: var(--bg);
 }
 @media (max-width: 1340px) {
-  body::before {
+  .wave-top {
     width: 43vw;
     mask-image: linear-gradient(90deg, transparent 26%, black 60%);
   }
-  body::after {
+  .wave-bottom {
     width: 56vw;
   }
 }
 @media (max-width: 1100px) {
-  body::before {
+  .wave-top {
     width: 38vw;
     mask-image: linear-gradient(90deg, transparent 31%, #000 72%);
   }
 }
 @media (max-width: 800px) {
-  body::before {
+  .wave-top {
     width: 41vw;
     mask-image: linear-gradient(90deg, transparent 32%, #000b 82%);
   }
-  body::after {
+  .wave-bottom {
     width: 75vw;
   }
 }
@@ -65,19 +67,19 @@ footer {
     display: block;
     width: fit-content;
   }
-  body::before {
+  .wave-top {
     width: min(69vw, 344px);
     top: calc(var(--offset) + 6px);
     mask-image: linear-gradient(90deg, transparent 32%, black 77%);
   }
-  body::after {
+  .wave-bottom {
     width: min(85%, 340px);
     bottom: 138px;
     opacity: 0.43;
   }
 }
 @media (max-width: 355px) {
-  body::before {
+  .wave-top {
     width: 56vw;
   }
 }

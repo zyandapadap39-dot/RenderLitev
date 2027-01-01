@@ -36,11 +36,23 @@
       crossorigin
     />
     <link rel="stylesheet" href="../style.css" />
-    <link rel="stylesheet" href="sponsor.css?v=4" />
+    <link rel="stylesheet" href="sponsor.css?v=5" />
     <title>Sponsor RenderLite</title>
   </head>
   <body>
     <a class="skip" href="#content">Skip to content</a>
+    <canvas
+      class="wave wave-top"
+      width="940"
+      height="760"
+      aria-hidden="true"
+    ></canvas>
+    <canvas
+      class="wave wave-bottom"
+      width="940"
+      height="760"
+      aria-hidden="true"
+    ></canvas>
     <header class="mast">
       <div class="wrap bar">
         <a href="../" class="brand" aria-label="RenderLite home"
@@ -277,5 +289,6 @@
       </div>
     </footer>
     <script src="sponsor.js?v=3" defer></script>
+    <script src="waves.js" defer></script>
   </body>
 </html>
