@@ -37,7 +37,7 @@
     />
     <link rel="stylesheet" href="../style.css" />
     <link rel="stylesheet" href="sponsor.css?v=10" />
-    <link rel="stylesheet" href="lumi.css?v=2" />
+    <link rel="stylesheet" href="lumi.css?v=3" />
     <title>Sponsor RenderLite</title>
   </head>
   <body>
@@ -99,12 +99,57 @@
           <i></i>
         </div>
         <button class="lumi" type="button" hidden aria-label="Bounce Lumi" aria-keyshortcuts="Escape"
-          title="Tap to bounce Lumi. Hold or press Esc to pause.">
+          title="Tap to bounce or drag Lumi. Hold or press Esc to pause.">
           <span class="lumi-hello" aria-hidden="true">Salamat!
             <svg class="icon" viewBox="0 0 24 24">
               <path d="M12 20.5 4.4 13C-1.7 6.6 6.6-.4 12 6c5.4-6.4 13.7.6 7.6 7L12 20.5Z"/>
             </svg>
           </span>
+          <svg class="lumi-coat" viewBox="0 -20 100 172" aria-hidden="true">
+            <defs>
+              <linearGradient id="lumi-fleece" x1="0" x2="1" y1=".2" y2=".7">
+                <stop stop-color="#ba3014"/><stop offset=".24" stop-color="#ff8346"/>
+                <stop offset=".52" stop-color="#ff5722"/><stop offset=".85" stop-color="#cb2b0e"/>
+                <stop offset="1" stop-color="#ff9350"/>
+              </linearGradient>
+              <radialGradient id="lumi-boot" cx=".33" cy=".24" r=".76">
+                <stop stop-color="#59505a"/><stop offset=".38" stop-color="#292028"/>
+                <stop offset=".85" stop-color="#160f15"/><stop offset="1" stop-color="#612e23"/>
+              </radialGradient>
+              <linearGradient id="lumi-trim" x2="0" y2="1">
+                <stop stop-color="#fff9e4"/><stop offset="1" stop-color="#ed995c"/>
+              </linearGradient>
+              <g id="lumi-leg">
+                <path fill="#972309" d="M34 117h12l1 21-15 1z"/>
+                <path fill="url(#lumi-boot)" d="M32 130q6-3 14 1l1 10q0 6-5 6H29q-6-1-5-6t8-6z"/>
+                <path fill="url(#lumi-trim)" d="M30 128q10-2 17 0v5q-9-2-17 0z"/>
+                <path stroke="#ffad6c" stroke-width="1.6" d="M26 145q7 2 19 0"/>
+              </g>
+              <g id="lumi-sleeve">
+                <ellipse fill="url(#lumi-boot)" cx="19" cy="117" rx="7" ry="8"/>
+                <path fill="url(#lumi-fleece)" d="M41 86Q24 83 16 106l-1 5 12 4 14-15Z"/>
+                <path fill="url(#lumi-trim)" d="m15 107 13 5-2 5-13-5z"/>
+              </g>
+            </defs>
+            <!-- Pinched fabric tapers to the pointer, with the hood behind the fur. -->
+            <path fill="url(#lumi-fleece)" d="M46-15Q50-20 54-15Q56 0 76 21L25 26Q45 0 46-15"/>
+            <path fill="#932106" opacity=".65" d="M46-12 36 17l10-4 3-21 6 24 6-4-9-23z"/>
+            <path fill="none" stroke="#ffb675" stroke-width="2" stroke-linecap="round" d="m49-14-6 20m9-18 5 11"/>
+            <path d="M46-15q4-3 8 0" fill="none" stroke="#ffe2b0" stroke-width="2.2"/>
+            <g class="lumi-feet">
+              <use href="#lumi-leg"/>
+              <g transform="translate(100 0) scale(-1 1)"><use href="#lumi-leg"/></g>
+            </g>
+            <g class="lumi-arms">
+              <use href="#lumi-sleeve"/>
+              <g transform="translate(100 0) scale(-1 1)"><use href="#lumi-sleeve"/></g>
+            </g>
+            <path fill="url(#lumi-fleece)" d="M32 83Q26 98 29 122Q46 130 71 122Q74 98 68 83Z"/>
+            <path fill="#792408" opacity=".55" d="M29 91q21 15 42 0l-3-8H32z"/>
+            <path fill="none" stroke="#ffb369" stroke-width="2.7" d="M30 121q22 7 40 0"/>
+            <path stroke="#fff2cb" stroke-width="2.5" stroke-linecap="round" d="M39 94l-1 11m23-11 1 11"/>
+            <path fill="#fff5db" d="m46 101 11 6.5L46 114z"/>
+          </svg>
           <span class="lumi-body" aria-hidden="true">
             <img src="lumi.webp" alt="" width="336" height="336" draggable="false" />
             <svg viewBox="0 0 100 100" fill="none">
@@ -118,6 +163,17 @@
                 <path class="lumi-nap" stroke="#ffe8cb" stroke-width="2.8"
                   d="M34 53q4.3 4 8.6 0m14.8 0q4.3 4 8.6 0" />
                 <path class="lumi-smile" stroke="#ffeca9" stroke-width="2.4" d="M46 57.5q4 5 8 0" />
+                <g class="lumi-held">
+                  <g fill="#fff5d8">
+                    <ellipse cx="39" cy="51" rx="5.6" ry="6.8"/>
+                    <ellipse cx="61" cy="51" rx="5.6" ry="6.8"/>
+                  </g>
+                  <g fill="#231521">
+                    <circle cx="39" cy="49.8" r="3.7"/><circle cx="61" cy="49.8" r="3.7"/>
+                  </g>
+                  <path stroke="#fff" stroke-width="2.4" d="M40 48.6h.1m21.9 0h.1"/>
+                  <path stroke="#ffe8b9" stroke-width="2.1" d="M47 60q3-3 6 0"/>
+                </g>
                 <g class="lumi-shock" stroke="#fff4cd" stroke-width="3.1">
                   <path d="m35 47 7 4-7 4m30-8-7 4 7 4" />
                   <ellipse cx="50" cy="58" rx="3" ry="3.8" stroke-width="2.4" />
@@ -446,6 +502,6 @@
     </footer>
     <script src="sponsor.js?v=8" defer></script>
     <script src="waves.js" defer></script>
-    <script src="lumi.js?v=2" defer></script>
+    <script src="lumi.js?v=3" defer></script>
   </body>
 </html>

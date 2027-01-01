@@ -10,8 +10,8 @@
 
   let spots = [], current, flight, nextTrip, mood, gaze, layout, scrollEnd;
   let asleep = false;
-  let pending;
-  const quiet = () => asleep || reduced.matches || document.hidden;
+  let pending, grip;
+  const quiet = () => grip?.dragging || asleep || reduced.matches || document.hidden;
   const held = () => pet.matches(":focus-visible, :active") ||
     (matchMedia("(hover: hover)").matches && pet.matches(":hover"));
 
@@ -148,7 +148,7 @@
   }
 
   function smile() {
-    if (asleep || pet.classList.contains("flung")) return;
+    if (asleep || grip?.dragging || pet.classList.contains("flung")) return;
     clearTimeout(mood);
     pet.classList.add("happy");
     mood = setTimeout(() => pet.classList.remove("happy"), 1450);
@@ -159,6 +159,7 @@
     if (layout) return;
     layout = requestAnimationFrame(() => {
       layout = 0;
+      if (grip?.dragging) return;
       spots = measure();
       const requested = pending;
       pending = null;
@@ -186,11 +187,12 @@
 
   // A tap sends Lumi across an open strip of the page. A short wind-up,
   // one tumbling arc and two smaller hops give the landing some weight.
-  function bounce() {
-    if (!current) return;
+  function bounce(drop) {
+    if (!current || grip?.dragging) return;
+    boing();
     const rect = pet.getBoundingClientRect();
     const origin = intro.getBoundingClientRect();
-    const start = { ...current, x: rect.left + rect.width/2 - origin.left,
+    const start = drop?.start || { ...current, x: rect.left + rect.width/2 - origin.left,
       y: rect.top + rect.height/2 - origin.top };
     const moving = flight?.playState === "running";
     const firstPose = getComputedStyle(pet).transform;
@@ -210,8 +212,8 @@
 
     const others = spots.filter(p => p.name !== current.name && visible(p));
     const across = others.find(p => p.lane === current.lane);
-    let end = across || others[0] || current;
-    if (current.range) {
+    let end = drop?.end || across || others[0] || current;
+    if (!drop && current.range) {
       const [a, b] = current.range;
       end = { ...current, x: start.x > (a + b) / 2 ? a : b };
     }
@@ -274,37 +276,135 @@
     clearTimeout(mood);
     pet.classList.remove("happy");
     pet.classList.toggle("asleep", asleep);
-    pet.title = asleep ? "Wake Lumi" : "Tap to bounce Lumi. Hold or press Esc to pause.";
+    pet.title = asleep ? "Wake Lumi" : "Tap to bounce or drag Lumi. Hold or press Esc to pause.";
     pet.setAttribute("aria-label", asleep ? "Wake Lumi" : "Bounce Lumi");
     face.style.transform = "";
     schedule();
   }
 
+  // A single short sample includes a softer echo for each landing. Replay
+  // from the start rather than stacking sounds when tapped in quick succession.
+  const spring = new Audio("lumi-boing.mp3");
+  spring.preload = "auto";
+  function boing() {
+    if (document.hidden) return;
+    try {
+      spring.currentTime = 0;
+      spring.play().catch(() => {});
+    } catch {
+      // Sound may be disabled. The animation can still run.
+    }
+  }
+
+  const clamp = (n, min, max) => Math.max(min, Math.min(max, n));
+
+  // Swing about the pinched hood. Horizontal movement gives Lumi a kick,
+  // then gravity and damping bring the body back under the pointer.
+  function swing(now, final = false) {
+    const g = grip;
+    if (!g?.dragging) return;
+    const dt = clamp((now - g.time) / 1000, .001, .034);
+    g.time = now;
+    g.speed += (g.x - g.lastX) * 2.3 - (68 * g.angle + 8.6 * g.speed) * dt;
+    g.speed = clamp(g.speed, -370, 370);
+    g.angle = reduced.matches ? 0 : clamp(g.angle + g.speed * dt, -40, 40);
+    g.lastX = g.x;
+    const side = Math.sin(g.angle * Math.PI / 180) * g.size;
+    // Leave room for the swinging feet and the squash on release.
+    const pad = .65 * g.size + 2;
+    const x = clamp(g.x, pad + Math.max(0, side * 1.2),
+      document.documentElement.clientWidth - pad + Math.min(0, side * 1.2));
+    const y = clamp(g.y, 4, innerHeight - g.size * 1.68 - 4);
+    pet.style.transform = `translate3d(${x}px,${y}px,0) rotate(${g.angle}deg) scale(${g.size/100}) translate(-50%,17%)`;
+    if (!final && Math.abs(g.angle) + Math.abs(g.speed) > .05) {
+      g.frame = requestAnimationFrame(swing);
+    } else {
+      g.frame = 0;
+    }
+  }
+
   function bindPlay() {
-    let hold, longPress = false;
+    let skipClick = false;
     pet.addEventListener("pointerdown", event => {
-      if (!event.isPrimary || event.button !== 0) return;
-      longPress = false;
+      if (!event.isPrimary || event.button !== 0 || grip) return;
+      skipClick = false;
       if (flight?.playState === "running") flight.pause();
       pet.setPointerCapture(event.pointerId);
-      hold = setTimeout(() => {
-        longPress = true;
+      const x = event.clientX, y = event.clientY;
+      grip = { id: event.pointerId, x, y, lastX: x, angle: 0, speed: 0, dragging: false };
+      grip.hold = setTimeout(() => {
+        skipClick = true;
         setSleep(!asleep);
       }, 560);
     });
-    function release() {
-      clearTimeout(hold);
-      if (flight?.playState === "paused") flight.play();
+
+    pet.addEventListener("pointermove", event => {
+      const g = grip;
+      if (!g || event.pointerId !== g.id) return;
+      if (!g.dragging) {
+        if (Math.hypot(event.clientX - g.x, event.clientY - g.y) < 8) return;
+        clearTimeout(g.hold);
+        clearTimeout(nextTrip);
+        clearTimeout(scrollEnd);
+        skipClick = true;
+        g.dragging = true;
+        setSleep(false);
+        g.size = clamp(current.s, innerWidth < 600 ? 72 : 82, 100);
+        g.time = performance.now() - 16;
+        pet.classList.add("carrying");
+      }
+      g.x = event.clientX;
+      g.y = event.clientY;
+      if (!g.frame) g.frame = requestAnimationFrame(swing);
+    });
+
+    function release(event) {
+      const g = grip;
+      if (!g || (event.pointerId != null && event.pointerId !== g.id)) return;
+      clearTimeout(g.hold);
+      cancelAnimationFrame(g.frame);
+      // A quick flick can end before the next animation frame.
+      if (g.dragging && event.type === "pointerup") {
+        g.x = event.clientX;
+        g.y = event.clientY;
+        swing(performance.now(), true);
+      }
+      grip = null;
+      if (!g.dragging) {
+        if (flight?.playState === "paused") flight.play();
+        return;
+      }
+      const rect = pet.getBoundingClientRect();
+      const origin = intro.getBoundingClientRect();
+      const start = {x: rect.left + rect.width/2 - origin.left,
+        y: rect.top + rect.height/2 - origin.top, s: g.size, lane: "held"};
+      pet.classList.remove("carrying");
+      // Release to a nearby open spot, never onto a payment control or QR.
+      spots = measure();
+      const nearest = spots.filter(visible).sort((a,b) =>
+        Math.hypot(a.x - start.x, a.y - start.y) - Math.hypot(b.x - start.x, b.y - start.y)
+      )[0] || spots[0];
+      if (event.type !== "pointerup" || reduced.matches || !nearest) {
+        fly(nearest, true);
+        schedule();
+        if (event.type === "pointerup") { boing(); smile(); }
+        return;
+      }
+      pet.style.transform = pose(start, 1, g.angle);
+      bounce({ start, end: nearest });
     }
-    pet.addEventListener("lostpointercapture", release);
-    pet.addEventListener("pointercancel", release);
-    pet.addEventListener("pointerup", release);
+    for (const type of ["pointerup", "pointercancel", "lostpointercapture"]) {
+      pet.addEventListener(type, release);
+    }
+    window.addEventListener("blur", release);
     pet.addEventListener("contextmenu", event => event.preventDefault());
-    pet.addEventListener("keydown", event => {
-      if (event.key === "Escape" && !event.repeat) setSleep(!asleep);
+    window.addEventListener("keydown", event => {
+      if (event.key !== "Escape" || event.repeat) return;
+      if (grip) release(event);
+      else if (event.target === pet) setSleep(!asleep);
     });
     pet.addEventListener("click", event => {
-      if (longPress && event.detail) return;
+      if (skipClick && event.detail) return;
       if (asleep) setSleep(false);
       bounce();
     });
@@ -324,7 +424,7 @@
       }, 180);
     }, {passive:true});
 
-    // Gaze is local to the face. Touch input is left to the page.
+    // Gaze is local to the face and independent of touch dragging.
     document.addEventListener("pointermove", e => {
       if (e.pointerType !== "mouse" || quiet() || pet.classList.contains("flung") || gaze) return;
       gaze = requestAnimationFrame(() => {
@@ -349,7 +449,7 @@
     reduced.addEventListener("change", () => {
       stopFlight();
       face.style.transform = "";
-      if (reduced.matches) fly(spots[0], true);
+      if (reduced.matches && !grip?.dragging) fly(spots[0], true);
       schedule();
     });
     document.addEventListener("visibilitychange", () => schedule());

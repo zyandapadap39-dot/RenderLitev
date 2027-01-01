@@ -8,7 +8,8 @@
   height: 100px;
   border-radius: 50%;
   transform-origin: 0 0;
-  touch-action: manipulation;
+  cursor: grab;
+  touch-action: none;
   user-select: none;
   -webkit-user-select: none;
   -webkit-touch-callout: none;
@@ -80,7 +81,7 @@
   display: none;
 }
 @media (prefers-reduced-motion: no-preference) {
-  .lumi:not(.asleep):not(.flung) .lumi-body {
+  .lumi:not(.asleep):not(.flung):not(.carrying) .lumi-body {
     animation: lumi-float 4.6s ease-in-out infinite;
   }
   .lumi:not(.asleep) .lumi-open {
@@ -116,4 +117,46 @@
   28% { transform: rotate(4deg) scale(1.15); opacity: 1; }
   60% { transform: scale(.88); opacity: 1; }
   100% { transform: translate(3px,-5px) scale(.7); opacity: 0; }
+}
+
+/* Only the mascot captures touch drags. The rest of the page scrolls normally. */
+.lumi-coat, .lumi-held { display: none; }
+.lumi.carrying {
+  position: fixed;
+  cursor: grabbing;
+  z-index: 12;
+  pointer-events: auto;
+}
+.lumi.carrying .lumi-coat {
+  display: block;
+  position: absolute;
+  top: -20%;
+  left: 0;
+  width: 100%;
+  height: 172%;
+  pointer-events: none;
+  filter: drop-shadow(0 5px 4px #1d080849);
+}
+.lumi.carrying .lumi-body {
+  animation: none;
+  transform: scale(.96, 1.04);
+}
+.lumi.carrying .lumi-open, .lumi.carrying .lumi-smile { visibility: hidden; }
+.lumi.carrying .lumi-held { display: inline; }
+@media (prefers-reduced-motion: no-preference) {
+  .lumi.carrying .lumi-feet use, .lumi.carrying .lumi-arms use {
+    transform-box: fill-box;
+    transform-origin: 65% 8%;
+    animation: lumi-kick .34s ease-in-out infinite alternate;
+  }
+  .lumi.carrying .lumi-feet g use { animation-delay: -.34s; }
+  .lumi.carrying .lumi-arms use {
+    animation-duration: .47s;
+    animation-delay: -.24s;
+  }
+  .lumi.carrying .lumi-arms g use { animation-delay: -.61s; }
+}
+@keyframes lumi-kick {
+  from { transform: rotate(-13deg); }
+  to { transform: rotate(18deg); }
 }
