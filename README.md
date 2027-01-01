@@ -108,28 +108,18 @@ Studio, the CLI and the AI Skill use the same renderer. Start a scene with a cod
 
 <table>
   <tr>
-    <td width="50%" valign="top">
+    <td width="43.2%" valign="top">
       <a href="https://zyandapadap39-dot.github.io/RenderLitev/media/palaisdaan.mp4">
         <picture>
           <source media="(prefers-reduced-motion: reduce)" srcset="docs/media/palaisdaan-still.webp">
-          <img src="docs/media/palaisdaan.webp" width="270" alt="Watch Palaisdaan. A stickman digs a backyard pond and fills it with tilapia.">
+          <img src="docs/media/palaisdaan.webp" width="100%" alt="Watch Palaisdaan. A stickman digs a backyard pond and fills it with tilapia.">
         </picture>
       </a>
       <br>
       <strong><a href="https://zyandapadap39-dot.github.io/RenderLitev/media/palaisdaan.mp4">Palaisdaan · 1:25</a></strong><br>
-      Tagalog narration, captions, moving 3D camera.
+      3D short with Tagalog audio and captions.
     </td>
-    <td width="50%" valign="top">
-      <a href="https://zyandapadap39-dot.github.io/RenderLitev/play/">
-        <img src="docs/media/court.jpg" width="100%" alt="The same basketball mid-bounce on a sunset court and under a starry sky.">
-      </a>
-      <br>
-      <strong><a href="https://zyandapadap39-dot.github.io/RenderLitev/play/">Midnight Court · live editor</a></strong><br>
-      Sunset or night, your title, three aspect ratios.
-    </td>
-  </tr>
-  <tr>
-    <td width="50%" valign="top">
+    <td width="56.8%" valign="top">
       <a href="skills/pinoy-sad-story-shorts/SKILL.md">
         <img src="docs/media/pinoy-sad-story-shorts.webp" width="100%" alt="Mga eksena ng mag-ina sa bahay, sa tindahan at sa paliparan.">
       </a>
@@ -137,13 +127,25 @@ Studio, the CLI and the AI Skill use the same renderer. Start a scene with a cod
       <strong><a href="#pinoy-sad-story-shorts">Pinoy Sad Story Shorts</a></strong><br>
       Vertical story scenes for an AI agent.
     </td>
-    <td width="50%" valign="top">
+  </tr>
+  <tr>
+    <td colspan="2" valign="top">
       <a href="https://zyandapadap39-dot.github.io/RenderLitev/#showcase">
         <img src="docs/media/scenes.jpg" width="100%" alt="Six RenderLite scenes: Saturn, kinetic type, an exploded turbine, gears, a helix and a moonlit basketball court.">
       </a>
       <br>
       <strong><a href="#examples">Scene library</a></strong><br>
-      Orbit, turbine, helix, gears, kinetic type.
+      Saturn, kinetic type, turbine, gears, helix and Midnight Court.
+    </td>
+  </tr>
+  <tr>
+    <td colspan="2" valign="top">
+      <a href="https://zyandapadap39-dot.github.io/RenderLitev/play/">
+        <img src="docs/media/court.jpg" width="100%" alt="The same basketball mid-bounce on a sunset court and under a starry sky.">
+      </a>
+      <br>
+      <strong><a href="https://zyandapadap39-dot.github.io/RenderLitev/play/">Midnight Court · live editor</a></strong><br>
+      Sunset or night, your title, three aspect ratios.
     </td>
   </tr>
 </table>
