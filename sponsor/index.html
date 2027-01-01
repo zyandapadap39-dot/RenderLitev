@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#090a0c" />
+    <meta name="theme-color" content="#131315" />
     <meta
       name="description"
       content="Support RenderLite with a one-time contribution from GCash or your bank, or view monthly card plans."
@@ -36,7 +36,7 @@
       crossorigin
     />
     <link rel="stylesheet" href="../style.css" />
-    <link rel="stylesheet" href="sponsor.css?v=6" />
+    <link rel="stylesheet" href="sponsor.css?v=7" />
     <title>Sponsor RenderLite</title>
   </head>
   <body>
@@ -87,14 +87,13 @@
     <main id="content" class="wrap sponsor">
       <h1>Sponsor <span>RenderLite</span></h1>
       <p class="support-intro">
-        Your support helps Zyan improve the editor, publish new animation
-        examples and keep RenderLite free.
+        Help Zyan build new animation tools and keep RenderLite free.
       </p>
       <div class="support">
         <section class="plans" aria-label="Sponsorship options">
           <div id="choices" hidden>
             <fieldset id="frequency">
-              <legend>How often?</legend>
+              <legend class="sr">Choose a sponsorship schedule</legend>
               <div class="options">
                 <label
                   ><input
@@ -102,11 +101,11 @@
                     name="plan"
                     value="one-time"
                     checked
-                  /><span>One-time</span></label
+                  /><span>One-time<small>From ₱50</small></span></label
                 >
                 <label
                   ><input type="radio" name="plan" value="monthly" /><span
-                    >Monthly</span
+                    >Monthly<small>From ₱100 / month</small></span
                   ></label
                 >
               </div>
@@ -149,28 +148,90 @@
                 >
               </div>
             </fieldset>
+            <!-- These examples are text, never inputs. Live billing is handled off-site. -->
+            <div id="billing-example" class="example" hidden>
+              <h2>
+                Billing information
+                <span class="preview-tag">Preview only</span>
+              </h2>
+              <p class="sr">These sample fields are disabled. No billing data is collected.</p>
+              <div class="samples" aria-hidden="true">
+                <div>Full name<span>Name on card</span></div>
+                <div>
+                  Country or region
+                  <span class="region">Philippines
+                    <svg class="icon"><use href="../icons.svg#chevron"></use></svg>
+                  </span>
+                </div>
+                <div>Billing address<span>Street address</span></div>
+              </div>
+            </div>
             <fieldset id="methods">
               <legend>Payment method</legend>
               <div class="options">
-                <label
-                  ><input
-                    type="radio"
-                    name="method"
-                    value="gcash"
-                    checked
-                  /><span>GCash</span></label
-                >
-                <label
-                  ><input type="radio" name="method" value="bank" /><span
-                    >Bank transfer</span
-                  ></label
-                >
+                <label>
+                  <input type="radio" name="method" value="gcash" checked />
+                  <span>
+                    <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                      <path d="M19 8V5a2 2 0 0 0-2-2H6a3 3 0 0 0 0 6h14a1 1 0 0 1 1 1v9a2 2 0 0 1-2 2H6a3 3 0 0 1-3-3V6"/>
+                      <path d="M21 13h-5a2 2 0 0 0 0 4h5"/>
+                    </svg>
+                    GCash
+                  </span>
+                </label>
+                <label>
+                  <input type="radio" name="method" value="bank" />
+                  <span>
+                    <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                      <path d="M2 8l10-6 10 6v1H2V8zm3 4v6m5-6v6m4-6v6m5-6v6M2 21h20"/>
+                    </svg>
+                    Bank transfer
+                  </span>
+                </label>
                 <label id="card-option" hidden>
                   <input type="radio" name="method" value="card" disabled />
-                  <span>Card</span>
+                  <span>
+                    <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                      <rect x="2" y="4" width="20" height="16" rx="3"/>
+                      <path d="M2 9h20M6 15h4"/>
+                    </svg>
+                    Card
+                  </span>
                 </label>
               </div>
             </fieldset>
+            <div id="monthly-method" class="example" hidden>
+              <h2>Payment method</h2>
+              <div>
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                  <rect x="2" y="4" width="20" height="16" rx="3"/>
+                  <path d="M2 9h20M6 15h4"/>
+                </svg>
+                Credit or debit card
+              </div>
+            </div>
+            <div id="card-example" class="samples" aria-hidden="true" hidden>
+              <div>
+                Card number
+                <span>
+                  •••• &nbsp;•••• &nbsp;•••• &nbsp;••••
+                  <svg class="icon" viewBox="0 0 24 24">
+                    <rect x="2" y="4" width="20" height="16" rx="3"/>
+                    <path d="M2 9h20M6 15h4"/>
+                  </svg>
+                </span>
+              </div>
+              <div>Expiration date<span>MM / YY</span></div>
+              <div>
+                Security code
+                <span>CVC
+                  <svg class="icon" viewBox="0 0 24 24">
+                    <rect x="2" y="4" width="20" height="16" rx="3"/>
+                    <path d="M2 9h20M6 14h5m3 0h.1m2 0h.1m2 0h.1"/>
+                  </svg>
+                </span>
+              </div>
+            </div>
           </div>
           <div id="transfer" class="transfer">
             <p id="receiver">GCash number</p>
@@ -183,30 +244,16 @@
             </button>
             <span id="status" class="sr" role="status"></span>
           </div>
-          <div id="one-time-card" class="billing" hidden>
-            <h2>Credit or debit card</h2>
-            <p id="card-notice"></p>
-            <button
-              class="btn primary"
-              type="button"
-              id="pay-once"
-              aria-describedby="card-notice"
-              disabled
-            >
-              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
-                <rect x="4" y="10" width="16" height="12" rx="3" />
-                <path d="M7 10V7a5 5 0 0 1 10 0v3M12 15v2" />
-              </svg>
-              <span>Pay ₱50 by card</span>
-            </button>
-          </div>
-          <div id="billing" class="billing" hidden>
-            <h2>Card only</h2>
-            <p id="terms">
-              Monthly sponsorships will renew automatically. Sponsors will
-              receive an email two days before each renewal.
-            </p>
-          </div>
+          <p class="fine-print" id="preview-hint" hidden>
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+              <rect x="5" y="10" width="14" height="11" rx="2" />
+              <path d="M8 10V7a4 4 0 0 1 8 0v3M12 15v1" />
+            </svg>
+            Preview only. These fields don’t accept payment details.
+          </p>
+          <p class="fine-print" id="hosted-hint" hidden>
+            Enter your billing and card details on the payment provider’s checkout page.
+          </p>
           <noscript
             >Enable JavaScript to choose a different amount or see other payment
             options.</noscript
@@ -249,52 +296,59 @@
               </li>
             </ol>
             <p>This transfer goes to the same GCash wallet.</p>
-            <button type="button" id="use-card" class="btn secondary" hidden>
+            <button type="button" id="use-card" class="text-action" hidden>
               Preview card checkout
             </button>
           </div>
-          <div id="card-summary" class="panel" hidden>
-            <div class="support-card" aria-hidden="true">
-              <div class="card-brand">RenderLite</div>
-              <div>
-                <span id="card-tier"></span>
-                <strong id="card-total"></strong>
+          <div id="card-summary" hidden>
+            <dl class="breakdown">
+              <div><dt>Sponsorship</dt><dd id="card-tier"></dd></div>
+              <div><dt>Billing</dt><dd id="cycle"></dd></div>
+              <div><dt>Payment method</dt><dd>Card</dd></div>
+              <div class="total" aria-live="polite" aria-atomic="true">
+                <dt id="total-label">Total</dt>
+                <dd><span id="card-total"></span>.00</dd>
               </div>
+            </dl>
+            <div class="note">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                <circle cx="12" cy="12" r="9.25" />
+                <path d="M12 11v5m0-9v.4"/>
+              </svg>
+              <p id="terms"></p>
             </div>
-            <p>One payment only. No automatic renewal.</p>
-          </div>
-          <div id="card" class="panel" hidden>
-            <svg
-              width="74"
-              height="52"
-              viewBox="0 0 74 52"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="2.5"
-              aria-hidden="true"
-            >
-              <rect x="2" y="2" width="70" height="48" rx="8" />
-              <path d="M2 16h70M13 37h14m5 0h6" />
-            </svg>
-            <div class="panel" id="pending">
-              <strong>Monthly checkout is coming soon</strong>
-              <p>
-                Stripe checkout is not open yet. You can still make a one-time
-                contribution.
-              </p>
-              <button class="btn secondary" type="button" id="switch">
-                View one-time options
+            <div id="one-time-card" hidden>
+              <p id="card-notice"></p>
+              <button
+                class="btn primary"
+                type="button"
+                id="pay-once"
+                aria-describedby="card-notice"
+                disabled
+              >
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                  <rect x="5" y="10" width="14" height="11" rx="2" />
+                  <path d="M8 10V7a4 4 0 0 1 8 0v3M12 15v1" />
+                </svg>
+                <span>Pay ₱50 by card</span>
               </button>
             </div>
-            <div class="panel" id="ready" hidden>
-              <p>
-                Review the amount and enter your card details on Stripe. Your
-                first payment is due at checkout.
-              </p>
-              <a class="btn primary" id="checkout" rel="noreferrer"
-                >Continue to Stripe ↗</a
-              >
+            <div id="card" hidden>
+              <div id="pending">
+                <p>Monthly payments aren’t available yet. You can still make a one-time contribution.</p>
+                <button class="btn primary" type="button" id="subscribe" disabled>
+                  Subscribe
+                </button>
+              </div>
+              <div id="ready" hidden>
+                <p>Review your subscription on Stripe. Your first payment is due at checkout.</p>
+                <a class="btn primary" id="checkout" rel="noreferrer"
+                  >Continue to Stripe ↗</a>
+              </div>
             </div>
+            <button type="button" class="text-action" id="switch" hidden>
+              View one-time options
+            </button>
           </div>
         </section>
       </div>
@@ -322,7 +376,7 @@
         </div>
       </div>
     </footer>
-    <script src="sponsor.js?v=4" defer></script>
+    <script src="sponsor.js?v=5" defer></script>
     <script src="waves.js" defer></script>
   </body>
 </html>

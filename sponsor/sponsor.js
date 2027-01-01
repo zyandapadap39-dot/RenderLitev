@@ -42,41 +42,34 @@ const payOnce = byId("pay-once");
 const cardInput = byId("card-option").querySelector("input");
 const params = new URLSearchParams(location.search);
 const previewCard = params.get("method") === "card";
-const cardLinks = Array.from(document.querySelectorAll('input[name="once"]'),
+const cardLinks = Array.from(
+  document.querySelectorAll('input[name="once"]'),
   (option) => cardLink(option.value)
 );
-const cardsReady = cardLinks.every(Boolean) && new Set(cardLinks).size === cardLinks.length;
-const showCards = cardsReady || previewCard;
-byId("card-option").hidden = !showCards;
-if (cardsReady) byId("use-card").textContent = "Use a card instead";
-cardInput.disabled = !showCards;
-byId("methods").querySelector(".options").classList.toggle("with-card", showCards);
+const cardsReady =
+  cardLinks.every(Boolean) && new Set(cardLinks).size === cardLinks.length;
 let timer;
 
-function update() {
-  const monthly = selected("plan") === "monthly";
-  const bank = !monthly && selected("method") === "bank";
-  const oneCard = !monthly && showCards && cardInput.checked;
-  const amount = selected(monthly ? "monthly" : "once");
-  for (const id of ["once", "methods"]) byId(id).hidden = monthly;
-  for (const id of ["monthly", "billing", "card"]) byId(id).hidden = !monthly;
-  byId("transfer").hidden = monthly || oneCard;
-  byId("one-time-card").hidden = !oneCard;
-  byId("card-summary").hidden = !oneCard;
-  byId("use-card").hidden = !bank || !showCards;
-  byId("bank").hidden = !bank;
-  byId("gcash").hidden = monthly || bank || oneCard;
-  byId("status").textContent = "";
-  byId("payment").textContent = monthly
-    ? `₱${amount} per month`
-    : oneCard
-      ? "One-time sponsorship"
-      : `Send ₱${amount} once`;
-  payOnce.disabled = true;
-  checkout.removeAttribute("href");
+function showCardMethod() {
+  byId("card-option").hidden = false;
+  cardInput.disabled = false;
+}
+
+function updateCardSummary(monthly, amount) {
+  const group = monthly ? "monthly" : "once";
+  const tier = document.querySelector(
+    `input[name="${group}"]:checked + span small`
+  );
+  byId("card-tier").textContent = tier.textContent;
+  byId("cycle").textContent = monthly ? "Monthly" : "One-time";
+  byId("card-total").textContent = `₱${amount}`;
+  byId("total-label").textContent = monthly ? "Monthly total" : "Total";
+  byId("payment").textContent = "Sponsorship summary";
+
+  let available;
   if (monthly) {
     const link = billing.links[amount];
-    const available =
+    available =
       billing.renewalNoticeDays === 2 &&
       /^https:\/\/buy\.stripe\.com\/[a-zA-Z0-9]+$/.test(link);
     byId("ready").hidden = !available;
@@ -84,23 +77,53 @@ function update() {
     if (available) checkout.href = link;
     byId("terms").textContent = available
       ? `Your card will be charged ₱${amount} each month. You'll receive an email two days before each renewal.`
-      : "Monthly sponsorships will renew automatically. Sponsors will receive an email two days before each renewal.";
-    return;
-  }
-
-  if (oneCard) {
-    byId("card-tier").textContent = document.querySelector(
-      'input[name="once"]:checked + span small'
-    ).textContent;
-    byId("card-total").textContent = `₱${amount}`;
+      : "Planned monthly billing includes an email reminder two days before each automatic renewal.";
+    byId("subscribe").textContent = `Subscribe for ₱${amount} / month`;
+  } else {
+    available = cardsReady && Boolean(cardLink(amount));
+    payOnce.disabled = !available;
     payOnce.querySelector("span").textContent = `Pay ₱${amount} by card`;
-    payOnce.disabled = !(cardsReady && cardLink(amount));
-    byId("card-notice").textContent = payOnce.disabled
-      ? "Preview only. Card payments aren’t available yet. You can use GCash or bank transfer now."
-      : "Enter your card details and confirm the amount on the payment provider’s secure checkout page.";
+    byId("terms").textContent = "This is a one-time contribution. There’s no automatic renewal.";
+    byId("card-notice").textContent = available
+      ? "Review the amount and confirm your payment at checkout."
+      : "Card payments aren’t available yet. You can sponsor RenderLite with GCash or a bank transfer.";
+  }
+
+  // Preview fields are static illustrations. Never show them in an active checkout.
+  for (const id of ["billing-example", "card-example", "preview-hint"]) {
+    byId(id).hidden = available;
+  }
+  byId("hosted-hint").hidden = !available;
+  byId("switch").hidden = available;
+  byId("switch").textContent = monthly ? "View one-time options" : "Switch to GCash";
+}
+
+function update() {
+  const monthly = selected("plan") === "monthly";
+  const bank = !monthly && selected("method") === "bank";
+  const oneCard = !monthly && !cardInput.disabled && cardInput.checked;
+  const card = monthly || oneCard;
+  const amount = selected(monthly ? "monthly" : "once");
+  for (const id of ["once", "methods"]) byId(id).hidden = monthly;
+  for (const id of ["monthly", "monthly-method", "card"]) byId(id).hidden = !monthly;
+  byId("transfer").hidden = card;
+  byId("one-time-card").hidden = !oneCard;
+  byId("card-summary").hidden = !card;
+  byId("use-card").hidden = !bank;
+  byId("bank").hidden = !bank;
+  byId("gcash").hidden = card || bank;
+  byId("status").textContent = "";
+  payOnce.disabled = true;
+  checkout.removeAttribute("href");
+  if (card) {
+    updateCardSummary(monthly, amount);
     return;
   }
 
+  for (const id of ["billing-example", "card-example", "preview-hint", "hosted-hint"]) {
+    byId(id).hidden = true;
+  }
+  byId("payment").textContent = `Send ₱${amount} once`;
   byId("receiver").textContent = bank ? "GCash account number" : "GCash number";
   byId("bank-amount").textContent = `₱${amount}`;
   const file = `qr-${amount}.png`;
@@ -110,6 +133,8 @@ function update() {
   byId("save").download = `RenderLite-${amount}.png`;
 }
 
+if (cardsReady || previewCard) showCardMethod();
+if (cardsReady) byId("use-card").textContent = "Use a card instead";
 if (params.get("plan") === "monthly") {
   document.querySelector('input[value="monthly"]').checked = true;
 } else if (previewCard) {
@@ -117,9 +142,12 @@ if (params.get("plan") === "monthly") {
 }
 document.querySelector(".plans").addEventListener("change", update);
 byId("use-card").addEventListener("click", () => {
+  showCardMethod();
   cardInput.checked = true;
   update();
-  cardInput.focus();
+  cardInput.focus({ preventScroll: true });
+  const target = cardsReady ? "methods" : "billing-example";
+  byId(target).scrollIntoView({ block: "nearest" });
 });
 payOnce.addEventListener("click", () => {
   if (!cardsReady || selected("plan") !== "one-time" || !cardInput.checked) return;
@@ -127,10 +155,11 @@ payOnce.addEventListener("click", () => {
   if (link) location.assign(link);
 });
 byId("switch").addEventListener("click", () => {
-  const once = document.querySelector('input[value="one-time"]');
-  once.checked = true;
+  const next = selected("plan") === "monthly" ? "one-time" : "gcash";
+  const input = document.querySelector(`input[value="${next}"]`);
+  input.checked = true;
   update();
-  once.focus();
+  input.focus();
 });
 copy.addEventListener("click", async () => {
   const text = copy.querySelector("span");
