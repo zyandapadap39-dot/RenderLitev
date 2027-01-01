@@ -1,0 +1,19 @@
+[hook] Kapag pinaandar mo ang aerator sa tamang oras, hindi ka magigising sa lumulutang na tilapia.
+[p1] Pero silipin mo ang pond mo bandang alas-singko ng umaga: hinihingal ang mga isda sa ibabaw. Sa gabi, walang araw, kaya tigil ang lumot sa paggawa ng oxygen, pero tuloy ang paghinga ng isda, lumot at bacteria. Pagdating ng madaling-araw, halos ubos na.
+[f1] Kaya maglagay ka ng paddlewheel. Tumatalsik ang tubig sa hangin at sumasama ang oxygen pabalik. Parang pinapaypayan mo ang pond.
+[t1] Yan ang tinatawag na AERATION.
+[p2] Pero kung buong araw itong bukas, mga walong libo't apat na raang piso kada buwan ang kuryente.
+[f2] Kaya paandarin lang mula alas-diyes ng gabi hanggang alas-sais ng umaga. Sa araw, ang lumot na mismo ang gumagawa ng oxygen. Libreng aerator yan.
+[t2] Yan ang tinatawag na PHOTOSYNTHESIS.
+[p3] Pero kung nasa sulok ang aerator, hinihingal pa rin ang isda sa kabilang dulo.
+[f3] Kaya ilagay mo sa gitna ng pinakamahabang gilid, nakaharap sa gitna. Iikot ang buong tubig, parang bentilador na abot ang bawat sulok.
+[t3] Yan ang tinatawag na WATER CIRCULATION.
+[p4] Pero dahil may aerator ka na, dinagdagan mo ang isda. Kulang na naman ang hangin.
+[f4] Kaya bilangin mo: tatlo hanggang apat na tilapia bawat metro kuwadrado. Lima hanggang sampu, kailangan na ng mas malakas na aerator.
+[t4] Yan ang tinatawag na STOCKING DENSITY.
+[p5] Pero paano kung mag-brownout ng alas-tres ng madaling-araw?
+[f5] Kaya silipin ang isda bago mag-umaga. Kapag hinihingal, magpasok ng bagong tubig, huwag munang dagdagan ang patuka, at kung may generator ka, paandarin mo na.
+[t5] Yan ang tinatawag na EMERGENCY AERATION.
+[payoff] Ang resulta: oxygen na lagpas tatlo, target ay lima, milligrams kada litro. At mga dalawang libo't walong daang piso lang kada buwan, imbes na walong libo't apat na raan.
+[cta] Kung susubukan mo ito, siguraduhin mo na naka-ground at may takip ang motor at kawad, dahil magkasama dito ang tubig at kuryente.
+[outro] At ganyan kung paano nakakahinga nang maluwag ang tilapia mo tuwing...

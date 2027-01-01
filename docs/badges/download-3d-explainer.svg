@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="324" height="60" viewBox="0 0 324 60" role="img" aria-labelledby="title">
+  <title id="title">Download 3D Explainer Videos skill (ZIP)</title>
+  <style>
+    @media (prefers-reduced-motion: no-preference) {
+      .level { animation: rise 3.2s ease-in-out infinite alternate }
+      .back { animation: flow 5.2s linear infinite reverse }
+      .front { animation: flow 3.6s linear infinite }
+    }
+    #still:target * { animation: none }
+    @keyframes rise { to { transform: translateY(-49px) } }
+    @keyframes flow { to { transform: translateX(-162px) } }
+  </style>
+  <g id="still">
+    <defs>
+      <linearGradient id="glass" x2="0" y2="1">
+        <stop stop-color="#392621"/>
+        <stop offset=".52" stop-color="#19161a"/>
+        <stop offset="1" stop-color="#401e16"/>
+      </linearGradient>
+      <linearGradient id="rim" x2=".2" y2="1">
+        <stop stop-color="#ffc091"/>
+        <stop offset=".5" stop-color="#fa7644"/>
+        <stop offset="1" stop-color="#ff522b"/>
+      </linearGradient>
+      <linearGradient id="tide" x2="0" y2="1">
+        <stop stop-color="#ffc267"/>
+        <stop offset=".55" stop-color="#ff9049"/>
+        <stop offset="1" stop-color="#ff6033"/>
+      </linearGradient>
+      <clipPath id="pill"><rect x="1" y="1" width="322" height="58" rx="29"/></clipPath>
+      <clipPath id="water" class="level">
+        <path class="front" d="M0 54q40.5 -9 81 0t81 0 81 0 81 0 81 0 81 0V112H0Z"/>
+      </clipPath>
+      <g id="label">
+        <path d="M34 19v15m-6-6 6 6 6-6M24 34v4a3 3 0 0 0 3 3h14a3 3 0 0 0 3-3v-4"
+              fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+        <text x="151" y="36" font-size="17" letter-spacing="-.35">Download 3D skill</text>
+      </g>
+    </defs>
+    <rect x=".8" y=".8" width="322.4" height="58.4" rx="29.2" stroke="url(#rim)" stroke-width="1.6" fill="url(#glass)"/>
+    <g clip-path="url(#pill)" font-family="Arial,Helvetica,DejaVu Sans,sans-serif" font-weight="bold" text-anchor="middle">
+      <g class="level">
+        <path class="back" fill="#a63f21" d="M0 52q40.5 10 81 0t81 0 81 0 81 0 81 0 81 0V112H0Z"/>
+      </g>
+      <use href="#label" color="#ffae75" fill="#fff8ef"/>
+      <!-- Clip the dark lettering to the same moving surface as the orange fill. -->
+      <g clip-path="url(#water)">
+        <rect width="324" height="60" fill="url(#tide)"/>
+        <use href="#label" color="#251409" fill="#251409"/>
+      </g>
+      <rect x="259" y="18" width="45" height="24" rx="12" fill="#28150e" stroke="#ffab70" stroke-width="1.2"/>
+      <text x="282" y="34.5" font-size="12.5" letter-spacing="1" fill="#ffb87f">ZIP</text>
+    </g>
+  </g>
+</svg>

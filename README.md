@@ -33,6 +33,8 @@
   &nbsp;·&nbsp;
   <a href="#pinoy-sad-story-shorts">Pinoy Shorts</a>
   &nbsp;·&nbsp;
+  <a href="#3d-explainer-videos">3D Explainers</a>
+  &nbsp;·&nbsp;
   <a href="#quick-start">Quick start</a>
   &nbsp;·&nbsp;
   <a href="#renderlite-ai-skill">AI Skill</a>
@@ -239,6 +241,52 @@ I-extract ang ZIP, ipabasa sa AI agent ang `SKILL.md` at kopyahin sa chat ang `M
 <p align="center">
   <img src="docs/media/pinoy-sad-story-shorts.webp" width="620" alt="Pinoy Sad Story Shorts — mga eksena ng mag-ina sa bahay, sa tindahan at sa paliparan.">
 </p>
+
+## 3D Explainer Videos
+
+Gumawa ng Taglish na 3D explainer sa Blender, mula 30 segundo hanggang 3 minuto. Sa bawat kuwento, ipakita kung ano ang nangyayari, bakit may problema at paano gumagana ang solusyon.
+
+<p align="center">
+  <a href="https://raw.githubusercontent.com/zyandapadap39-dot/RenderLitev/refs/heads/main/skills/3d-explainer-videos.zip">
+    <picture>
+      <source media="(prefers-reduced-motion: reduce)" srcset="docs/badges/download-3d-explainer.svg#still">
+      <img src="docs/badges/download-3d-explainer.svg" width="324" alt="Download 3D Explainer Videos skill (ZIP)">
+    </picture>
+  </a>
+</p>
+
+<p align="center">
+  <strong><a href="skills/3d-explainer-videos/SKILL.md">SKILL.md</a></strong>
+  &nbsp;·&nbsp;
+  <strong><a href="skills/3d-explainer-videos/MASTER_PROMPT.txt">MASTER_PROMPT.txt</a></strong>
+  &nbsp;·&nbsp;
+  <a href="skills/3d-explainer-videos/MASTER_PROMPT.md">Markdown</a>
+  &nbsp;·&nbsp;
+  <a href="skills/3d-explainer-videos/references/08_INSTALL.md">Installation guide</a>
+</p>
+
+I-extract ang ZIP at ilagay ang buong `3d-explainer-videos` folder sa `~/.claude/skills/`. Kailangan ang Blender 4.2+, Python 3.10+ at FFmpeg. Pagkatapos ng setup, kopyahin ang [master prompt](skills/3d-explainer-videos/MASTER_PROMPT.txt) sa bagong chat sa Claude Code o sa Code tab ng Claude desktop app.
+
+<table>
+  <tr>
+    <td width="50%" valign="top">
+      <a href="skills/3d-explainer-videos/code/examples/02_bubong_bagyo/">
+        <img src="skills/3d-explainer-videos/code/examples/02_bubong_bagyo/contact_sheet.jpg" width="100%" alt="Mga eksena ng hangin sa bubong at ng mga koneksiyon mula bubong hanggang pundasyon.">
+      </a>
+      <br>
+      <strong><a href="skills/3d-explainer-videos/code/examples/02_bubong_bagyo/">Bubong na Hindi Tinatangay ng Bagyo</a></strong>
+    </td>
+    <td width="50%" valign="top">
+      <a href="skills/3d-explainer-videos/code/examples/03_tilapia_aeration/">
+        <img src="skills/3d-explainer-videos/code/examples/03_tilapia_aeration/contact_sheet.jpg" width="100%" alt="Mga eksena sa palaisdaan mula gabi hanggang madaling-araw at ang pag-andar ng aerator.">
+      </a>
+      <br>
+      <strong><a href="skills/3d-explainer-videos/code/examples/03_tilapia_aeration/">Bakit Hinihingal ang Tilapia Tuwing Madaling-Araw?</a></strong>
+    </td>
+  </tr>
+</table>
+
+Kasama sa dalawang halimbawa ang Blender scripts, word timings, sound cues at mga preview. Sarili mong audio ang gagamitin sa pag-render.
 
 ## Try the basketball tutorial
 

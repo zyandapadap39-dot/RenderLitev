@@ -1,0 +1,19 @@
+[hook] Kapag tinali mo nang tama ang bubong mo, hindi ito basta liliparin ng bagyo.
+[p1] Pero kapag dumaan ang malakas na hangin sa ibabaw ng bubong, hindi lang niya ito tinutulak. Hinihila niya ito pataas.
+[f1] Kaya gumamit ka ng turnilyong may gomang washer, nakatusok nang tuwid sa tuktok ng alon ng yero, diretso sa purlin. Parang pakpak ng eroplano: ang hangin sa ibabaw, umaangat.
+[t1] Yan ang tinatawag na UPLIFT.
+[p2] Pero kahit may turnilyo na, may parte pa ring unang bibigay: ang gilid, ang dulo, at ang eaves. Doon pinakamalakas ang hatak ng hangin.
+[f2] Kaya doon mo dagdagan ang turnilyo. Mas dikit sa gilid, at doble sa una at huling dalawang purlin. Parang payong: laging sa gilid unang bumabaliktad.
+[t2] Yan ang tinatawag na EDGE ZONE.
+[p3] Pero kapag matibay na ang yero, ang purlin naman ang bubunutin, kung isang pako lang ang hawak nito sa truss.
+[f3] Kaya lagyan mo ng metal na clip ang bawat tagpo ng purlin at truss. Kung kahoy ang purlin, turnilyong pangkahoy ang gamitin.
+[t3] Yan ang tinatawag na PURLIN CLIP.
+[p4] Pero ngayon, buo na ang bubong, kaya ang buong truss na ang hihilahin pataas, mula mismo sa pader.
+[f4] Kaya balutin mo ng galvanized na steel strap ang bawat truss, pababa sa beam o poste, at ipako o i-bolt nang mahigpit.
+[t4] Yan ang tinatawag na HURRICANE STRAP.
+[p5] Pero kung bubong lang ang nakatali, ang pader na mismo ang aangat.
+[f5] Kaya ituloy mo ang tali: yero sa purlin, purlin sa truss, truss sa beam, beam sa poste, poste sa pundasyon. Parang kadena: kasing tibay lang ng pinakamahinang kawing.
+[t5] Yan ang tinatawag na CONTINUOUS LOAD PATH.
+[payoff] Ang Signal 4, hanggang isandaan at walumpu't apat na kilometro kada oras. Ang Signal 5, isandaan at walumpu't lima pataas. Kaya huwag lalampas sa apatnapu't limang sentimetro ang overhang mo, para walang hanging sasalo sa ilalim.
+[cta] Kung susubukan mo ito, siguraduhin mo na tapos ito bago ang tag-ulan, at huwag na huwag kang aakyat sa bubong kapag mahangin na.
+[outro] At ganyan kung paano hindi tinatangay ng...
