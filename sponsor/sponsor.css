@@ -556,7 +556,47 @@ nav a[aria-current]::after {
   text-align: center;
   gap: 14px;
 }
-#gcash p {
+#gcash .transfer {
+  width: 100%;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px 16px;
+  margin: 3px 0 0;
+  padding: 0;
+  border: 0;
+}
+#gcash #receiver {
+  flex-basis: 100%;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 13px;
+  font-weight: 600;
+}
+#gcash #receiver::before,
+#gcash #receiver::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: #ffffff21;
+}
+#gcash #number {
+  font-size: clamp(19px, 5.4vw, 23px);
+  white-space: nowrap;
+}
+#gcash #copy {
+  width: auto;
+  min-width: 128px;
+  height: 42px;
+  padding-inline: 12px;
+  font-size: 13px;
+  gap: 6px;
+}
+#gcash .wallet-note strong {
+  color: var(--accent);
+}
+.wallet-note {
   max-width: 38ch;
   line-height: 1.55;
   text-wrap: balance;

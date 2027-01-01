@@ -35,6 +35,7 @@ function cardLink(amount) {
 const byId = (id) => document.getElementById(id);
 const selected = (name) =>
   document.querySelector(`input[name="${name}"]:checked`).value;
+const transfer = byId("transfer");
 const number = byId("number").textContent.replace(/\s/g, "");
 const copy = byId("copy");
 const checkout = byId("checkout");
@@ -118,8 +119,8 @@ function update() {
   byId("pay-amount").hidden = card;
   for (const id of ["once", "methods"]) byId(id).hidden = monthly;
   for (const id of ["monthly", "monthly-method", "card"]) byId(id).hidden = !monthly;
-  // The QR codes and bank transfers use different receiving wallets.
-  byId("transfer").hidden = !bank;
+  // Use the same manual number and copy action in both payment methods.
+  transfer.hidden = card;
   byId("one-time-card").hidden = !oneCard;
   byId("card-summary").hidden = !card;
   byId("use-card").hidden = !bank;
@@ -137,6 +138,9 @@ function update() {
     byId(id).hidden = true;
   }
   byId("payment").textContent = bank ? "Bank transfer" : "Pay with GCash";
+  const anchor = byId(bank ? "choices" : "save");
+  if (anchor.nextElementSibling !== transfer) anchor.after(transfer);
+  byId("receiver").textContent = bank ? "GCash number for bank transfers" : "Or send by number";
   byId("bank-amount").textContent = `₱${amount}`;
   if (bank) return;
 

@@ -36,7 +36,7 @@
       crossorigin
     />
     <link rel="stylesheet" href="../style.css" />
-    <link rel="stylesheet" href="sponsor.css?v=9" />
+    <link rel="stylesheet" href="sponsor.css?v=10" />
     <title>Sponsor RenderLite</title>
   </head>
   <body>
@@ -242,17 +242,6 @@
               </div>
             </div>
           </div>
-          <div id="transfer" class="transfer" hidden>
-            <p>GCash number for bank transfers</p>
-            <strong id="number">0935 028 4504</strong>
-            <button class="btn primary" type="button" id="copy" hidden>
-              <svg class="icon" aria-hidden="true">
-                <use href="../icons.svg#copy"></use>
-              </svg>
-              <span>Copy number</span>
-            </button>
-            <span id="status" class="sr" role="status"></span>
-          </div>
           <p class="fine-print" id="preview-hint" hidden>
             <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
               <rect x="5" y="10" width="14" height="11" rx="2" />
@@ -303,8 +292,20 @@
               <svg class="icon" aria-hidden="true"><use href="../icons.svg#download"></use></svg>
               Save QR code
             </a>
-            <p>
-              Scan or upload this QR in GCash. Check the recipient and amount before sending.
+            <div id="transfer" class="transfer">
+              <p id="receiver">Or send by number</p>
+              <strong id="number">0935 028 4504</strong>
+              <button class="btn primary" type="button" id="copy" hidden>
+                <svg class="icon" aria-hidden="true">
+                  <use href="../icons.svg#copy"></use>
+                </svg>
+                <span>Copy number</span>
+              </button>
+              <span id="status" class="sr" role="status"></span>
+            </div>
+            <p class="wallet-note">
+              This number and the QR code use <strong>different GCash wallets</strong>.
+              Check the recipient and amount before sending.
             </p>
           </div>
           <div id="bank" class="panel" hidden>
@@ -408,7 +409,7 @@
         </div>
       </div>
     </footer>
-    <script src="sponsor.js?v=7" defer></script>
+    <script src="sponsor.js?v=8" defer></script>
     <script src="waves.js" defer></script>
   </body>
 </html>
