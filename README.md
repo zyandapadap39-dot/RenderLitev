@@ -236,6 +236,10 @@ npm run render -- examples/saturn/index.html --size 360 --fps 20 --duration 6 --
 
 I-extract ang ZIP, ipabasa sa AI agent ang `SKILL.md` at kopyahin sa chat ang `MASTER_PROMPT.md`. Hiwalay ang `pinoy-animated-shorts` engine na kailangan para sa animation.
 
+<p align="center">
+  <img src="docs/media/pinoy-sad-story-shorts.webp" width="620" alt="Pinoy Sad Story Shorts — mga eksena ng mag-ina sa bahay, sa tindahan at sa paliparan.">
+</p>
+
 ## Try the basketball tutorial
 
 1. **[Open Midnight Court](https://zyandapadap39-dot.github.io/RenderLitev/play/)** in your browser. Switch between sunset and night, choose a ball color and add your own title. No account or setup needed.
