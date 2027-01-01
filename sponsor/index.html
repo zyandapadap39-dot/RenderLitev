@@ -37,7 +37,7 @@
     />
     <link rel="stylesheet" href="../style.css" />
     <link rel="stylesheet" href="sponsor.css?v=10" />
-    <link rel="stylesheet" href="lumi.css" />
+    <link rel="stylesheet" href="lumi.css?v=2" />
     <title>Sponsor RenderLite</title>
   </head>
   <body>
@@ -98,7 +98,8 @@
           <img src="support.webp" alt="" width="520" height="520" fetchpriority="high" />
           <i></i>
         </div>
-        <button class="lumi" type="button" hidden aria-label="Pause Lumi" title="Pause Lumi">
+        <button class="lumi" type="button" hidden aria-label="Bounce Lumi" aria-keyshortcuts="Escape"
+          title="Tap to bounce Lumi. Hold or press Esc to pause.">
           <span class="lumi-hello" aria-hidden="true">Salamat!
             <svg class="icon" viewBox="0 0 24 24">
               <path d="M12 20.5 4.4 13C-1.7 6.6 6.6-.4 12 6c5.4-6.4 13.7.6 7.6 7L12 20.5Z"/>
@@ -117,6 +118,10 @@
                 <path class="lumi-nap" stroke="#ffe8cb" stroke-width="2.8"
                   d="M34 53q4.3 4 8.6 0m14.8 0q4.3 4 8.6 0" />
                 <path class="lumi-smile" stroke="#ffeca9" stroke-width="2.4" d="M46 57.5q4 5 8 0" />
+                <g class="lumi-shock" stroke="#fff4cd" stroke-width="3.1">
+                  <path d="m35 47 7 4-7 4m30-8-7 4 7 4" />
+                  <ellipse cx="50" cy="58" rx="3" ry="3.8" stroke-width="2.4" />
+                </g>
                 <path stroke="#ff855c" stroke-width="2.4" d="M34 60h4m24 0h4" />
               </g>
               <path class="lumi-spark" fill="#fff2d5"
@@ -441,6 +446,6 @@
     </footer>
     <script src="sponsor.js?v=8" defer></script>
     <script src="waves.js" defer></script>
-    <script src="lumi.js" defer></script>
+    <script src="lumi.js?v=2" defer></script>
   </body>
 </html>
