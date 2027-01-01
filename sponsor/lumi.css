@@ -1,0 +1,116 @@
+/* The flight layer is independent of the checkout. Only the round pet is clickable. */
+.lumi {
+  position: absolute;
+  z-index: 3;
+  left: 0;
+  top: 0;
+  width: 100px;
+  height: 100px;
+  border-radius: 50%;
+  transform-origin: 0 0;
+  touch-action: manipulation;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  transition: none;
+}
+.lumi:focus-visible {
+  outline: 3px solid #ffd2a4;
+  outline-offset: 3px;
+}
+.lumi-body,
+.lumi-body img,
+.lumi-body svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.lumi-body {
+  filter: drop-shadow(0 7px 8px #1e0a00a0) drop-shadow(0 0 12px #ff63242e);
+}
+.lumi-hello {
+  pointer-events: none;
+  position: absolute;
+  top: 29px;
+  left: 105px;
+  display: none;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 16px;
+  border: 1px solid #ff91574d;
+  border-radius: 28px;
+  background: linear-gradient(110deg, #34221f, #201d20);
+  box-shadow: 0 8px 24px #0004;
+  font-weight: 700;
+  opacity: 0;
+  visibility: hidden;
+}
+.lumi-hello .icon {
+  width: 16px;
+  height: 16px;
+  color: #ff8359;
+  fill: currentColor;
+}
+.lumi.greet-left .lumi-hello {
+  left: auto;
+  right: 105px;
+}
+.lumi-face {
+  filter: drop-shadow(0 0 3px #ff712693);
+}
+.lumi-open {
+  transform-origin: 50px 52px;
+}
+.lumi-grin, .lumi-nap, .lumi-spark,
+.lumi.happy .lumi-open, .lumi.asleep .lumi-open,
+.lumi.asleep .lumi-smile {
+  visibility: hidden;
+}
+.lumi.happy:not(.asleep) .lumi-grin,
+.lumi.happy:not(.asleep) .lumi-spark,
+.lumi.asleep .lumi-nap {
+  visibility: visible;
+}
+.sponsor-intro:has(.lumi:not([hidden])) .emblem i:last-child {
+  display: none;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .lumi:not(.asleep) .lumi-body {
+    animation: lumi-float 4.6s ease-in-out infinite;
+  }
+  .lumi:not(.asleep) .lumi-open {
+    animation: lumi-blink 6.7s infinite;
+  }
+  .lumi-face {
+    transition: transform 150ms ease-out;
+  }
+  .lumi.happy:not(.asleep) .lumi-spark {
+    transform-origin: 83px 20px;
+    animation: lumi-twinkle 720ms ease-out both;
+  }
+  .lumi.greeting:not(.asleep) .lumi-hello {
+    display: flex;
+    visibility: visible;
+    animation: lumi-hello 2.3s ease-in-out both;
+  }
+}
+@keyframes lumi-hello {
+  0%,100% { opacity: 0; transform: scale(.88) translateY(6px); }
+  12%,84% { opacity: 1; transform: none; }
+}
+@keyframes lumi-float {
+  0%,100% { transform: translateY(-3px) rotate(-4deg); }
+  53% { transform: translateY(3px) rotate(4deg); }
+}
+@keyframes lumi-blink {
+  0%, 32%, 35%, 79%, 82%, 86%, 89%, 100% { transform: scaleY(1); }
+  33.5%, 80.5%, 87.5% { transform: scaleY(.1); }
+}
+@keyframes lumi-twinkle {
+  0% { transform: rotate(-18deg) scale(.1); opacity: 0; }
+  28% { transform: rotate(4deg) scale(1.15); opacity: 1; }
+  60% { transform: scale(.88); opacity: 1; }
+  100% { transform: translate(3px,-5px) scale(.7); opacity: 0; }
+}
