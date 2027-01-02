@@ -1,0 +1,105 @@
+name: Publish RenderLite v0.3.0
+on:
+  push:
+    branches: ['release/v0.3.0']
+    paths: ['.github/workflows/publish-v0.3.0.yml']
+
+permissions:
+  contents: read
+concurrency: publish-renderlite-v0.3.0
+
+jobs:
+  release:
+    if: github.repository == 'zyandapadap39-dot/RenderLitev' && github.ref == 'refs/heads/release/v0.3.0'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: write
+    env:
+      TARGET: 'd87a47eae81a419ac926d811b33d93f36547b7ba'
+      ZIP: RenderLite-v0.3.0.zip
+      DEMO: RenderLite-v0.3.0-Demo.mp4
+    steps:
+      - name: Check out the tested main commit
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: ${{ env.TARGET }}
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
+        with:
+          node-version: 24
+      - name: Package the 76 tracked files
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$TARGET"
+          test "$(git rev-parse HEAD^{tree})" = '3f97aa5e5ea08e8acad986049d1a2536d63ecf8a'
+          test "$(node -p "require('./package.json').version")" = '0.3.0'
+          test "$(git ls-files | wc -l)" -eq 76
+          git archive --format=zip --prefix=RenderLite-v0.3.0/ -o "$ZIP" "$TARGET"
+          unzip -tq "$ZIP"
+      - name: Build the demo from the same commit and decode all 240 frames
+        shell: bash
+        run: |
+          set -euo pipefail
+          npm ci --ignore-scripts
+          if ! command -v ffmpeg || ! command -v ffprobe; then
+            sudo apt-get -o Acquire::Retries=2 -o Acquire::http::Timeout=20 update
+            sudo apt-get -o Acquire::Retries=2 -o Acquire::http::Timeout=20 install -y ffmpeg
+          fi
+          if command -v google-chrome; then
+            export RENDERLITE_BROWSER="$(command -v google-chrome)"
+          else
+            npx playwright install --with-deps chromium
+          fi
+          npm run doctor
+          npm run demo:timeline
+          cp renders/timeline-demo.mp4 "$DEMO"
+          sha256sum "$ZIP" "$DEMO" > "$RUNNER_TEMP/checksums"
+      - name: Publish both assets to the official release and check the downloads
+        env:
+          GH_TOKEN: ${{ github.token }}
+          NOTES: |
+            Build one MP4 from a sequence of HTML, Canvas and Three.js scenes. Arrange the clips in RenderLite Studio or save a JSON project for repeatable exports with the CLI and AI Skill.
+
+            **[Download RenderLite v0.3.0 ZIP](https://github.com/zyandapadap39-dot/RenderLitev/releases/download/v0.3.0/RenderLite-v0.3.0.zip)** · [Watch the 10-second MP4 demo](https://github.com/zyandapadap39-dot/RenderLitev/releases/download/v0.3.0/RenderLite-v0.3.0-Demo.mp4) · [Windows guide in Filipino](https://github.com/zyandapadap39-dot/RenderLitev/blob/v0.3.0/docs/WINDOWS.md)
+
+            The demo moves from Gear Lab to an exploded 3D fan and then to Saturn. It includes music and two timed sound effects at 1280×720, 24 fps.
+
+            ## What's new
+
+            - **Studio timeline** — Add, duplicate, reorder and time up to 100 scenes. Preview cuts and export the full sequence as one MP4.
+            - **Narration and captions** — Keep exact SRT timestamps, follow the voiceover start or estimate phrase timing from pauses. Auto mode needs a clean recording and supplied SRT or TXT. Review the timing before publishing.
+            - **Sound effects** — Mix up to 16 cues with separate timing and volume controls alongside narration and looping music.
+            - **3D keyframes** — Animate Three.js cameras, objects and lights offline. Explore the [Turbine example](https://github.com/zyandapadap39-dot/RenderLitev/blob/v0.3.0/examples/turbine/fan.js).
+            - **Low memory** — Use Quick draft in Studio or `--eco` in the CLI for a smaller preview and less encoder buffering. Start at 360p and 15 fps on older computers.
+
+            ## Getting started
+
+            Extract the ZIP and open the folder containing `package.json`. On Windows, run `Setup-Windows.cmd` followed by `Start-RenderLite.cmd`. For other platforms, follow the [setup guide](https://github.com/zyandapadap39-dot/RenderLitev/blob/v0.3.0/README.md#quick-start).
+
+            After setup, try a silent three-scene draft or recreate the scored demo.
+
+            ```sh
+            npm run project -- examples/timeline.json
+            npm run demo:timeline
+            ```
+
+            Three.js scenes need WebGL 2. Run `npm run doctor` to check your setup. Existing single-scene commands still work. If you installed an older copy of the AI Skill, back it up and follow the [update guide](https://github.com/zyandapadap39-dot/RenderLitev/blob/v0.3.0/docs/AI-SKILL.md#troubleshooting-and-updates).
+
+            ## Verification
+
+            29 unit tests and 23 integration tests passed. [GitHub Actions](https://github.com/zyandapadap39-dot/RenderLitev/actions/runs/52406968934) covered Windows and Ubuntu unit tests on Node 22 and 24, plus Ubuntu rendering and Studio integration tests. Performance on a physical 8 GB PC remains unverified.
+
+            [Timeline guide](https://github.com/zyandapadap39-dot/RenderLitev/blob/v0.3.0/docs/TIMELINE.md) · [AI Skill setup](https://github.com/zyandapadap39-dot/RenderLitev/blob/v0.3.0/docs/AI-SKILL.md) · [Full changelog](https://github.com/zyandapadap39-dot/RenderLitev/blob/v0.3.0/CHANGELOG.md) · [MIT license](https://github.com/zyandapadap39-dot/RenderLitev/blob/v0.3.0/LICENSE)
+        shell: bash
+        run: |
+          set -euo pipefail
+          test -z "$(git ls-remote --tags origin refs/tags/v0.3.0)"
+          printf '%s\n' "$NOTES" > "$RUNNER_TEMP/notes.md"
+          gh release create v0.3.0 "$ZIP" "$DEMO" --repo "$GITHUB_REPOSITORY" --target "$TARGET" --latest --title 'RenderLite v0.3.0' --notes-file "$RUNNER_TEMP/notes.md"
+          test "$(gh api "repos/$GITHUB_REPOSITORY/git/ref/tags/v0.3.0" --jq .object.sha)" = "$TARGET"
+          mkdir "$RUNNER_TEMP/downloads"
+          gh release download v0.3.0 --repo "$GITHUB_REPOSITORY" --dir "$RUNNER_TEMP/downloads"
+          cd "$RUNNER_TEMP/downloads"
+          sha256sum --check "$RUNNER_TEMP/checksums"
